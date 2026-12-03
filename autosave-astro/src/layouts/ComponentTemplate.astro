@@ -130,28 +130,6 @@ const mergedComponentFaqs = [...component.faqs, ...generatedComponentFaqs].filte
   return arr.findIndex((item) => (isAr ? item.questionAr.trim() : item.questionEn.trim()) === key) === index;
 });
 
-// JSON-LD Product schema
-const productSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: isAr ? `${compName} مكيف السيارة` : `Car AC ${compName}`,
-  description: pageDescription,
-  url: Astro.url.href,
-  category: isAr ? 'قطع غيار مكيف السيارة' : 'Car AC Parts',
-  additionalProperty: [
-    {
-      '@type': 'PropertyValue',
-      name: isAr ? 'وظيفة القطعة' : 'Part Function',
-      value: isAr ? component.functionAr : component.functionEn,
-    },
-    {
-      '@type': 'PropertyValue',
-      name: isAr ? 'أشهر علامات التلف' : 'Top Failure Signs',
-      value: (isAr ? component.failureSignsAr : component.failureSignsEn).slice(0, 3).join(', '),
-    },
-  ],
-};
-
 const componentPrimaryTextLength =
   pageDescription.length +
   (isAr ? component.functionAr : component.functionEn).length +
@@ -307,7 +285,4 @@ const noindexThinComponent = shouldNoindexThinContent({
 
   {/* CTA */}
   <CTAWhatsApp lang={lang} message={whatsappMessage} />
-
-  {/* Product schema */}
-  <script type="application/ld+json" set:html={JSON.stringify(productSchema)} />
 </PageLayout>

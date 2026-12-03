@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 const isGitHubPages = process.env.DEPLOY_TARGET === 'github-pages' || process.env.GITHUB_PAGES === 'true';
-const excludedSitemapSnippets = ['/coming-soon', '/draft', '/test', '/preview', '/staging', '/tmp', '/404'];
+const excludedSitemapSnippets = ['/coming-soon', '/draft', '/test', '/preview', '/staging', '/tmp', '/404', '/car-ac/'];
 const fallbackCitySlug = 'riyadh';
 const nonIndexableCitySlugs = [
   'jeddah',

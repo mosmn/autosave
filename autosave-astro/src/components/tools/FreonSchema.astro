@@ -21,9 +21,10 @@ interface Props {
   breadcrumbs: BreadcrumbItem[];
   faqs?: FAQItem[];
   lang: 'ar' | 'en';
+  includeWebApp?: boolean;
 }
 
-const { name, description, url, breadcrumbs, faqs, lang } = Astro.props;
+const { name, description, url, breadcrumbs, faqs, lang, includeWebApp = true } = Astro.props;
 
 const webAppSchema = {
   '@context': 'https://schema.org',
@@ -74,6 +75,6 @@ const faqSchema =
     : null;
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />
+{includeWebApp && <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} />}
 <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
-{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+{includeWebApp && faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

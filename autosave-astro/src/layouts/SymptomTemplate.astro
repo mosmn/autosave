@@ -244,22 +244,6 @@ const noindexThinSymptom = shouldNoindexThinContent({
   keyBlockCount: symptomKeyBlockCount,
   linkHubCount: allRelatedLinks.length + intentHubLinks.length,
 });
-
-const symptomSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'MedicalSymptom',
-  name: symptomTitle,
-  description: pageDescription,
-  url: Astro.url.href,
-  possibleTreatment: {
-    '@type': 'MedicalTherapy',
-    name: isAr ? 'تشخيص فني لمكيف السيارة' : 'Professional car AC diagnosis',
-  },
-  associatedAnatomy: {
-    '@type': 'AnatomicalSystem',
-    name: isAr ? 'نظام تكييف السيارة' : 'Car air conditioning system',
-  },
-};
 ---
 
 <PageLayout
@@ -408,6 +392,4 @@ const symptomSchema = {
 
   {/* CTA */}
   <CTAWhatsApp lang={lang} message={whatsappMessage} />
-
-  <script type="application/ld+json" set:html={JSON.stringify(symptomSchema)} />
 </PageLayout>

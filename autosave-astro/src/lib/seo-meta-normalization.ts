@@ -12,7 +12,7 @@ interface NormalizeSeoMetaOutput {
   description: string;
 }
 
-const TITLE_MAX_LENGTH = 60;
+const TITLE_MAX_LENGTH = 68;
 const DESC_MIN_LENGTH = 130;
 const DESC_MAX_LENGTH = 155;
 
@@ -189,7 +189,23 @@ function normalizeTitle(title: string, lang: Language): string {
   }
 
   if (normalized.length > TITLE_MAX_LENGTH) {
-    normalized = trimToWordBoundary(normalized, TITLE_MAX_LENGTH);
+    const pipeIndex = normalized.lastIndexOf(' | ');
+    if (pipeIndex > 0) {
+      const mainPart = normalized.slice(0, pipeIndex).trim();
+      const brandPart = normalized.slice(pipeIndex + 3).trim();
+      const maxMainLength = TITLE_MAX_LENGTH - brandPart.length - 3;
+      if (brandPart.length <= 20 && maxMainLength >= 28) {
+        const trimmedMain = stripDanglingConnector(trimToWordBoundary(mainPart, maxMainLength), lang)
+          .replace(/[\s|:;,-]+$/, '')
+          .trim();
+        if (trimmedMain.length >= 20) {
+          normalized = `${trimmedMain} | ${brandPart}`;
+        }
+      }
+    }
+    if (normalized.length > TITLE_MAX_LENGTH) {
+      normalized = trimToWordBoundary(normalized, TITLE_MAX_LENGTH);
+    }
   }
 
   normalized = normalized.replace(/[\s|:;,-]+$/, '').trim();

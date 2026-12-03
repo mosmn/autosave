@@ -35,19 +35,6 @@ const normalizedFaqs = faqs.map((faq) => ({
 
 const sectionTitle =
   title ?? (lang === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions');
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: normalizedFaqs.map((faq) => ({
-    '@type': 'Question',
-    name: lang === 'ar' ? faq.questionAr : faq.questionEn,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: lang === 'ar' ? faq.answerAr : faq.answerEn,
-    },
-  })),
-};
 ---
 
 {normalizedFaqs.length > 0 && (
@@ -98,7 +85,5 @@ const faqSchema = {
         ))}
       </div>
     </div>
-
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   </section>
 )}

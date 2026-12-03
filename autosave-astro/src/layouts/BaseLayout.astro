@@ -27,6 +27,12 @@ const {
 } = Astro.props;
 
 const canonicalUrl = Astro.url.href;
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const shouldIncludeLocalBusinessSchema =
+  normalizedPath === '/' ||
+  normalizedPath === '/en' ||
+  /^\/(?:en\/)?(?:about|contact|pricing|workshop|car-sunroof-solutions)$/.test(normalizedPath) ||
+  /^\/(?:en\/)?services(?:\/|$)/.test(normalizedPath);
 const content = getContentByLanguage(lang);
 const dir = lang === 'ar' ? 'rtl' : 'ltr';
 const normalizedSeoMeta = normalizeSeoMeta({
@@ -89,8 +95,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       noindex={noindex}
     />
 
-    {/* JSON-LD structured data */}
-    <LocalBusinessSchema lang={lang} />
+    {/* JSON-LD structured data (core local business & service pages only) */}
+    {shouldIncludeLocalBusinessSchema && <LocalBusinessSchema lang={lang} />}
 
     {/* Sitemap discovery */}
     <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />

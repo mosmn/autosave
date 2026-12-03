@@ -159,13 +159,21 @@ async function main() {
     }
 
     const relativePath = path.relative(distDir, filePath);
+    const route = routeFromRelativeHtmlPath(relativePath);
+
+    // Keep /car-ac/* pages live as HTTP 200 with noindex, follow so users never hit 404s
+    // while Google drops them from the index and removes them from sitemaps.
+    if (route.startsWith('/car-ac/') || route.startsWith('/en/car-ac/')) {
+      removedRoutes.add(route);
+      continue;
+    }
+
     const backupPath = path.join(runBackupDir, relativePath);
 
     await fs.mkdir(path.dirname(backupPath), { recursive: true });
     await fs.copyFile(filePath, backupPath);
     await fs.unlink(filePath);
 
-    const route = routeFromRelativeHtmlPath(relativePath);
     removedRoutes.add(route);
 
     moved.push({

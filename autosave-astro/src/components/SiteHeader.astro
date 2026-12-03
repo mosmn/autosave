@@ -240,7 +240,7 @@ const isCurrentRoute = (href: string) => {
                   <div class="mt-3 flex flex-wrap gap-1.5">
                     {riyadhNeighborhoods.map((n) => (
                       <a
-                        href={getLocalizedPath(`/services/riyadh/${n.slug}`, lang)}
+                        href={getLocalizedPath('/services/riyadh', lang)}
                         class="rounded-md border border-border/80 bg-card/80 px-2 py-1 text-[11px] font-medium text-foreground hover:border-primary/50 hover:text-primary hover:bg-card transition-all"
                       >
                         {lang === 'ar' ? n.nameAr : n.nameEn}

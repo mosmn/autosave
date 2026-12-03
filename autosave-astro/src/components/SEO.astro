@@ -51,7 +51,7 @@ function absoluteLocalizedUrl(path: string, lang: Language): string {
 
 const normalizedCanonicalUrl = absoluteLocalizedUrl(pathWithoutLocale, currentLang);
 const alternateUrl = absoluteLocalizedUrl(pathWithoutLocale, alternateLang);
-const xDefaultUrl = new URL('/', site).toString();
+const xDefaultUrl = absoluteLocalizedUrl(pathWithoutLocale, 'ar');
 
 const ogLocale = currentLang === 'ar' ? 'ar_SA' : 'en_US';
 const siteName = currentLang === 'ar' ? 'اوتو سيف' : 'AUTO SAVE';
@@ -68,7 +68,7 @@ const fullOgImage = ogImage.startsWith('http') ? ogImage : `${site}${ogImage}`;
 <meta name="description" content={description} />
 {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
 {noindex ? (
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="noindex, follow" />
 ) : (
   <meta name="robots" content="index, follow" />
 )}
