@@ -14,19 +14,23 @@
   --card-foreground: #1a1a2e;
   --popover: #ffffff;
   --popover-foreground: #1a1a2e;
-  --primary: #c9a227;
+  --primary: #755707;
   --primary-foreground: #ffffff;
+  --brand-gold-ink: #0c1b2e;
   --secondary: #f0ebe0;
   --secondary-foreground: #5c4a1e;
   --muted: #f0ebe0;
-  --muted-foreground: #7a7062;
-  --accent: #b87333;
+  --muted-foreground: #635b4e;
+  --accent: #8c4f1b;
   --accent-foreground: #ffffff;
   --destructive: #c0392b;
   --destructive-foreground: #c0392b;
-  --border: #e0d8c8;
-  --input: #e0d8c8;
-  --ring: #c9a227;
+  --border: #857b69;
+  --input: #857b69;
+  --ring: #755707;
+  --whatsapp: #127838;
+  --whatsapp-hover: #0f652e;
+  --whatsapp-foreground: #ffffff;
   --chart-1: #c9a227;
   --chart-2: #b87333;
   --chart-3: #8b6914;
@@ -47,6 +51,7 @@
   --popover-foreground: #f0ebe0;
   --primary: #e8c547;
   --primary-foreground: #0c1b2e;
+  --brand-gold-ink: #0c1b2e;
   --secondary: #1a2d4a;
   --secondary-foreground: #f0ebe0;
   --muted: #1a2d4a;
@@ -58,6 +63,9 @@
   --border: #243752;
   --input: #243752;
   --ring: #e8c547;
+  --whatsapp: #127838;
+  --whatsapp-hover: #0f652e;
+  --whatsapp-foreground: #ffffff;
   --chart-1: #e8c547;
   --chart-2: #d4943c;
   --chart-3: #c9a227;
@@ -79,6 +87,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-brand-gold-ink: var(--brand-gold-ink);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -90,6 +99,9 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -108,12 +120,19 @@
   body {
     @apply bg-background text-foreground;
   }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
 
 /* ═══════════════════════════════
    Hero & Dark Section Gradients
    ═══════════════════════════════ */
 .hero-gradient {
+  --primary: #e8c547;
+  --primary-foreground: #0c1b2e;
+  --ring: #e8c547;
   background: linear-gradient(135deg, var(--hero-bg) 0%, var(--hero-bg-mid) 50%, var(--hero-bg) 100%);
 }
 
@@ -151,6 +170,9 @@
 
 /* Footer dark section */
 .footer-dark {
+  --primary: #e8c547;
+  --primary-foreground: #0c1b2e;
+  --ring: #e8c547;
   background: linear-gradient(180deg, var(--footer-bg) 0%, #071220 100%);
 }
 
@@ -159,6 +181,7 @@
    ═══════════════════════ */
 .gold-gradient {
   background: linear-gradient(135deg, #c9a227, #e8c547);
+  color: var(--brand-gold-ink);
 }
 
 .gold-gradient-text {
@@ -278,10 +301,10 @@ details .faq-answer-inner {
    ═════════════════════════════════ */
 @keyframes whatsappPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+    box-shadow: 0 0 0 0 rgba(18, 120, 56, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+    box-shadow: 0 0 0 12px rgba(18, 120, 56, 0);
   }
 }
 

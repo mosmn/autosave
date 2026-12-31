@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import FreonSchema from '../../components/tools/FreonSchema.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
 
 const lang = 'ar' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
@@ -112,9 +113,9 @@ const tools = [
           <div class="relative flex flex-col justify-between rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm transition hover:border-primary/40 hover:shadow-md">
             <div>
               <div class="flex items-center justify-between gap-2">
-                <span class={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold ${tool.badgeColor}`}>
+                <StatusBadge variant="whatsapp" size="sm">
                   {tool.badge}
-                </span>
+                </StatusBadge>
                 <div class="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                   <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d={tool.iconPath} />

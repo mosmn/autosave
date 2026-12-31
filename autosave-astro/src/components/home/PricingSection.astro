@@ -1,6 +1,8 @@
 ---
 import type { Language } from '../../lib/i18n';
 import ComingSoonLink from '../ComingSoonLink.astro';
+import ActionButton from '../ui/ActionButton.astro';
+import StatusBadge from '../ui/StatusBadge.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
 
 interface Props {
@@ -59,9 +61,12 @@ function getPlanCtaUrl(planName: string): string {
           data-animate-delay={String((i + 1) * 200)}
         >
           {i === 1 && (
-            <span class="absolute -top-3.5 start-1/2 -translate-x-1/2 rounded-full gold-gradient px-5 py-1 text-xs font-bold text-white shadow-md">
+            <StatusBadge
+              variant="gold"
+              class="absolute -top-3.5 start-1/2 -translate-x-1/2 px-5 py-1 font-bold shadow-md"
+            >
               {content.popular}
-            </span>
+            </StatusBadge>
           )}
           <h3 class="text-xl font-bold font-display mb-3">{plan.name}</h3>
           <p class="text-sm font-semibold text-primary mb-5">{lang === 'ar' ? 'تفاصيل الرسوم عند الطلب' : 'Service fee details on request'}</p>
@@ -109,20 +114,28 @@ function getPlanCtaUrl(planName: string): string {
               </a>
             </div>
           </div>
-          <ComingSoonLink
-            href={getPlanCtaUrl(plan.name)}
-            lang={lang}
-            target="_blank"
-            rel="noopener noreferrer"
-            class:list={[
-              'block w-full rounded-lg py-3.5 text-center text-sm font-semibold transition-all',
-              i === 1
-                ? 'gold-gradient gold-shimmer text-white shadow-md hover:shadow-lg hover:shadow-primary/20'
-                : 'border border-primary/30 text-primary hover:bg-primary/5',
-            ]}
-          >
-            {plan.cta}
-          </ComingSoonLink>
+          {i === 1 ? (
+            <ActionButton
+              variant="gold"
+              fullWidth
+              href={getPlanCtaUrl(plan.name)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3.5"
+            >
+              {plan.cta}
+            </ActionButton>
+          ) : (
+            <ComingSoonLink
+              href={getPlanCtaUrl(plan.name)}
+              lang={lang}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block w-full rounded-lg py-3.5 text-center text-sm font-semibold transition-all border border-primary/30 text-primary hover:bg-primary/5"
+            >
+              {plan.cta}
+            </ComingSoonLink>
+          )}
         </div>
       ))}
     </div>

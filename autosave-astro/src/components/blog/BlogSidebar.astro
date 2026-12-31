@@ -16,6 +16,7 @@ import type { Language } from '../../lib/i18n';
 import { getLocalizedPath } from '../../lib/i18n';
 import type { BlogPost } from '../../lib/blog-data';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
+import ActionButton from '../ui/ActionButton.astro';
 
 interface BlogPostContent {
   needRepairTitle: string;
@@ -42,15 +43,16 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
 {/* Mobile CTA strip — visible below lg breakpoint */}
 <div class="lg:hidden rounded-xl border border-border bg-card p-4 shadow-sm mb-8">
   <div class="flex flex-col gap-2 sm:flex-row">
-    <a
+    <ActionButton
+      variant="gold"
       href={contactWhatsAppUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="flex-1 rounded-lg gold-gradient gold-shimmer py-2.5 text-center text-sm font-semibold text-white shadow-md transition hover:shadow-lg hover:shadow-primary/20"
+      class="flex-1 py-2.5"
       aria-label={blogContent.requestService}
     >
       {blogContent.requestService}
-    </a>
+    </ActionButton>
     <a
       href={contactWhatsAppUrl}
       target="_blank"
@@ -69,15 +71,17 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
   <div class="rounded-xl border border-border bg-card p-6 shadow-sm sticky top-24">
     <h3 class="text-lg font-semibold mb-2 font-display">{blogContent.needRepairTitle}</h3>
     <p class="text-sm text-muted-foreground mb-4">{blogContent.needRepairText}</p>
-    <a
+    <ActionButton
+      variant="gold"
+      fullWidth
       href={contactWhatsAppUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="block w-full rounded-lg gold-gradient gold-shimmer py-2.5 text-center text-sm font-semibold text-white shadow-md transition hover:shadow-lg hover:shadow-primary/20 mb-2"
+      class="py-2.5 mb-2"
       aria-label={blogContent.requestService}
     >
       {blogContent.requestService}
-    </a>
+    </ActionButton>
     <a
       href={contactWhatsAppUrl}
       target="_blank"

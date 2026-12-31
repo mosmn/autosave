@@ -4,6 +4,7 @@ import {
   ENGINE_CATEGORIES,
   calculateAcFuelCost,
 } from '../../data/fuel-ac-calculator';
+import ActionButton from '../ui/ActionButton.astro';
 
 interface Props {
   lang?: 'ar' | 'en';
@@ -193,7 +194,7 @@ const initialResult = calculateAcFuelCost({
 
             <div class="flex items-center justify-between p-2.5 rounded-xl bg-background border border-border">
               <span class="text-muted-foreground">{isAr ? 'تكلفة الوقوف ساعة بالزحمة مع المكيف:' : 'Cost per 1 Hour Idling in Traffic:'}</span>
-              <span class="font-mono font-bold text-amber-600 dark:text-amber-400">
+              <span class="font-mono font-bold text-amber-800 dark:text-amber-300">
                 <span id="res-idle-hourly">{initialResult.idleCostPerHourSAR}</span> {isAr ? 'ريال / ساعة' : 'SAR / hour'}
               </span>
             </div>
@@ -214,18 +215,21 @@ const initialResult = calculateAcFuelCost({
               ? 'هل يثقل المكيف عزم السيارة ويزيد صرفية البنزين أكثر من الطبيعي؟ افحص بلف وكمبروسر المكيف في أوتو سيف.'
               : 'Does your AC heavily bog down engine power and waste fuel? Inspect your compressor and control valve at Auto Save.'}
           </p>
-          <a
+          <ActionButton
+            variant="whatsapp"
+            size="sm"
+            fullWidth
             id="fuel-wa-btn"
             href="https://wa.me/966537133080?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D8%A8%D8%B1%D9%83%D8%A7%D8%AA%D9%87%D8%8C%20%D8%A3%D8%B4%D8%B9%D8%B1%20%D8%A8%D8%AB%D9%82%D9%84%20%D9%81%D9%8A%20%D8%B9%D8%B2%D9%85%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%88%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%B5%D8%B1%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%86%D8%B2%D9%8A%D9%86%20%D8%B9%D9%86%D8%AF%20%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D9%8A%D9%81%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D8%AD%D8%B5%20%D9%83%D9%81%D8%A7%D8%A1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%83%D9%8A%D9%8A%D9%81%20%D8%A8%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6."
             target="_blank"
             rel="noopener noreferrer"
-            class="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3 px-4 text-xs font-bold text-white shadow-md hover:bg-emerald-700 transition-colors text-center"
+            class="rounded-2xl py-3 font-bold text-center"
           >
             <svg class="size-4" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.043.073.043.419-.101.824z" />
             </svg>
             {isAr ? 'حجز فحص كفاءة كمبروسر المكيف' : 'Book AC Compressor Inspection'}
-          </a>
+          </ActionButton>
         </div>
       </div>
     </div>
@@ -250,11 +254,11 @@ const initialResult = calculateAcFuelCost({
           <div class="mt-3 grid grid-cols-2 gap-3 max-w-md text-xs font-semibold">
             <div class="rounded-lg bg-background p-2.5 border border-border text-center">
               <span class="text-muted-foreground block text-[11px]">{isAr ? 'زيادة استهلاك المكيف بالخط:' : 'AC Highway Penalty:'}</span>
-              <span class="text-emerald-600 dark:text-emerald-400 font-bold text-sm">+4% إلى +5% فقط</span>
+              <span class="text-whatsapp dark:text-emerald-400 font-bold text-sm">+4% إلى +5% فقط</span>
             </div>
             <div class="rounded-lg bg-background p-2.5 border border-border text-center">
               <span class="text-muted-foreground block text-[11px]">{isAr ? 'زيادة فتح النوافذ على 120 كم:' : 'Open Windows Penalty @ 120km:'}</span>
-              <span class="text-rose-600 dark:text-rose-400 font-bold text-sm">+12% إلى +15% (مقاومة هواء)</span>
+              <span class="text-rose-700 dark:text-rose-400 font-bold text-sm">+12% إلى +15% (مقاومة هواء)</span>
             </div>
           </div>
         </div>

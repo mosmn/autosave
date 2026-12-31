@@ -2,6 +2,7 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import { getContentByLanguage } from '../../lib/content';
 import ComingSoonLink from '../../components/ComingSoonLink.astro';
+import ActionButton from '../../components/ui/ActionButton.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
 
 const lang = 'en' as const;
@@ -107,15 +108,16 @@ const aiContextLinks = [
                 <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Car delivered back to you</span></li>
                 <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Free part delivery</span></li>
               </ul>
-              <ComingSoonLink
+              <ActionButton
+                variant="gold"
+                fullWidth
                 href={pickupBookingUrl}
-                lang={lang}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 inline-flex w-full items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:shadow-lg hover:shadow-primary/20"
+                class="mt-5"
               >
                 {contact.bookNow}
-              </ComingSoonLink>
+              </ActionButton>
             </div>
           </div>
 
@@ -125,15 +127,14 @@ const aiContextLinks = [
           <div class="mt-8 rounded-xl border border-border bg-secondary/40 p-7">
             <h3 class="text-lg font-semibold mb-2 font-display">{contact.whatsappTitle}</h3>
             <p class="text-sm text-muted-foreground mb-4">{contact.whatsappDescription}</p>
-            <ComingSoonLink
+            <ActionButton
+              variant="whatsapp"
               href={generalWhatsappUrl}
-              lang={lang}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#25D366]/20 transition hover:bg-[#1ebe5d] hover:shadow-lg"
             >
               {contact.openWhatsapp}
-            </ComingSoonLink>
+            </ActionButton>
 
             <div class="mt-4 rounded-lg border border-border/70 bg-background/70 p-4">
               <h4 class="text-xs font-semibold font-display uppercase tracking-wider text-primary">AI Context</h4>

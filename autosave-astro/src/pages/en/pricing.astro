@@ -3,6 +3,8 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import { getContentByLanguage } from '../../lib/content';
 import { getLocalizedPath } from '../../lib/i18n';
 import ComingSoonLink from '../../components/ComingSoonLink.astro';
+import ActionButton from '../../components/ui/ActionButton.astro';
+import StatusBadge from '../../components/ui/StatusBadge.astro';
 import FAQSchema from '../../components/FAQSchema.astro';
 import { services } from '../../data/services';
 import { components as acComponents } from '../../data/components';
@@ -137,7 +139,13 @@ const pricingFaqs = [
 
         {/* Pickup Plan */}
         <div class="relative rounded-2xl border-2 border-primary bg-card p-8 shadow-lg" data-animate="fade-in-up" data-animate-delay="100">
-          <div class="absolute -top-4 start-1/2 -translate-x-1/2 rounded-full gold-gradient px-4 py-1 text-xs font-bold text-white">Most Popular</div>
+          <StatusBadge
+            variant="gold"
+            as="div"
+            class="absolute -top-4 start-1/2 -translate-x-1/2 px-4 py-1 font-bold"
+          >
+            Most Popular
+          </StatusBadge>
           <h3 class="text-xl font-bold font-display">Pickup & Return</h3>
           <p class="mt-2 text-sm text-muted-foreground">We pick up your car from your door and return it after repair.</p>
           <p class="mt-6 text-sm font-semibold text-primary">Service fee details are shared on request</p>
@@ -197,15 +205,16 @@ const pricingFaqs = [
             </div>
           </div>
           <div class="mt-8">
-            <ComingSoonLink
+            <ActionButton
+              variant="gold"
+              fullWidth
               href={pickupBookingUrl}
-              lang={lang}
               target="_blank"
               rel="noopener noreferrer"
-              class="block w-full rounded-lg gold-gradient gold-shimmer py-3 text-center text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
+              class="shadow-lg hover:shadow-xl"
             >
               Book Pickup
-            </ComingSoonLink>
+            </ActionButton>
           </div>
         </div>
       </div>
@@ -348,21 +357,21 @@ const pricingFaqs = [
           <h3 class="text-lg font-bold font-display mb-6">How Our Price Guarantee Works</h3>
           <div class="space-y-6">
             <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">1</div>
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-brand-gold-ink text-sm font-bold font-display">1</div>
               <div>
                 <h4 class="font-semibold text-sm">We Search & Compare</h4>
                 <p class="mt-1 text-sm text-muted-foreground">We contact multiple certified suppliers for the same part and compare prices.</p>
               </div>
             </div>
             <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">2</div>
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-brand-gold-ink text-sm font-bold font-display">2</div>
               <div>
                 <h4 class="font-semibold text-sm">We Choose the Best</h4>
                 <p class="mt-1 text-sm text-muted-foreground">We select the best price while ensuring part quality and compatibility with your car.</p>
               </div>
             </div>
             <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">3</div>
+              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-brand-gold-ink text-sm font-bold font-display">3</div>
               <div>
                 <h4 class="font-semibold text-sm">Price Match Promise</h4>
                 <p class="mt-1 text-sm text-muted-foreground">Found the same part cheaper elsewhere? We refund the difference within 48 hours.</p>
@@ -406,17 +415,18 @@ const pricingFaqs = [
       <div class="w-16 h-1 gold-gradient mx-auto mb-8 rounded-full" data-animate="scale-in"></div>
       <h2 class="text-3xl font-bold font-display mb-5" data-animate="fade-in-up">Get a Free Consultation</h2>
       <p class="text-lg text-[#f0ebe0]/65 max-w-2xl mx-auto mb-10" data-animate="fade-in-up" data-animate-delay="100">Contact us via WhatsApp for a quick initial diagnosis and service details. No commitment required.</p>
-      <ComingSoonLink
+      <ActionButton
+        variant="gold"
+        size="lg"
         href={contactWhatsAppUrl}
-        lang={lang}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center rounded-lg gold-gradient gold-shimmer px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
+        class="shadow-lg hover:shadow-xl"
         data-animate="fade-in-up"
         data-animate-delay="200"
       >
         Contact via WhatsApp
-      </ComingSoonLink>
+      </ActionButton>
     </div>
   </section>
 

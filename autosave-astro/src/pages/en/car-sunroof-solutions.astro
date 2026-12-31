@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ActionButton from '../../components/ui/ActionButton.astro';
 import { getLocalizedPath } from '../../lib/i18n';
 import { getWhatsAppComposeUrl } from '../../lib/whatsapp';
 
@@ -463,15 +464,16 @@ const faqSchema = {
             We provide car sunroof repair in Riyadh for BMW, Mercedes, GMC, Toyota, Lexus, and other major brands with model-specific diagnostics. Our service includes stuck sunroof repair, panoramic roof repair, leak sealing, and motor or rail correction.
         </p>
         <nav class="hero-animate hero-animate-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" aria-label="Quick action links">
-          <a
+          <ActionButton
+            variant="gold"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Book car sunroof solutions on WhatsApp"
-            class="inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
+            class="min-h-11 shadow-lg hover:shadow-xl"
           >
             Book on WhatsApp
-          </a>
+          </ActionButton>
           <a
             id="sunroof-language-switch"
             href={alternatePath}
@@ -590,15 +592,16 @@ const faqSchema = {
         </section>
 
         <footer class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <a
+          <ActionButton
+            variant="gold"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Book this sunroof service on WhatsApp"
-            class="inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-md"
+            class="min-h-11"
           >
             Book This Service
-          </a>
+          </ActionButton>
           <button
             id="service-modal-close-secondary"
             type="button"
@@ -822,15 +825,16 @@ const faqSchema = {
         <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#f0ebe0]/70 sm:text-lg">
           Start with a WhatsApp message and get an initial assessment aligned with your exact vehicle model.
         </p>
-        <a
+        <ActionButton
+          variant="gold"
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Start sunroof diagnosis over WhatsApp"
-          class="mt-8 inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
+          class="mt-8 min-h-11 px-8 py-3.5 shadow-lg hover:shadow-xl"
         >
           Start Diagnosis
-        </a>
+        </ActionButton>
         <div class="mx-auto mt-10 flex w-full max-w-sm flex-col items-center gap-3 rounded-2xl border border-white/35 bg-white px-5 py-5 shadow-lg shadow-black/10" data-animate="fade-in-up" data-animate-delay="200">
           <img
             src="/images/saudi-logo.png"

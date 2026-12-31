@@ -1,0 +1,77 @@
+---
+/**
+ * ActionButton — shared high-contrast CTA button/link primitive.
+ * Enforces WCAG 2.2 AA contrast tokens across light and dark surfaces.
+ *
+ * Variants:
+ *   - "gold"     — Desert Luxury gold gradient with dark navy ink (#0c1b2e, 7.16:1–10.32:1)
+ *   - "whatsapp" — Semantic WhatsApp green (#127838, hover #0f652e) with white text (5.57:1 / 7.19:1)
+ *   - "primary"  — Context-aware primary surface (--primary / --primary-foreground, 6.72:1 light / 10.32:1 dark)
+ *   - "neutral"  — Bordered card surface with foreground ink
+ */
+export interface Props {
+  variant?: 'gold' | 'whatsapp' | 'primary' | 'neutral';
+  size?: 'sm' | 'md' | 'lg' | 'icon';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  shimmer?: boolean;
+  fullWidth?: boolean;
+  class?: string;
+  id?: string;
+  target?: string;
+  rel?: string;
+  style?: string;
+  'aria-label'?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = 'gold',
+  size = 'md',
+  href,
+  type = 'button',
+  shimmer,
+  fullWidth = false,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const useShimmer = shimmer ?? variant === 'gold';
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  gold: `gold-gradient text-brand-gold-ink shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30${useShimmer ? ' gold-shimmer' : ''}`,
+  whatsapp: 'bg-whatsapp text-whatsapp-foreground shadow-md shadow-whatsapp/20 hover:bg-whatsapp-hover hover:shadow-lg',
+  primary: 'bg-primary text-primary-foreground shadow-md hover:bg-primary/90',
+  neutral: 'border border-border bg-card text-foreground hover:bg-secondary hover:border-primary/40',
+};
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'rounded-xl px-4 py-2 text-xs',
+  md: 'rounded-lg px-6 py-3 text-sm',
+  lg: 'rounded-lg px-7 py-3.5 text-base',
+  icon: 'rounded-full',
+};
+
+const baseClasses =
+  'inline-flex items-center justify-center gap-2 font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+
+const classes = [
+  baseClasses,
+  variantClasses[variant],
+  sizeClasses[size],
+  fullWidth ? 'w-full' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{href ? (
+  <a href={href} class={classes} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button type={type} class={classes} {...rest}>
+    <slot />
+  </button>
+)}

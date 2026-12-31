@@ -1,7 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import { getContentByLanguage } from '../../lib/content';
-import ComingSoonLink from '../../components/ComingSoonLink.astro';
+import ActionButton from '../../components/ui/ActionButton.astro';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
 
 const lang = 'en' as const;
@@ -109,7 +109,7 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
             data-animate="fade-in-up"
             data-animate-delay={String((i + 1) * 150)}
           >
-            <div class="inline-flex h-12 w-12 items-center justify-center rounded-full gold-gradient text-white font-bold font-display mb-5 shadow-lg shadow-primary/20">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-full gold-gradient text-brand-gold-ink font-bold font-display mb-5 shadow-lg shadow-primary/20">
               {i + 1}
             </div>
             <h3 class="text-lg font-semibold mb-2 font-display">{step.title}</h3>
@@ -127,17 +127,18 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
       <div class="w-16 h-1 gold-gradient mx-auto mb-8 rounded-full" data-animate="scale-in"></div>
       <h2 class="text-3xl font-bold font-display mb-5" data-animate="fade-in-up">{about.ctaTitle}</h2>
       <p class="text-lg text-[#f0ebe0]/65 max-w-2xl mx-auto mb-10" data-animate="fade-in-up" data-animate-delay="100">{about.ctaDescription}</p>
-      <ComingSoonLink
+      <ActionButton
+        variant="gold"
+        size="lg"
         href={contactWhatsAppUrl}
-        lang={lang}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center rounded-lg gold-gradient gold-shimmer px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
+        class="shadow-lg hover:shadow-xl"
         data-animate="fade-in-up"
         data-animate-delay="200"
       >
         {about.ctaButton}
-      </ComingSoonLink>
+      </ActionButton>
     </div>
   </section>
 </PageLayout>

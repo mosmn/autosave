@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionButton from '../components/ui/ActionButton.astro';
 import { getLocalizedPath } from '../lib/i18n';
 import { getWhatsAppComposeUrl } from '../lib/whatsapp';
 
@@ -452,15 +453,16 @@ const faqSchema = {
             نوفر تصليح فتحة سقف السيارة في الرياض لسيارات BMW ومرسيدس وجمس وتويوتا ولكزس وغيرها مع تشخيص دقيق حسب الموديل. تشمل الخدمة إصلاح تعليق الفتحة، إصلاح البانوراما، علاج تسريب الماء، وصيانة المحرك أو السكة.
         </p>
         <nav class="hero-animate hero-animate-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" aria-label="روابط الإجراء السريع">
-          <a
+          <ActionButton
+            variant="gold"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="احجز خدمة حلول فتحة سقف السيارة عبر واتساب"
-            class="inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
+            class="min-h-11 shadow-lg hover:shadow-xl"
           >
             احجز عبر واتساب
-          </a>
+          </ActionButton>
           <a
             id="sunroof-language-switch"
             href={alternatePath}
@@ -579,15 +581,16 @@ const faqSchema = {
         </section>
 
         <footer class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <a
+          <ActionButton
+            variant="gold"
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="احجز خدمة فتحة السقف عبر واتساب"
-            class="inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-md"
+            class="min-h-11"
           >
             احجز هذه الخدمة
-          </a>
+          </ActionButton>
           <button
             id="service-modal-close-secondary"
             type="button"
@@ -811,15 +814,16 @@ const faqSchema = {
         <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-[#f0ebe0]/70 sm:text-lg">
           ابدأ الآن برسالة واتساب واحصل على تقييم مبدئي للحالة مع توجيه مناسب لنوع سيارتك.
         </p>
-        <a
+        <ActionButton
+          variant="gold"
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="ابدأ التواصل عبر واتساب لحلول فتحة السقف"
-          class="mt-8 inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
+          class="mt-8 min-h-11 px-8 py-3.5 shadow-lg hover:shadow-xl"
         >
           ابدأ التشخيص الآن
-        </a>
+        </ActionButton>
         <div class="mx-auto mt-10 flex w-full max-w-sm flex-col items-center gap-3 rounded-2xl border border-white/35 bg-white px-5 py-5 shadow-lg shadow-black/10" data-animate="fade-in-up" data-animate-delay="200">
           <img
             src="/images/saudi-logo.png"
