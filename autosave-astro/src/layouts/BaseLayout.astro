@@ -137,73 +137,118 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       })();
     </script>
 
-        {/* WhatsApp force-send interception + Arabic greeting — Arabic pages only. */}
-    {lang === 'ar' && (
-      <script is:inline>
-        (function() {
-          var ARABIC_GREETING = 'السلام عليكم ورحمه الله وبركاته';
-          var STORAGE_INTENT_KEY = 'autosave_chat_intent';
-          var STORAGE_HISTORY_KEY = 'autosave_chat_history';
+    {/* WhatsApp click tracking (bilingual) + Arabic greeting preservation (Arabic pages only). */}
+    <script is:inline define:vars={{ lang }}>
+      (function() {
+        var ARABIC_GREETING = 'السلام عليكم ورحمه الله وبركاته';
+        var STORAGE_INTENT_KEY = 'autosave_chat_intent';
+        var STORAGE_HISTORY_KEY = 'autosave_chat_history';
 
-          function prependGreeting(message) {
-            if (!message) return ARABIC_GREETING;
-            // Upgrade "السلام عليكم" → full greeting
-            var shortRe = /^السلام عليكم/;
-            if (shortRe.test(message)) {
-              return message.replace(shortRe, ARABIC_GREETING);
-            }
-            return ARABIC_GREETING + '\n' + message;
+        function prependGreeting(message) {
+          var trimmed = (message || '').trim();
+          if (!trimmed) return ARABIC_GREETING;
+          if (trimmed.indexOf(ARABIC_GREETING) === 0) {
+            return trimmed;
           }
-
-          function saveChatIntent(message) {
-            try {
-              var data = { intent: 'whatsapp_redirect', message: message || '', pageUrl: window.location.href, pageTitle: document.title, timestamp: new Date().toISOString() };
-              localStorage.setItem(STORAGE_INTENT_KEY, JSON.stringify(data));
-              var history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
-              history.push(data);
-              if (history.length > 50) history = history.slice(-50);
-              localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
-            } catch (e) {}
+          // Upgrade "السلام عليكم" → full greeting
+          var shortRe = /^السلام عليكم/;
+          if (shortRe.test(trimmed)) {
+            return trimmed.replace(shortRe, ARABIC_GREETING);
           }
+          return ARABIC_GREETING + '\n' + trimmed;
+        }
 
-          function extractMessageFromHref(href) {
-            try { var url = new URL(href, window.location.origin); return decodeURIComponent(url.searchParams.get('text') || ''); }
-            catch (e) { return ''; }
+        function saveChatIntent(message) {
+          try {
+            var data = { intent: 'whatsapp_redirect', message: message || '', pageUrl: window.location.href, pageTitle: document.title, timestamp: new Date().toISOString() };
+            localStorage.setItem(STORAGE_INTENT_KEY, JSON.stringify(data));
+            var history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
+            history.push(data);
+            if (history.length > 50) history = history.slice(-50);
+            localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
+          } catch (e) {}
+        }
+
+        function extractMessageFromHref(href) {
+          try {
+            var url = new URL(href, window.location.origin);
+            return url.searchParams.get('text') || '';
+          } catch (e) {
+            return '';
           }
+        }
 
-          function buildWhatsAppUrlWithGreeting(href) {
-            try {
-              var url = new URL(href, window.location.origin);
-              var phone = url.pathname.replace(/^\//, '');
-              return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(ARABIC_GREETING);
-            } catch (e) { return href; }
+        function buildWhatsAppUrlWithGreeting(href) {
+          try {
+            var url = new URL(href, window.location.origin);
+            var existingText = extractMessageFromHref(href);
+            var composedText = prependGreeting(existingText);
+            url.searchParams.set('text', composedText);
+            return url.toString();
+          } catch (e) {
+            return href;
           }
+        }
 
-          function isWhatsAppLink(a) {
-            var h = (a.getAttribute('href') || '').toLowerCase();
-            return h.indexOf('wa.me') !== -1 || h.indexOf('whatsapp.com') !== -1 || h.indexOf('api.whatsapp') !== -1;
+        function isWhatsAppLink(a) {
+          var h = (a.getAttribute('href') || '').toLowerCase();
+          return h.indexOf('wa.me') !== -1 || h.indexOf('whatsapp.com') !== -1 || h.indexOf('api.whatsapp') !== -1;
+        }
+
+        function getCtaSource(el) {
+          var explicit = el.getAttribute('data-cta-source');
+          if (explicit) return explicit;
+          if (el.id) return el.id;
+          if (el.closest) {
+            if (el.closest('header, nav')) return 'header';
+            if (el.closest('footer')) return 'footer';
+            if (el.closest('#freon-calculator-widget')) return 'freon_calculator';
           }
+          return 'inline_cta';
+        }
 
-          // Intercept WhatsApp <a> links on Arabic pages:
-          // Redirect with the Arabic greeting as the message, no confirm dialog.
-          document.addEventListener('click', function(e) {
-            var el = e.target;
-            while (el && el !== document) {
-              if (el.id === 'whatsapp-float-btn') return; // Handled by WhatsAppFloat
-              if (el.tagName === 'A' && isWhatsAppLink(el)) {
-                e.preventDefault(); e.stopPropagation();
-                var orig = el.getAttribute('href') || '';
-                saveChatIntent(ARABIC_GREETING);
-                var nu = buildWhatsAppUrlWithGreeting(orig);
-                window.open(nu, '_blank', 'noopener,noreferrer');
-                return;
-              }
-              el = el.parentElement;
-            }
+        function trackWhatsAppClick(ctaSource, hasPrefilledContext, destinationUrl) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'whatsapp_click',
+            language: lang,
+            page_path: window.location.pathname,
+            cta_source: ctaSource,
+            has_prefilled_context: Boolean(hasPrefilledContext),
+            destination_url: destinationUrl
           });
-        })();
-      </script>
-    )}
+        }
+
+        // Track WhatsApp <a> clicks across Arabic and English pages.
+        // On Arabic pages only, prepend the formal Arabic greeting while preserving prefilled context.
+        document.addEventListener('click', function(e) {
+          var el = e.target;
+          while (el && el !== document) {
+            if (el.id === 'whatsapp-float-btn') return; // Handled by WhatsAppFloat
+            if (el.tagName === 'A' && isWhatsAppLink(el)) {
+              var orig = el.getAttribute('href') || '';
+              var existingText = extractMessageFromHref(orig);
+              var hasPrefilledContext = Boolean(existingText.trim());
+              var ctaSource = getCtaSource(el);
+
+              if (lang === 'ar') {
+                e.preventDefault();
+                e.stopPropagation();
+                var composedText = prependGreeting(existingText);
+                var destinationUrl = buildWhatsAppUrlWithGreeting(orig);
+                trackWhatsAppClick(ctaSource, hasPrefilledContext, destinationUrl);
+                saveChatIntent(composedText);
+                window.open(destinationUrl, '_blank', 'noopener,noreferrer');
+              } else {
+                trackWhatsAppClick(ctaSource, hasPrefilledContext, orig);
+              }
+              return;
+            }
+            el = el.parentElement;
+          }
+        });
+      })();
+    </script>
 
   </body>
 </html>

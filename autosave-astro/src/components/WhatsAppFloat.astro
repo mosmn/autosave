@@ -32,7 +32,7 @@ const arabicWhatsAppUrl = getWhatsAppComposeUrl(prependArabicGreeting());
   </svg>
 </button>
 
-<script is:inline define:vars={{ isAr, arabicWhatsAppUrl }}>
+<script is:inline define:vars={{ lang, isAr, arabicWhatsAppUrl }}>
   (function() {
     var STORAGE_INTENT_KEY = 'autosave_chat_intent';
     var STORAGE_HISTORY_KEY = 'autosave_chat_history';
@@ -60,13 +60,25 @@ const arabicWhatsAppUrl = getWhatsAppComposeUrl(prependArabicGreeting());
         if (el.id === 'whatsapp-float-btn') {
           e.preventDefault();
           e.stopPropagation();
-                    if (isAr) {
+          var destinationUrl = isAr
+            ? arabicWhatsAppUrl
+            : (el.getAttribute('data-whatsapp-fallback') || 'https://wa.me/966537133080');
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'whatsapp_click',
+            language: lang,
+            page_path: window.location.pathname,
+            cta_source: 'floating_button',
+            has_prefilled_context: false,
+            destination_url: destinationUrl
+          });
+          if (isAr) {
             // Arabic page → redirect to WhatsApp with the greeting as the message
             saveChatIntent('السلام عليكم ورحمه الله وبركاته');
-            window.open(arabicWhatsAppUrl, '_blank', 'noopener,noreferrer');
+            window.open(destinationUrl, '_blank', 'noopener,noreferrer');
           } else {
             // English page → fallback to WhatsApp
-            window.open(el.getAttribute('data-whatsapp-fallback') || 'https://wa.me/966537133080', '_blank', 'noopener,noreferrer');
+            window.open(destinationUrl, '_blank', 'noopener,noreferrer');
           }
           return;
         }
