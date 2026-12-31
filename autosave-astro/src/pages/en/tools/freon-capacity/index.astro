@@ -50,6 +50,11 @@ const faqs = [
     answer:
       'No. Automotive air conditioning systems are hermetically sealed closed loops. If refrigerant is low, an active leak exists. Laser leak inspection is essential prior to refilling.',
   },
+  {
+    question: 'How much Freon does a standard sedan take compared to a dual-AC SUV?',
+    answer:
+      'A standard sedan typically requires 400 to 550 grams of refrigerant (roughly 1.5 to 2 small cans), while large dual-AC SUVs (such as Land Cruiser, Tahoe, and Patrol) require 900 to 1050 grams.',
+  },
 ];
 ---
 
@@ -265,6 +270,21 @@ const faqs = [
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
           </a>
+        </div>
+      </div>
+
+      {/* FAQ Section */}
+      <div>
+        <h2 class="text-2xl font-bold font-display text-foreground sm:text-3xl mb-6">
+          Frequently Asked Questions About Car AC Freon Capacity
+        </h2>
+        <div class="space-y-4">
+          {faqs.map((faq) => (
+            <div class="rounded-xl border border-border bg-card p-5">
+              <h3 class="font-bold text-foreground text-base sm:text-lg">{faq.question}</h3>
+              <p class="mt-2 text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
         </div>
       </div>
     </div>

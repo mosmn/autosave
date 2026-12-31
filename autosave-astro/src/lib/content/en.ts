@@ -146,10 +146,10 @@ export const enContent = {
       ],
     },
     trustBadges: [
-      { label: "Best Price Guarantee", description: "We match any lower price" },
-      { label: "workshop", description: "alternative solutions to your issues" },
-      { label: "Fast Turnaround", description: "Same-day service available" },
-      { label: "Genuine Parts", description: "High quality aftermarket" },
+      { label: "Free Inspection", description: "Accurate AC check before repair" },
+      { label: "Certified Warranty", description: "Guaranteed parts and workmanship" },
+      { label: "Tabby & Tamara", description: "4 interest-free monthly payments" },
+      { label: "Old Industrial, Riyadh", description: "Dedicated AC specialist workshop" },
     ],
     benefits: {
       eyebrow: "Why Choose Us",

@@ -145,9 +145,10 @@ export const arContent = {
       ],
     },
     trustBadges: [
-      { label: "ضمان أفضل سعر", description: "نطابق أي سعر أقل" },
-      { label: "إنجاز سريع", description: "إمكانية خدمة نفس اليوم" },
-      { label: "قطع أصلية", description: " بدائل عالية الجودة" },
+      { label: "فحص وتشخيص مجاني", description: "كشف دقيق قبل الإصلاح" },
+      { label: "ضمان معتمد", description: "ضمان شامل على الخدمة والقطع" },
+      { label: "تقسيط تابي وتمارا", description: "4 دفعات شهرية بدون فوائد" },
+      { label: "الصناعية القديمة بالرياض", description: "ورشة متخصصة وموقع سهل الوصول" },
     ],
     benefits: {
       eyebrow: "لماذا نحن",
