@@ -1,66 +1,117 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  CLEANUP_REPORT_RELATIVE_PATH,
+  DEFAULT_SCAN_CONCURRENCY,
+  hasNoindexMeta,
+  isRedirectShimPage,
+  listHtmlFiles,
+  mapWithConcurrency,
+  readHtmlHead,
+} from './lib/html-noindex-scan.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const projectRoot = path.resolve(__dirname, '..');
-const distDir = path.join(projectRoot, 'dist');
-const deployDir = path.join(projectRoot, 'deploy-dist');
+const defaultProjectRoot = path.resolve(__dirname, '..');
+const DEFAULT_REPORT_MAX_AGE_MS = 5 * 60 * 1000;
+const MTIME_TOLERANCE_MS = 1000;
 
-async function listHtmlFiles(dir) {
-  const entries = await fs.readdir(dir, { withFileTypes: true });
-  const files = [];
+function formatViolationError(violations) {
+  return new Error(
+    `deploy-dist contains noindex pages:\n${violations.map((v) => ` - ${v}`).join('\n')}`
+  );
+}
 
-  for (const entry of entries) {
-    const fullPath = path.join(dir, entry.name);
+export async function readFreshCleanupReport({
+  reportPath,
+  distDir,
+  maxAgeMs = DEFAULT_REPORT_MAX_AGE_MS,
+  nowMs = Date.now(),
+}) {
+  try {
+    const [raw, reportStat, distStat] = await Promise.all([
+      fs.readFile(reportPath, 'utf8'),
+      fs.stat(reportPath),
+      fs.stat(distDir),
+    ]);
 
-    if (entry.isDirectory()) {
-      files.push(...(await listHtmlFiles(fullPath)));
-      continue;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.remainingNoindexPaths) || typeof parsed.generatedAt !== 'string') {
+      return null;
     }
 
-    if (entry.isFile() && entry.name.endsWith('.html')) {
-      files.push(fullPath);
+    const generatedAtMs = Date.parse(parsed.generatedAt);
+    if (!Number.isFinite(generatedAtMs)) {
+      return null;
+    }
+
+    const ageMs = nowMs - generatedAtMs;
+    if (ageMs < -60_000 || ageMs > maxAgeMs) {
+      return null;
+    }
+
+    if (reportStat.mtimeMs + MTIME_TOLERANCE_MS < distStat.mtimeMs) {
+      return null;
+    }
+
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export async function validateDeployDirNoNoindex(options = {}) {
+  const projectRoot = options.projectRoot ?? defaultProjectRoot;
+  const distDir = options.distDir ?? path.join(projectRoot, 'dist');
+  const deployDir = options.deployDir ?? path.join(projectRoot, 'deploy-dist');
+  const reportPath = options.reportPath ?? path.join(projectRoot, CLEANUP_REPORT_RELATIVE_PATH);
+  const useCleanupReport = options.useCleanupReport ?? false;
+  const maxReportAgeMs = options.maxReportAgeMs ?? DEFAULT_REPORT_MAX_AGE_MS;
+  const concurrency = options.concurrency ?? DEFAULT_SCAN_CONCURRENCY;
+
+  if (useCleanupReport) {
+    const report = await readFreshCleanupReport({
+      reportPath,
+      distDir,
+      maxAgeMs: maxReportAgeMs,
+    });
+
+    if (report) {
+      if (report.remainingNoindexPaths.length > 0) {
+        throw formatViolationError(report.remainingNoindexPaths);
+      }
+      return { usedCleanupReport: true, scannedFiles: 0 };
     }
   }
 
-  return files;
-}
-
-function hasNoindexMeta(html) {
-  const metaTags = html.match(/<meta\b[^>]*>/gi) ?? [];
-
-  return metaTags.some((tag) => {
-    const isRobotsMeta = /name\s*=\s*["']robots["']/i.test(tag);
-    const hasNoindex = /content\s*=\s*["'][^"']*noindex/i.test(tag);
-    return isRobotsMeta && hasNoindex;
-  });
-}
-
-function isRedirectShimPage(html) {
-  return /<meta\s+http-equiv\s*=\s*["']refresh["']/i.test(html) && /<title>\s*Redirecting to:/i.test(html);
-}
-
-async function validateDeployDirNoNoindex() {
   const htmlFiles = await listHtmlFiles(deployDir);
-  const violations = [];
+  const results = await mapWithConcurrency(
+    htmlFiles,
+    async (filePath) => {
+      const html = await readHtmlHead(filePath);
+      if (hasNoindexMeta(html) && !isRedirectShimPage(html)) {
+        return path.relative(deployDir, filePath).split(path.sep).join('/');
+      }
+      return null;
+    },
+    concurrency
+  );
 
-  for (const filePath of htmlFiles) {
-    const html = await fs.readFile(filePath, 'utf8');
-    if (hasNoindexMeta(html) && !isRedirectShimPage(html)) {
-      violations.push(path.relative(deployDir, filePath).split(path.sep).join('/'));
-    }
-  }
+  const violations = results.filter(Boolean).sort();
 
   if (violations.length > 0) {
-    throw new Error(
-      `deploy-dist contains noindex pages:\n${violations.map((v) => ` - ${v}`).join('\n')}`
-    );
+    throw formatViolationError(violations);
   }
+
+  return { usedCleanupReport: false, scannedFiles: htmlFiles.length };
 }
 
-async function main() {
+export async function prepareDistDeploy(options = {}) {
+  const projectRoot = options.projectRoot ?? defaultProjectRoot;
+  const distDir = options.distDir ?? path.join(projectRoot, 'dist');
+  const deployDir = options.deployDir ?? path.join(projectRoot, 'deploy-dist');
+
   try {
     await fs.access(distDir);
   } catch {
@@ -70,12 +121,21 @@ async function main() {
   await fs.rm(deployDir, { recursive: true, force: true });
   await fs.cp(distDir, deployDir, { recursive: true });
 
-  await validateDeployDirNoNoindex();
+  const validation = await validateDeployDirNoNoindex({
+    ...options,
+    projectRoot,
+    distDir,
+    deployDir,
+  });
 
   console.log('[deploy-dist] deploy-dist prepared from dist with no noindex pages.');
+  return validation;
 }
 
-main().catch((error) => {
-  console.error('[deploy-dist] failed:', error.message);
-  process.exitCode = 1;
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  const useCleanupReport = process.argv.slice(2).includes('--use-cleanup-report');
+  prepareDistDeploy({ useCleanupReport }).catch((error) => {
+    console.error('[deploy-dist] failed:', error.message);
+    process.exitCode = 1;
+  });
+}

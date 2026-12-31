@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/move-noindex-to-backup.mjs",
-    "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs",
+    "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs --use-cleanup-report",
     "deploy:dist": "pnpm build:dist",
     "preview": "astro preview",
     "astro": "astro"
