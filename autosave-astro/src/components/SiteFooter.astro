@@ -2,6 +2,7 @@
 import type { Language } from '../lib/i18n';
 import { getContentByLanguage } from '../lib/content';
 import { getLocalizedPath } from '../lib/i18n';
+import { getPricingData } from '../data/pricing';
 
 interface Props {
   lang: Language;
@@ -16,7 +17,9 @@ const commercialRegistrationLabel = lang === 'ar' ? 'رقم السجل التج�
 const saudiLogoAlt = lang === 'ar' ? 'شعار السجل التجاري السعودي' : 'Saudi commercial registration logo';
 const aiContextTitle = lang === 'ar' ? 'سياق الذكاء الاصطناعي' : 'AI Context';
 const aiContextAriaLabel = lang === 'ar' ? 'روابط سياق الذكاء الاصطناعي' : 'AI context links';
-const paymentMethodsTitle = lang === 'ar' ? 'التقسيط المتاح' : 'Split payments available';
+const pricingData = getPricingData(lang);
+const paymentMethodsTitle = pricingData.bnpl.footerTitle;
+const bnplProviders = pricingData.bnpl.providers;
 const aiContextLinks = [
   { label: 'Index', href: '/llms.txt' },
   { label: 'EN', href: '/llms-en.txt' },
@@ -64,24 +67,21 @@ function resolveFooterHref(href: string): string {
         <div class="space-y-2">
           <p class="text-xs font-semibold uppercase tracking-wider text-primary">{paymentMethodsTitle}</p>
           <div class="flex flex-wrap items-center gap-3">
-            <a
-              href="https://tabby.ai/ar-AE"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={lang === 'ar' ? 'الدفع عبر تابي' : 'Pay with Tabby'}
-              class="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-white px-3 py-2 transition hover:border-primary/50"
-            >
-              <img src="/images/tabby.png" alt={lang === 'ar' ? 'شعار تابي' : 'Tabby payment logo'} width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-            </a>
-            <a
-              href="https://tamara.co/ar-sa"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={lang === 'ar' ? 'الدفع عبر تمارا' : 'Pay with Tamara'}
-              class="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-white px-3 py-2 transition hover:border-primary/50"
-            >
-              <img src="/images/tammara.png" alt={lang === 'ar' ? 'شعار تمارا' : 'Tamara payment logo'} width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-            </a>
+            {bnplProviders.map((provider) => (
+              <span
+                aria-label={provider.staticBadgeLabel}
+                class="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-white px-3 py-2"
+              >
+                <img
+                  src={provider.logoSrc}
+                  alt={provider.logoAlt}
+                  width="108"
+                  height="36"
+                  loading="lazy"
+                  class="h-8 w-auto object-contain"
+                />
+              </span>
+            ))}
           </div>
         </div>
       </div>
