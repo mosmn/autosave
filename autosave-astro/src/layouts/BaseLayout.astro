@@ -115,24 +115,51 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {/* Scroll-triggered animation observer */}
     <script is:inline>
       (function() {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
+        const reducedMotionQuery =
+          typeof window.matchMedia === 'function'
+            ? window.matchMedia('(prefers-reduced-motion: reduce)')
+            : null;
+
+        function revealAll() {
+          document.querySelectorAll('[data-animate]').forEach((el) => {
+            el.classList.add('is-visible');
+          });
+        }
+
+        function init() {
+          if ((reducedMotionQuery && reducedMotionQuery.matches) || !('IntersectionObserver' in window)) {
+            revealAll();
+            return;
+          }
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+          );
+
+          document.querySelectorAll('[data-animate]').forEach((el) => observer.observe(el));
+
+          if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
+            reducedMotionQuery.addEventListener('change', (event) => {
+              if (event.matches) {
+                observer.disconnect();
+                revealAll();
               }
             });
-          },
-          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-        );
-        function observe() {
-          document.querySelectorAll('[data-animate]').forEach((el) => observer.observe(el));
+          }
         }
+
         if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', observe);
+          document.addEventListener('DOMContentLoaded', init);
         } else {
-          observe();
+          init();
         }
       })();
     </script>

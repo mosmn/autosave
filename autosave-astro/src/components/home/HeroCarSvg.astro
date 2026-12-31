@@ -277,14 +277,14 @@
   }
 
   /* ===== Animation Classes ===== */
-  .hero-scanner      { animation: heroScanline 4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-  .hero-node-1       { animation: heroFloatUpDown 4s ease-in-out infinite; }
-  .hero-node-2       { animation: heroFloatDownUp 5s ease-in-out infinite; }
-  .hero-node-3       { animation: heroFloatUpDown 4.5s ease-in-out infinite; }
-  .hero-pulse-copper { animation: heroPulseCopper 2.5s infinite; transform-origin: center; }
-  .hero-pulse-gold   { animation: heroPulseGold 2s infinite; transform-origin: center; }
-  .hero-wheel-spin   { transform-origin: center; animation: heroSpinSlow 10s linear infinite; }
-  .hero-flow-line    { stroke-dasharray: 8 8; animation: heroDashFlow 1s linear infinite; }
+  .hero-scanner      { animation: heroScanline 4s cubic-bezier(0.4, 0, 0.2, 1) 1 forwards; }
+  .hero-node-1       { animation: heroFloatUpDown 4s ease-in-out 1 forwards; }
+  .hero-node-2       { animation: heroFloatDownUp 4.5s ease-in-out 1 forwards; }
+  .hero-node-3       { animation: heroFloatUpDown 4.5s ease-in-out 1 forwards; }
+  .hero-pulse-copper { animation: heroPulseCopper 2s ease-in-out 2 forwards; transform-origin: center; }
+  .hero-pulse-gold   { animation: heroPulseGold 2s ease-in-out 2 forwards; transform-origin: center; }
+  .hero-wheel-spin   { transform-origin: center; animation: heroSpinSlow 4s ease-out 1 forwards; }
+  .hero-flow-line    { stroke-dasharray: 8 8; animation: heroDashFlow 1s linear 4 forwards; }
 
   /* Reduce motion for accessibility */
   @media (prefers-reduced-motion: reduce) {
@@ -297,6 +297,10 @@
     .hero-wheel-spin,
     .hero-flow-line {
       animation: none;
+    }
+
+    .hero-scanner {
+      opacity: 0;
     }
   }
 </style>

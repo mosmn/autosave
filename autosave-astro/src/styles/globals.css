@@ -286,7 +286,7 @@ details .faq-answer-inner {
 }
 
 .whatsapp-pulse {
-  animation: whatsappPulse 2.5s ease-in-out infinite;
+  animation: whatsappPulse 2s ease-in-out 2;
 }
 
 @keyframes floatEntrance {
@@ -485,9 +485,51 @@ details[data-mobile-submenu][open] .mobile-submenu-panel-inner {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .whatsapp-pulse,
+  .whatsapp-entrance,
+  .hero-animate,
   .installment-slide {
     animation: none;
   }
+
+  .whatsapp-pulse,
+  .whatsapp-entrance,
+  .card-hover-lift,
+  .nav-link-hover::after,
+  .mobile-menu-enter,
+  details[data-mobile-submenu] .mobile-submenu-panel,
+  details[data-mobile-submenu] .mobile-submenu-panel-inner,
+  details .faq-answer-wrapper,
+  .blog-card-image::after {
+    transition: none;
+  }
+
+  .whatsapp-pulse:hover,
+  .whatsapp-entrance:hover,
+  .card-hover-lift:hover,
+  details[data-mobile-submenu] .mobile-submenu-panel-inner {
+    transform: none;
+  }
+
+  .gold-shimmer::after {
+    transition: none;
+    display: none;
+  }
+
+  .hero-animate {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-animate],
+  [data-animate].is-visible,
+  [data-animate-delay].is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    transition-delay: 0s;
+  }
+
   .installment-slide:first-child {
     opacity: 1;
     transform: none;
