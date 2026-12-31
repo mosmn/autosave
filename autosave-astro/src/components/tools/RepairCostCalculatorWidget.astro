@@ -62,7 +62,7 @@ const isAr = lang === 'ar';
       <div class="relative">
         <select
           id="calc-veh-tier"
-          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary"
         >
           {vehicleTiers.map((tier) => (
             <option value={tier.id}>
@@ -87,7 +87,7 @@ const isAr = lang === 'ar';
       <div class="relative">
         <select
           id="calc-job"
-          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary"
         >
           {serviceJobs.map((job) => (
             <option value={job.id}>
@@ -112,7 +112,7 @@ const isAr = lang === 'ar';
       <div class="relative">
         <select
           id="calc-parts-tier"
-          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary"
         >
           <option value="denso">{isAr ? 'دينسو معتمد (Denso OEM Supplier)' : 'Denso Certified OEM Supplier'}</option>
           <option value="oem">{isAr ? 'وكالة رسمية أصلية (Genuine Dealership)' : 'Official Genuine Dealership'}</option>

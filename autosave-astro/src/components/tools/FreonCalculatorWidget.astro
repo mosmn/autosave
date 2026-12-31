@@ -61,7 +61,7 @@ const isAr = lang === 'ar';
       <div class="relative">
         <select
           id="calc-brand"
-          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary"
         >
           <option value="">{isAr ? '-- اختر الشركة المصنعة --' : '-- Select Vehicle Make --'}</option>
         </select>
@@ -82,7 +82,7 @@ const isAr = lang === 'ar';
         <select
           id="calc-model"
           disabled
-          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition disabled:opacity-50 disabled:cursor-not-allowed focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition disabled:opacity-50 disabled:cursor-not-allowed focus:border-primary"
         >
           <option value="">{isAr ? '-- اختر الموديل --' : '-- Select Model --'}</option>
         </select>
@@ -103,7 +103,7 @@ const isAr = lang === 'ar';
         <select
           id="calc-year"
           disabled
-          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition disabled:opacity-50 disabled:cursor-not-allowed focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition disabled:opacity-50 disabled:cursor-not-allowed focus:border-primary"
         >
           <option value="">{isAr ? '-- سنة الصنع --' : '-- Year Range --'}</option>
         </select>

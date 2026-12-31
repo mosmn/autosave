@@ -53,7 +53,7 @@ const initialResult = calculateAcFuelCost({
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {Object.values(ENGINE_CATEGORIES).map((engine, idx) => (
-              <label class="relative flex flex-col p-3.5 rounded-2xl border cursor-pointer transition-all border-border bg-background hover:border-primary/50 [&:has(input:checked)]:border-primary [&:has(input:checked)]:bg-primary/5 [&:has(input:checked)]:ring-1 [&:has(input:checked)]:ring-primary">
+              <label class="radio-card-focus relative flex flex-col p-3.5 rounded-2xl border cursor-pointer transition-all border-border bg-background hover:border-primary/50 [&:has(input:checked)]:border-primary [&:has(input:checked)]:bg-primary/5 [&:has(input:checked)]:ring-1 [&:has(input:checked)]:ring-primary">
                 <input
                   type="radio"
                   name="calc-engine"
@@ -79,7 +79,7 @@ const initialResult = calculateAcFuelCost({
           </label>
           <div class="grid grid-cols-3 gap-2.5">
             {Object.values(SAUDI_FUEL_PRICES).map((fuel, idx) => (
-              <label class="relative flex flex-col items-center justify-center p-3 rounded-2xl border cursor-pointer text-center transition-all border-border bg-background hover:border-primary/50 [&:has(input:checked)]:border-primary [&:has(input:checked)]:bg-primary/5 [&:has(input:checked)]:ring-1 [&:has(input:checked)]:ring-primary">
+              <label class="radio-card-focus relative flex flex-col items-center justify-center p-3 rounded-2xl border cursor-pointer text-center transition-all border-border bg-background hover:border-primary/50 [&:has(input:checked)]:border-primary [&:has(input:checked)]:bg-primary/5 [&:has(input:checked)]:ring-1 [&:has(input:checked)]:ring-primary">
                 <input
                   type="radio"
                   name="calc-fuel"
