@@ -22,7 +22,7 @@ export const blogPosts: BlogPost[] = [
     title: "Car AC Not Cooling? 10 Common Causes & How to Fix Them",
     excerpt:
       "Is your car air conditioning blowing warm air? Discover the top 10 reasons your car AC stops cooling and learn the exact steps to diagnose and fix each issue before summer hits.",
-    image: "/images/blog/car-ac-not-cooling.jpeg",
+    image: "/images/blog/car-ac-not-cooling.webp",
     imageAlt: "Person in car touching AC vent that is not blowing cold air",
     date: "2026-02-10",
     readTime: "8 min read",
@@ -448,8 +448,8 @@ Annual AC service (which includes checking refrigerant levels, testing performan
     title: "7 Reasons Your Car AC Smells Bad (And How to Fix It)",
     excerpt:
       "Bad smell from your car AC vents? Learn the most common causes behind musty, sour, and burning odors, plus the exact fixes that restore clean airflow in hot climates.",
-    image: "/images/blog/car-ac-bad-smell-causes.jpeg",
-    imageAlt: "Driver noticing unpleasant smell while car AC is running",
+    image: "/images/blog/cabin-air-filter.jpeg",
+    imageAlt: "Dirty clogged cabin air filter next to a clean replacement filter",
     date: "2026-01-24",
     readTime: "8 min read",
     category: "Troubleshooting",
