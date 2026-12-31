@@ -1,3 +1,7 @@
+import { WORKSHOP_AUTHORITY } from '../../data/workshop-authority';
+
+const enGuarantee = WORKSHOP_AUTHORITY.en.guarantee;
+
 export const enContent = {
   header: {
     nav: [
@@ -164,8 +168,7 @@ export const enContent = {
         },
         {
           title: "Price Match Guarantee",
-          description:
-            "Found a lower price? We'll refund the difference within 48 hours. You'll never overpay again.",
+          description: enGuarantee.priceMatchStepBody,
         },
         {
           title: "Trusted workshop team",
@@ -236,8 +239,7 @@ export const enContent = {
             "Drive to the workshop and we handle intake, service workflow, and quality control. Additional service is free of charge.",
           cta: "Book Drop-Off",
           features: [
-            "Search for the best parts at the cheapest price, with a guarantee to return triple the price difference if any.",
-            "Price match guarantee",
+            enGuarantee.shortBullet,
             "Quality-checked repair",
             "Dedicated WhatsApp support",
             "Service warranty included",
@@ -253,8 +255,7 @@ export const enContent = {
           cta: "Book Pickup",
           features: [
             "Door-to-door car pickup",
-            "Search for the best parts at the cheapest price, with a guarantee to return triple the price difference if any.",
-            "Price match guarantee",
+            enGuarantee.shortBullet,
             "Quality-checked repair",
             "Dedicated WhatsApp support",
             "Service warranty included",
@@ -308,8 +309,7 @@ export const enContent = {
       items: [
         {
           question: "How does the car repair price guarantee work?",
-          answer:
-            "We search across our network of trusted suppliers and our workshop team to find the best price for your car AC repair parts. If you find a lower price for the same quality part from a reputable supplier, we'll match it.",
+          answer: enGuarantee.faqAnswer,
         },
         {
           question: "What's included in the drop-off service?",
@@ -377,7 +377,7 @@ export const enContent = {
       {
         title: "Workshop team",
         description:
-          "In the workshop we provide sloutions based on your car make, model, and issue type.",
+          "In the workshop we provide solutions based on your car make, model, and issue type.",
       },
       {
         title: "Quality Verification",

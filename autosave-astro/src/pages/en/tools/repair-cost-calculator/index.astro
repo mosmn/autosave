@@ -4,6 +4,9 @@ import RepairCostCalculatorWidget from '../../../../components/tools/RepairCostC
 import FreonSchema from '../../../../components/tools/FreonSchema.astro';
 import { serviceJobs, vehicleTiers } from '../../../../data/repair-pricing';
 import { WHATSAPP_NUMBER } from '../../../../lib/whatsapp';
+import TechnicalGuidanceSection from '../../../../components/authority/TechnicalGuidanceSection.astro';
+import GuaranteePolicyCard from '../../../../components/authority/GuaranteePolicyCard.astro';
+import CoreServiceLinks from '../../../../components/authority/CoreServiceLinks.astro';
 
 const lang = 'en' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
@@ -117,4 +120,33 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <TechnicalGuidanceSection lang={lang} topic="cost-duration-guide" bgClass="bg-background" />
+  <TechnicalGuidanceSection lang={lang} topic="turnaround" bgClass="bg-secondary/30" />
+  <GuaranteePolicyCard lang={lang} variant="compact" bgClass="bg-background" />
+
+  {/* Visible Q&A */}
+  <section class="py-14 border-t border-border">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold font-display text-foreground sm:text-3xl">
+          Frequently Asked Questions About Repair Costs &amp; Installments
+        </h2>
+        <p class="mt-2 text-sm text-muted-foreground">
+          Everything you need to know about transparent Riyadh AC pricing and Tabby/Tamara payment plans:
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        {faqs.map((faq) => (
+          <div class="rounded-xl border border-border bg-card p-5">
+            <h3 class="font-bold text-foreground text-base sm:text-lg">{faq.question}</h3>
+            <p class="mt-2 text-sm text-muted-foreground leading-relaxed">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CoreServiceLinks lang={lang} context="calculator" bgClass="bg-secondary/30" />
 </PageLayout>

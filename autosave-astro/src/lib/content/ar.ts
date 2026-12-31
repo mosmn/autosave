@@ -1,3 +1,7 @@
+import { WORKSHOP_AUTHORITY } from '../../data/workshop-authority';
+
+const arGuarantee = WORKSHOP_AUTHORITY.ar.guarantee;
+
 export const arContent = {
   header: {
     nav: [
@@ -162,7 +166,7 @@ export const arContent = {
         },
         {
           title: "ضمان مطابقة السعر",
-          description: "وجدت قطع بسعر أقل؟ سنُعيد لك الفرق خلال 48 ساعة. من الآن فصاعدًا، لن تدفع أكثر مما ينبغي.",
+          description: arGuarantee.priceMatchStepBody,
         },
         {
           title: "ورش خدمة موثوقة",
@@ -222,7 +226,7 @@ export const arContent = {
           description: "تُسلم سيارتك للورشة ونحن نتولى الصيانة والخدمات التالية. تفاصيل رسوم الخدمة موضحة في صفحة الأسعار (/pricing).",
           cta: "احجز التسليم",
           features: [
-            "بحث عن افضل القطع وارخص سعر مع ضمان ارجاع ثلاث اضعاف الفارق اذا وجد",
+            arGuarantee.shortBullet,
             "فحص جودة بعد الإصلاح",
             "دعم عبر واتساب",
             "ضمان على الخدمة",
@@ -237,7 +241,7 @@ export const arContent = {
           cta: "احجز الاستلام",
           features: [
             "استلام وتسليم من الباب",
-            "بحث عن افضل القطع وارخص سعر مع ضمان ارجاع ثلاث اضعاف الفارق اذا وجد",
+            arGuarantee.shortBullet,
             "فحص جودة بعد الإصلاح",
             "دعم عبر واتساب",
             "ضمان على الخدمة",

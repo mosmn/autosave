@@ -1,6 +1,9 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import FreonSchema from '../../components/tools/FreonSchema.astro';
+import TechnicalGuidanceSection from '../../components/authority/TechnicalGuidanceSection.astro';
+import GuaranteePolicyCard from '../../components/authority/GuaranteePolicyCard.astro';
+import CoreServiceLinks from '../../components/authority/CoreServiceLinks.astro';
 
 const lang = 'ar' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
@@ -211,4 +214,9 @@ const tools = [
       </div>
     </div>
   </section>
+
+  <TechnicalGuidanceSection lang={lang} topic="heat-load" bgClass="bg-background" />
+  <TechnicalGuidanceSection lang={lang} topic="fuse-leak-guide" bgClass="bg-secondary/30" />
+  <GuaranteePolicyCard lang={lang} variant="compact" bgClass="bg-background" />
+  <CoreServiceLinks lang={lang} context="tools" bgClass="bg-secondary/30" />
 </PageLayout>

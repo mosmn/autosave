@@ -7,9 +7,11 @@ import FAQSchema from '../components/FAQSchema.astro';
 import { services } from '../data/services';
 import { components as acComponents } from '../data/components';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../lib/whatsapp';
+import { getWorkshopAuthority } from '../data/workshop-authority';
 
 const lang = 'ar' as const;
 const content = getContentByLanguage(lang);
+const guarantee = getWorkshopAuthority(lang).guarantee;
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
@@ -25,7 +27,7 @@ const pricingFaqs = [
   },
   {
     question: 'كيف تضمنون أفضل سعر لقطع الغيار؟',
-    answer: 'نقارن أسعار قطع الغيار من عدة موردين موثوقين ونختار الأفضل سعراً مع ضمان الجودة. إذا وجدت سعراً أقل، نرد لك الفرق خلال 48 ساعة.',
+    answer: guarantee.faqAnswer,
   },
   {
     question: 'هل يوجد ضمان على الإصلاح؟',
@@ -78,7 +80,7 @@ const pricingFaqs = [
           <ul class="mt-8 space-y-3">
             <li class="flex items-start gap-3">
               <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">بحث عن افضل القطع وارخص سعر مع ضمان ارجاع ثلاث اضعاف الفارق اذا وجد</span>
+              <span class="text-sm">{guarantee.shortBullet}</span>
             </li>
             <li class="flex items-start gap-3">
               <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
@@ -148,7 +150,7 @@ const pricingFaqs = [
             </li>
             <li class="flex items-start gap-3">
               <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">بحث عن افضل القطع وارخص سعر مع ضمان ارجاع ثلاث اضعاف الفارق اذا وجد</span>
+              <span class="text-sm">{guarantee.shortBullet}</span>
             </li>
             <li class="flex items-start gap-3">
               <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
@@ -316,7 +318,7 @@ const pricingFaqs = [
         <div data-animate="fade-in-up">
           <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">ضمان السعر</span>
           <h2 class="mt-4 text-3xl font-bold tracking-tight font-display sm:text-4xl">ضمان أفضل سعر لقطع الغيار</h2>
-          <p class="mt-4 text-muted-foreground leading-relaxed">نبحث عن أفضل الأسعار من عدة موردين موثوقين لنفس القطعة. إذا وجدت سعرا أقل لنفس القطعة بنفس الجودة، نرد لك الفرق خلال 48 ساعة.</p>
+          <p class="mt-4 text-muted-foreground leading-relaxed">{guarantee.summary}</p>
           <div class="mt-8 grid grid-cols-2 gap-6">
             <div class="flex items-center gap-3">
               <svg class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -364,8 +366,8 @@ const pricingFaqs = [
             <div class="flex gap-4">
               <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">3</div>
               <div>
-                <h4 class="font-semibold text-sm">ضمان الفرق</h4>
-                <p class="mt-1 text-sm text-muted-foreground">إذا وجدت نفس القطعة بسعر أقل، نرد لك الفرق خلال 48 ساعة.</p>
+                <h4 class="font-semibold text-sm">{guarantee.priceMatchStepTitle}</h4>
+                <p class="mt-1 text-sm text-muted-foreground">{guarantee.priceMatchStepBody}</p>
               </div>
             </div>
           </div>
