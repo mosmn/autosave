@@ -135,7 +135,6 @@ const isCurrentRoute = (href: string) => {
           type="button"
           class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium text-muted-foreground transition-all hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           aria-label={content.header.servicesMenu.trigger}
-          aria-haspopup="true"
           aria-expanded="false"
           aria-controls="desktop-menu-services"
           data-menu-trigger="services"
@@ -168,7 +167,7 @@ const isCurrentRoute = (href: string) => {
                 </span>
                 <a
                   href={resolveHeaderHref('/pricing')}
-                  class="text-xs font-medium text-muted-foreground hover:text-primary transition-colors inline-flex items-center gap-1"
+                  class="inline-flex min-h-6 min-w-6 items-center gap-1 py-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
                 >
                   <span>{content.header.servicesMenu.pricingLinkLabel}</span>
                   <span aria-hidden="true">→</span>
@@ -241,7 +240,7 @@ const isCurrentRoute = (href: string) => {
                     {riyadhNeighborhoods.map((n) => (
                       <a
                         href={getLocalizedPath('/services/riyadh', lang)}
-                        class="rounded-md border border-border/80 bg-card/80 px-2 py-1 text-[11px] font-medium text-foreground hover:border-primary/50 hover:text-primary hover:bg-card transition-all"
+                        class="inline-flex min-h-6 min-w-6 items-center rounded-md border border-border/80 bg-card/80 px-2.5 py-1 text-[11px] font-medium text-foreground hover:border-primary/50 hover:text-primary hover:bg-card transition-all"
                       >
                         {lang === 'ar' ? n.nameAr : n.nameEn}
                       </a>
@@ -250,10 +249,10 @@ const isCurrentRoute = (href: string) => {
                 )}
               </div>
 
-              <div class="mt-4 pt-3 border-t border-border/60 space-y-2">
+              <div class="mt-4 pt-3 border-t border-border/60 space-y-1">
                 <a
                   href={getLocalizedPath('/services/riyadh', lang)}
-                  class="flex items-center justify-between text-xs font-semibold text-foreground hover:text-primary transition-colors"
+                  class="flex min-h-6 items-center justify-between py-1 text-xs font-semibold text-foreground hover:text-primary transition-colors"
                 >
                   <span>{content.header.servicesMenu.riyadhLinkLabel}</span>
                   <span aria-hidden="true">→</span>
@@ -261,7 +260,7 @@ const isCurrentRoute = (href: string) => {
                 <ComingSoonLink
                   href={getLocalizedPath('/contact', lang)}
                   lang={lang}
-                  class="flex items-center justify-between text-xs font-semibold text-primary hover:text-primary/80 transition-colors"
+                  class="flex min-h-6 items-center justify-between py-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors"
                 >
                   <span>{content.header.servicesMenu.contactLinkLabel}</span>
                   <span aria-hidden="true">→</span>
@@ -278,7 +277,6 @@ const isCurrentRoute = (href: string) => {
           type="button"
           class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium text-muted-foreground transition-all hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           aria-label={content.header.carsMenu.trigger}
-          aria-haspopup="true"
           aria-expanded="false"
           aria-controls="desktop-menu-cars"
           data-menu-trigger="cars"
@@ -313,7 +311,7 @@ const isCurrentRoute = (href: string) => {
             </div>
             <a
               href={resolveHeaderHref('/tools/freon-capacity')}
-              class="text-xs font-medium text-primary hover:underline shrink-0 ms-3"
+              class="inline-flex min-h-6 min-w-6 items-center py-1 text-xs font-medium text-primary hover:underline shrink-0 ms-3"
             >
               {lang === 'ar' ? 'جدول الفريون' : 'Freon Specs'} →
             </a>
@@ -343,10 +341,10 @@ const isCurrentRoute = (href: string) => {
           <div class="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-xs text-muted-foreground">
             <span>{content.header.carsMenu.quickLinksLabel}</span>
             <div class="flex items-center gap-4">
-              <a href={resolveHeaderHref('/blog')} class="hover:text-primary transition-colors">
+              <a href={resolveHeaderHref('/blog')} class="inline-flex min-h-6 min-w-6 items-center py-1 hover:text-primary transition-colors">
                 {content.header.carsMenu.blogLinkLabel}
               </a>
-              <a href={resolveHeaderHref('/tools')} class="font-medium text-primary hover:underline">
+              <a href={resolveHeaderHref('/tools')} class="inline-flex min-h-6 min-w-6 items-center py-1 font-medium text-primary hover:underline">
                 {content.header.carsMenu.viewAllBrandsLabel} →
               </a>
             </div>
@@ -360,7 +358,6 @@ const isCurrentRoute = (href: string) => {
           type="button"
           class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium text-muted-foreground transition-all hover:bg-secondary/70 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           aria-label={content.header.toolsMenu.trigger}
-          aria-haspopup="true"
           aria-expanded="false"
           aria-controls="desktop-menu-tools"
           data-menu-trigger="tools"
@@ -398,7 +395,7 @@ const isCurrentRoute = (href: string) => {
             </div>
             <a
               href={resolveHeaderHref('/tools')}
-              class="text-xs font-semibold text-primary hover:underline shrink-0 ms-3"
+              class="inline-flex min-h-6 min-w-6 items-center py-1 text-xs font-semibold text-primary hover:underline shrink-0 ms-3"
             >
               {content.header.toolsMenu.viewAllToolsLabel} →
             </a>
@@ -444,7 +441,7 @@ const isCurrentRoute = (href: string) => {
             </div>
             <a
               href={resolveHeaderHref('/tools')}
-              class="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors"
+              class="inline-flex min-h-6 min-w-6 items-center gap-1 py-1 text-xs font-semibold text-primary hover:text-primary/80 transition-colors"
             >
               <span>{lang === 'ar' ? 'فتح المركز' : 'Open Hub'}</span>
               <span aria-hidden="true">→</span>
@@ -459,6 +456,7 @@ const isCurrentRoute = (href: string) => {
         return (
           <a
             href={resolveHeaderHref(item.href)}
+            aria-current={isActive ? 'page' : undefined}
             class:list={[
               "nav-link-hover px-3 py-2 font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
               isActive ? "text-primary font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
@@ -499,6 +497,7 @@ const isCurrentRoute = (href: string) => {
         class="lg:hidden inline-flex items-center justify-center rounded-xl p-2.5 text-muted-foreground hover:text-foreground hover:bg-secondary/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition-colors"
         aria-label={content.header.menuToggle}
         aria-expanded="false"
+        aria-controls="mobile-menu"
         id="mobile-menu-btn"
       >
         <svg class="size-6 mobile-icon-open" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -512,7 +511,7 @@ const isCurrentRoute = (href: string) => {
   </div>
 
   {/* Mobile Navigation Drawer */}
-  <div id="mobile-menu" class="mobile-menu-enter lg:hidden">
+  <div id="mobile-menu" class="mobile-menu-enter lg:hidden" inert aria-hidden="true">
     <div class="border-t border-border/80 bg-background/98 backdrop-blur-2xl">
       <nav class="container mx-auto flex max-h-[calc(100dvh-5rem)] flex-col gap-1.5 overflow-y-auto overscroll-y-contain px-4 py-5">
         {/* Services Accordion */}
@@ -663,17 +662,28 @@ const isCurrentRoute = (href: string) => {
 
         {/* Direct Links */}
         <div class="mt-2 space-y-1">
-          {content.header.nav.map((item) => (
-            <a
-              href={resolveHeaderHref(item.href)}
-              class="flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground transition-colors"
-            >
-              {item.name}
-            </a>
-          ))}
+          {content.header.nav.map((item) => {
+            const isActive = isCurrentRoute(item.href);
+            return (
+              <a
+                href={resolveHeaderHref(item.href)}
+                aria-current={isActive ? 'page' : undefined}
+                class:list={[
+                  "flex min-h-11 items-center rounded-xl px-4 text-sm font-medium transition-colors",
+                  isActive ? "bg-secondary/40 text-primary font-semibold" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+                ]}
+              >
+                {item.name}
+              </a>
+            );
+          })}
           <a
             href={resolveHeaderHref('/contact')}
-            class="flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground transition-colors"
+            aria-current={isCurrentRoute('/contact') ? 'page' : undefined}
+            class:list={[
+              "flex min-h-11 items-center rounded-xl px-4 text-sm font-medium transition-colors",
+              isCurrentRoute('/contact') ? "bg-secondary/40 text-primary font-semibold" : "text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
+            ]}
           >
             {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
           </a>
@@ -708,7 +718,7 @@ const isCurrentRoute = (href: string) => {
   (() => {
     const initHeaderMenus = () => {
       const header = document.querySelector('[data-site-header]');
-      if (!header || header.dataset.menuBound === 'true') {
+      if (!(header instanceof HTMLElement) || header.dataset.menuBound === 'true') {
         return;
       }
       header.dataset.menuBound = 'true';
@@ -734,6 +744,8 @@ const isCurrentRoute = (href: string) => {
       // Mobile Menu Toggle
       const closeMobileMenu = () => {
         mobileMenu?.classList.remove('is-open');
+        mobileMenu?.setAttribute('inert', '');
+        mobileMenu?.setAttribute('aria-hidden', 'true');
         mobileBtn?.setAttribute('aria-expanded', 'false');
         mobileIconOpen?.classList.remove('hidden');
         mobileIconClose?.classList.add('hidden');
@@ -747,6 +759,8 @@ const isCurrentRoute = (href: string) => {
           return;
         }
         mobileMenu?.classList.add('is-open');
+        mobileMenu?.removeAttribute('inert');
+        mobileMenu?.removeAttribute('aria-hidden');
         mobileBtn?.setAttribute('aria-expanded', 'true');
         mobileIconOpen?.classList.add('hidden');
         mobileIconClose?.classList.remove('hidden');
@@ -773,14 +787,19 @@ const isCurrentRoute = (href: string) => {
       });
 
       // Desktop Mega-menus
-      const menuContainers = Array.from(header.querySelectorAll('.group\\/menu'));
+      const menuContainers = Array.from(header.querySelectorAll('[data-menu-key]'));
       const triggers = Array.from(header.querySelectorAll('[data-menu-trigger]'));
       const panels = Array.from(header.querySelectorAll('[data-menu-panel]'));
       const chevrons = Array.from(header.querySelectorAll('[data-menu-chevron]'));
 
-      let leaveTimeout = null;
+      let leaveTimeout: ReturnType<typeof setTimeout> | null = null;
 
-      const setPanelState = (key, isOpen) => {
+      const getPanelLinks = (panel: Element) =>
+        Array.from(panel.querySelectorAll('a[href], button:not([disabled])')).filter(
+          (el): el is HTMLElement => el instanceof HTMLElement
+        );
+
+      const setPanelState = (key: string, isOpen: boolean) => {
         const panel = panels.find((item) => item.getAttribute('data-menu-panel') === key);
         const trigger = triggers.find((item) => item.getAttribute('data-menu-trigger') === key);
         const chevron = chevrons.find((item) => item.getAttribute('data-menu-chevron') === key);
@@ -803,7 +822,7 @@ const isCurrentRoute = (href: string) => {
         chevron?.classList.toggle('rotate-180', isOpen);
       };
 
-      const closeAllPanels = (exceptKey) => {
+      const closeAllPanels = (exceptKey?: string) => {
         triggers.forEach((trigger) => {
           const key = trigger.getAttribute('data-menu-trigger');
           if (!key || key === exceptKey) {
@@ -813,10 +832,13 @@ const isCurrentRoute = (href: string) => {
         });
       };
 
-      // Hover and Click events with graceful intent timeout
+      // Hover, focusout, and keyboard navigation with graceful intent timeout
       menuContainers.forEach((container) => {
         const key = container.getAttribute('data-menu-key');
         if (!key) return;
+
+        const trigger = container.querySelector('[data-menu-trigger]');
+        const panel = container.querySelector('[data-menu-panel]');
 
         container.addEventListener('mouseenter', () => {
           if (window.innerWidth < 1024) return;
@@ -829,9 +851,64 @@ const isCurrentRoute = (href: string) => {
           if (window.innerWidth < 1024) return;
           if (leaveTimeout) clearTimeout(leaveTimeout);
           leaveTimeout = setTimeout(() => {
-            setPanelState(key, false);
+            if (!container.contains(document.activeElement)) {
+              setPanelState(key, false);
+            }
           }, 150);
         });
+
+        container.addEventListener('focusout', (event) => {
+          const nextFocused = (event as FocusEvent).relatedTarget;
+          if (!(nextFocused instanceof Node) || !container.contains(nextFocused)) {
+            setPanelState(key, false);
+          }
+        });
+
+        if (trigger && panel) {
+          trigger.addEventListener('keydown', (event) => {
+            const keyEvent = event as KeyboardEvent;
+            if (keyEvent.key !== 'ArrowDown' && keyEvent.key !== 'ArrowUp') {
+              return;
+            }
+            keyEvent.preventDefault();
+            closeAllPanels(key);
+            setPanelState(key, true);
+            const links = getPanelLinks(panel);
+            if (links.length === 0) return;
+            if (keyEvent.key === 'ArrowDown') {
+              links[0].focus();
+            } else {
+              links[links.length - 1].focus();
+            }
+          });
+
+          panel.addEventListener('keydown', (event) => {
+            const keyEvent = event as KeyboardEvent;
+            if (trigger.getAttribute('aria-expanded') !== 'true') {
+              return;
+            }
+            if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(keyEvent.key)) {
+              return;
+            }
+            const links = getPanelLinks(panel);
+            if (links.length === 0) return;
+
+            keyEvent.preventDefault();
+            const currentIndex = links.indexOf(document.activeElement as HTMLElement);
+
+            if (keyEvent.key === 'Home') {
+              links[0].focus();
+            } else if (keyEvent.key === 'End') {
+              links[links.length - 1].focus();
+            } else if (keyEvent.key === 'ArrowDown') {
+              const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % links.length : 0;
+              links[nextIndex].focus();
+            } else if (keyEvent.key === 'ArrowUp') {
+              const prevIndex = currentIndex > 0 ? currentIndex - 1 : links.length - 1;
+              links[prevIndex].focus();
+            }
+          });
+        }
       });
 
       triggers.forEach((trigger) => {
@@ -855,11 +932,27 @@ const isCurrentRoute = (href: string) => {
         }
       });
 
-      // Close on Escape key
+      // Close on Escape key and restore focus to the active trigger
       document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') {
+        if (event.key !== 'Escape') {
+          return;
+        }
+
+        const wasMobileOpen = mobileMenu?.classList.contains('is-open');
+        const openTrigger = triggers.find((trigger) => trigger.getAttribute('aria-expanded') === 'true');
+
+        if (wasMobileOpen) {
           closeMobileMenu();
+          if (mobileBtn instanceof HTMLElement) {
+            mobileBtn.focus();
+          }
+        }
+
+        if (openTrigger) {
           closeAllPanels();
+          if (openTrigger instanceof HTMLElement) {
+            openTrigger.focus();
+          }
         }
       });
     };
