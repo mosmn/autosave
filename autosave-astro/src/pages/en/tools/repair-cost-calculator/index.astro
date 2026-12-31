@@ -2,6 +2,7 @@
 import PageLayout from '../../../../layouts/PageLayout.astro';
 import RepairCostCalculatorWidget from '../../../../components/tools/RepairCostCalculatorWidget.astro';
 import FreonSchema from '../../../../components/tools/FreonSchema.astro';
+import CommercialHubBanner from '../../../../components/CommercialHubBanner.astro';
 import { serviceJobs, vehicleTiers } from '../../../../data/repair-pricing';
 import { WHATSAPP_NUMBER } from '../../../../lib/whatsapp';
 
@@ -117,4 +118,6 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

@@ -10,13 +10,14 @@ import FAQSection from '../components/programmatic/FAQSection.astro';
 import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
 import PriceTable from '../components/programmatic/PriceTable.astro';
+import CommercialHubBanner from '../components/CommercialHubBanner.astro';
 import type { ACService } from '../data/services';
 import type { Language } from '../lib/i18n';
+import { getLocalizedPath } from '../lib/i18n';
 import { services } from '../data/services';
 import { getComponentBySlug } from '../data/components';
 import { getCityBySlug } from '../data/cities';
 import { getServiceSeoByFamily, shouldNoindexThinContent } from '../lib/seo-hardening';
-import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
 import { blogPosts } from '../lib/blog-data';
 import { arabicBlogTranslations } from '../lib/blog-data-ar';
 
@@ -27,7 +28,7 @@ interface Props {
 
 const { service, lang } = Astro.props;
 const isAr = lang === 'ar';
-const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
+const contactHref = getLocalizedPath('/contact', lang);
 
 const serviceName = isAr ? service.nameAr : service.nameEn;
 const involvedPartNames = service.partsInvolved
@@ -140,7 +141,7 @@ const intentHubLinks = [
   },
   {
     title: isAr ? 'تواصل وحجز الموعد' : 'Contact & Booking',
-    href: contactWhatsAppUrl,
+    href: contactHref,
     description: isAr
       ? 'حجز سريع للحالة مع وصف واضح للأعراض والخدمة المطلوبة.'
       : 'Quick booking with clear symptom and service context.',
@@ -434,6 +435,9 @@ const serviceSchema = {
       />
     </div>
   )}
+
+  {/* Commercial Hub Banner */}
+  <CommercialHubBanner lang={lang} compact={true} />
 
   {/* CTA */}
   <CTAWhatsApp lang={lang} message={whatsappMessage} />

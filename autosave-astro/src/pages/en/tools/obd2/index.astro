@@ -2,6 +2,7 @@
 import PageLayout from '../../../../layouts/PageLayout.astro';
 import OBDCodeLookupWidget from '../../../../components/tools/OBDCodeLookupWidget.astro';
 import FreonSchema from '../../../../components/tools/FreonSchema.astro';
+import CommercialHubBanner from '../../../../components/CommercialHubBanner.astro';
 import { getAllOBDCodes } from '../../../../data/obd-codes';
 import { WHATSAPP_NUMBER } from '../../../../lib/whatsapp';
 
@@ -171,4 +172,6 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

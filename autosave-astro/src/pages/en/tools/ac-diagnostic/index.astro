@@ -2,6 +2,7 @@
 import PageLayout from '../../../../layouts/PageLayout.astro';
 import ACDiagnosticWizard from '../../../../components/tools/ACDiagnosticWizard.astro';
 import FreonSchema from '../../../../components/tools/FreonSchema.astro';
+import CommercialHubBanner from '../../../../components/CommercialHubBanner.astro';
 import { diagnosticTree } from '../../../../data/diagnostic-tree';
 import { WHATSAPP_NUMBER } from '../../../../lib/whatsapp';
 
@@ -121,4 +122,6 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>
