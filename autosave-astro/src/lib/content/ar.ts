@@ -78,6 +78,8 @@ export const arContent = {
     },
     quoteButton: "اطلب عرض سعر",
     menuToggle: "تبديل القائمة",
+    mainNavLabel: "التنقل الرئيسي",
+    mobileNavLabel: "التنقل عبر الجوال",
   },
   footer: {
     description:
@@ -129,6 +131,9 @@ export const arContent = {
       { name: "تواصل معنا", href: "/contact" },
       { name: "المدونة", href: "/blog" },
     ],
+    infoRegionLabel: "معلومات التذييل",
+    legalNavLabel: "روابط قانونية",
+    aiContextNavLabel: "روابط سياق الذكاء الاصطناعي في التذييل",
   },
   home: {
     hero: {
@@ -371,6 +376,7 @@ export const arContent = {
     citiesTitle: "نخدم المدن الرئيسية",
     citiesDescription: "شبكتنا الموثوقة تغطي المدن التالية وجارٍ التوسع.",
     cities: ["الرياض"],
+    aiContextNavLabel: "روابط سياق الذكاء الاصطناعي في صفحة التواصل",
   },
   terms: {
     eyebrow: "قانوني",

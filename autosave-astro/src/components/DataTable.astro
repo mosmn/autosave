@@ -1,0 +1,56 @@
+---
+/**
+ * DataTable — shared accessible table wrapper enforcing:
+ *   - Keyboard-focusable horizontal scroll container (tabindex="0", role="region", localized aria-label)
+ *   - Visible or screen-reader-only <caption>
+ *   - Zero client-side JavaScript
+ *
+ * Call sites should provide <thead> with <th scope="col"> column headers
+ * and <tbody> with <th scope="row"> for each row's primary header cell.
+ */
+
+interface Props {
+  /** Localized table caption (required for WCAG 2.2 1.3.1 / H39). */
+  caption: string;
+  /** Whether the caption should be visually rendered. Defaults to false (sr-only). */
+  captionVisible?: boolean;
+  /** Optional custom classes for the <caption> element when visible. */
+  captionClass?: string;
+  /** Localized accessible name for the scrollable region. Defaults to `caption`. */
+  ariaLabel?: string;
+  /** Additional classes for the scrollable region wrapper <div>. */
+  wrapperClass?: string;
+  /** Classes applied to the <table> element. */
+  tableClass?: string;
+  /** Optional data-animate attribute for scroll reveal animations. */
+  animate?: string;
+}
+
+const {
+  caption,
+  captionVisible = false,
+  captionClass = 'mb-3 text-start text-sm font-semibold text-foreground',
+  ariaLabel,
+  wrapperClass,
+  tableClass = 'w-full text-start',
+  animate,
+} = Astro.props;
+---
+
+<div
+  tabindex="0"
+  role="region"
+  aria-label={ariaLabel ?? caption}
+  class:list={[
+    'overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2',
+    wrapperClass,
+  ]}
+  data-animate={animate}
+>
+  <table class={tableClass}>
+    <caption class={captionVisible ? captionClass : 'sr-only'}>
+      {caption}
+    </caption>
+    <slot />
+  </table>
+</div>

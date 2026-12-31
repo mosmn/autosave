@@ -4,11 +4,16 @@
  * semantic HTML, supporting headings, lists, tables, links, and bold text.
  */
 
+import DataTable from '../DataTable.astro';
+import { getLangFromUrl, type Language } from '../../lib/i18n';
+
 interface Props {
   content: string;
+  lang?: Language;
 }
 
-const { content } = Astro.props;
+const { content, lang: propLang } = Astro.props;
+const lang = propLang ?? getLangFromUrl(Astro.url);
 
 const sanitizeMoney = (text: string) =>
   text
@@ -105,9 +110,22 @@ const parsedLines = contentLines.map(parseLine);
 interface GroupedBlock {
   type: 'single' | 'bullet-list' | 'numbered-list' | 'table';
   items: ParsedLine[];
+  caption?: string;
+  headerCells?: string[];
+  bodyRows?: string[][];
+}
+
+function stripMarkdown(raw: string): string {
+  return raw
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .trim();
 }
 
 const groupedBlocks: GroupedBlock[] = [];
+const usedTableCaptions = new Map<string, number>();
+let lastHeading = '';
 let i = 0;
 while (i < parsedLines.length) {
   const line = parsedLines[i];
@@ -134,8 +152,25 @@ while (i < parsedLines.length) {
       items.push(parsedLines[i]);
       i++;
     }
-    groupedBlocks.push({ type: 'table', items });
+    const dataRows = items.filter((r) => r.type === 'table-row');
+    if (dataRows.length > 0) {
+      const baseCaption =
+        lastHeading || (lang === 'ar' ? 'جدول بيانات المقال' : 'Article data table');
+      const seenCount = (usedTableCaptions.get(baseCaption) ?? 0) + 1;
+      usedTableCaptions.set(baseCaption, seenCount);
+      const caption = seenCount > 1 ? `${baseCaption} (${seenCount})` : baseCaption;
+      groupedBlocks.push({
+        type: 'table',
+        items,
+        caption,
+        headerCells: dataRows[0].cells ?? [],
+        bodyRows: dataRows.slice(1).map((r) => r.cells ?? []),
+      });
+    }
   } else {
+    if ((line.type === 'h2' || line.type === 'h3' || line.type === 'h4') && line.text) {
+      lastHeading = stripMarkdown(line.text);
+    }
     groupedBlocks.push({ type: 'single', items: [line] });
     i++;
   }
@@ -143,9 +178,9 @@ while (i < parsedLines.length) {
 ---
 
 <div class="blog-content">
-  {groupedBlocks.map((block) => {
-    if (block.type === 'bullet-list') {
-      return (
+  {groupedBlocks.map((block) => (
+    <>
+      {block.type === 'bullet-list' && (
         <ul class="mt-4 mb-6 space-y-2 text-muted-foreground list-none ps-0">
           {block.items.map((item) => (
             <li class="flex gap-3">
@@ -154,11 +189,8 @@ while (i < parsedLines.length) {
             </li>
           ))}
         </ul>
-      );
-    }
-
-    if (block.type === 'numbered-list') {
-      return (
+      )}
+      {block.type === 'numbered-list' && (
         <ol class="mt-4 mb-6 space-y-3 text-muted-foreground list-none ps-0" role="list">
           {block.items.map((item) => (
             <li class="flex gap-3">
@@ -169,54 +201,51 @@ while (i < parsedLines.length) {
             </li>
           ))}
         </ol>
-      );
-    }
-
-    if (block.type === 'table') {
-      const dataRows = block.items.filter((r) => r.type === 'table-row');
-      if (dataRows.length === 0) return null;
-      const headerRow = dataRows[0];
-      const bodyRows = dataRows.slice(1);
-      return (
-        <div class="mt-6 mb-8 overflow-x-auto rounded-lg border border-border">
-          <table class="w-full text-sm">
-            <thead class="bg-secondary text-foreground">
-              <tr>
-                {headerRow.cells?.map((cell) => (
-                  <th class="px-4 py-3 text-start font-semibold" set:html={formatInline(cell)} />
-                ))}
-              </tr>
-            </thead>
-            <tbody class="text-muted-foreground">
-              {bodyRows.map((row, idx) => (
-                <tr class={idx % 2 === 1 ? 'bg-secondary/40' : ''}>
-                  {row.cells?.map((cell) => (
-                    <td class="px-4 py-3 border-t border-border" set:html={formatInline(cell)} />
-                  ))}
-                </tr>
+      )}
+      {block.type === 'table' && block.headerCells && (
+        <DataTable
+          caption={block.caption ?? (lang === 'ar' ? 'جدول بيانات المقال' : 'Article data table')}
+          wrapperClass="mt-6 mb-8 rounded-lg border border-border"
+          tableClass="w-full text-sm"
+        >
+          <thead class="bg-secondary text-foreground">
+            <tr>
+              {block.headerCells.map((cell) => (
+                <th scope="col" class="px-4 py-3 text-start font-semibold" set:html={formatInline(cell)} />
               ))}
-            </tbody>
-          </table>
-        </div>
-      );
-    }
-
-    // Single items
-    const item = block.items[0];
-    if (item.type === 'h2') {
-      return <h2 class="text-2xl font-bold font-display mt-10 mb-4" set:html={formatInline(item.text || '')} />;
-    }
-    if (item.type === 'h3') {
-      return <h3 class="text-xl font-semibold mt-8 mb-3" set:html={formatInline(item.text || '')} />;
-    }
-    if (item.type === 'h4') {
-      return <h4 class="text-lg font-semibold mt-6 mb-2" set:html={formatInline(item.text || '')} />;
-    }
-    if (item.type === 'bold-block') {
-      return <p class="font-semibold text-[var(--color-foreground)] mt-4 mb-2" set:html={formatInline(item.text || '')} />;
-    }
-    if (item.type === 'table-separator') return null;
-
-    return <p class="text-muted-foreground leading-relaxed mb-4" set:html={formatInline(item.text || '')} />;
-  })}
+            </tr>
+          </thead>
+          <tbody class="text-muted-foreground">
+            {(block.bodyRows ?? []).map((cells, idx) => (
+              <tr class={idx % 2 === 1 ? 'bg-secondary/40' : ''}>
+                {cells.map((cell, cellIdx) =>
+                  cellIdx === 0 ? (
+                    <th scope="row" class="px-4 py-3 border-t border-border text-start font-medium text-foreground" set:html={formatInline(cell)} />
+                  ) : (
+                    <td class="px-4 py-3 border-t border-border" set:html={formatInline(cell)} />
+                  )
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </DataTable>
+      )}
+      {block.type === 'single' && block.items[0].type === 'h2' && (
+        <h2 class="text-2xl font-bold font-display mt-10 mb-4" set:html={formatInline(block.items[0].text || '')} />
+      )}
+      {block.type === 'single' && block.items[0].type === 'h3' && (
+        <h3 class="text-xl font-semibold mt-8 mb-3" set:html={formatInline(block.items[0].text || '')} />
+      )}
+      {block.type === 'single' && block.items[0].type === 'h4' && (
+        <h4 class="text-lg font-semibold mt-6 mb-2" set:html={formatInline(block.items[0].text || '')} />
+      )}
+      {block.type === 'single' && block.items[0].type === 'bold-block' && (
+        <p class="font-semibold text-[var(--color-foreground)] mt-4 mb-2" set:html={formatInline(block.items[0].text || '')} />
+      )}
+      {block.type === 'single' &&
+        !['h2', 'h3', 'h4', 'bold-block', 'table-separator'].includes(block.items[0].type) && (
+          <p class="text-muted-foreground leading-relaxed mb-4" set:html={formatInline(block.items[0].text || '')} />
+        )}
+    </>
+  ))}
 </div>

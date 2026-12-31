@@ -31,14 +31,14 @@ const isAr = lang === 'ar';
   <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-5">
     <div>
       <span class="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-        <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         {isAr ? 'حاسبة التكلفة والتقسيط' : 'Cost & Installment Estimator'}
       </span>
-      <h3 class="mt-2 text-xl font-bold tracking-tight font-display text-foreground sm:text-2xl">
+      <h2 class="mt-2 text-xl font-bold tracking-tight font-display text-foreground sm:text-2xl">
         {isAr ? 'احسب تكلفة صيانة مكيف سيارتك وقسطها على 4 دفعات' : 'Estimate AC Repair Cost & Split Over 4 Payments'}
-      </h3>
+      </h2>
       <p class="mt-1 text-xs sm:text-sm text-muted-foreground">
         {isAr
           ? 'اختر فئة سيارتك ونوع الخدمة للحصول على تسعيرة تقديرية شفافة وخيارات التقسيط بدون فوائد عبر تمارا وتابي'
@@ -71,7 +71,7 @@ const isAr = lang === 'ar';
           ))}
         </select>
         <div class="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-muted-foreground">
-          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
@@ -96,7 +96,7 @@ const isAr = lang === 'ar';
           ))}
         </select>
         <div class="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-muted-foreground">
-          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
@@ -119,7 +119,7 @@ const isAr = lang === 'ar';
           <option value="aftermarket">{isAr ? 'بديل تجاري معتمد (Premium Aftermarket)' : 'Certified Premium Aftermarket'}</option>
         </select>
         <div class="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-muted-foreground">
-          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true" focusable="false">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
@@ -147,7 +147,7 @@ const isAr = lang === 'ar';
 
       <div class="flex items-center gap-2">
         <span id="price-warranty-badge" class="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-3.5 py-1 text-xs font-bold">
-          ضمان 6 أشهر
+          {isAr ? 'ضمان 6 أشهر' : '6-Month Warranty'}
         </span>
       </div>
     </div>
@@ -158,13 +158,13 @@ const isAr = lang === 'ar';
         <span class="text-xs text-muted-foreground font-medium block">
           {isAr ? 'أجور شغل اليد والفحص' : 'Labor & Testing'}
         </span>
-        <span id="price-labor" class="mt-1 text-lg sm:text-xl font-bold text-foreground block font-display">0 SAR</span>
+        <span id="price-labor" class="mt-1 text-lg sm:text-xl font-bold text-foreground block font-display">{isAr ? '0 ريال' : '0 SAR'}</span>
       </div>
       <div class="rounded-xl border border-border bg-card p-3 sm:p-4 text-center">
         <span class="text-xs text-muted-foreground font-medium block">
           {isAr ? 'تكلفة القطع التقديرية' : 'Estimated Parts Cost'}
         </span>
-        <span id="price-parts" class="mt-1 text-lg sm:text-xl font-bold text-foreground block font-display">0 SAR</span>
+        <span id="price-parts" class="mt-1 text-lg sm:text-xl font-bold text-foreground block font-display">{isAr ? '0 ريال' : '0 SAR'}</span>
       </div>
       <div class="rounded-xl border border-border bg-card p-3 sm:p-4 text-center col-span-2 sm:col-span-1">
         <span class="text-xs text-muted-foreground font-medium block">
@@ -180,7 +180,7 @@ const isAr = lang === 'ar';
         <div>
           <div class="flex items-center gap-2">
             <span class="inline-flex rounded bg-emerald-600 px-2 py-0.5 text-[11px] font-extrabold text-white uppercase tracking-wider">
-              تمارا و تابي
+              {isAr ? 'تمارا و تابي' : 'Tamara & Tabby'}
             </span>
             <span class="text-xs font-bold text-emerald-900 dark:text-emerald-300">
               {isAr ? 'قسط فاتورة الصيانة على 4 دفعات بدون فوائد' : 'Split your repair into 4 interest-free payments'}
@@ -198,7 +198,7 @@ const isAr = lang === 'ar';
             {isAr ? 'القسط الشهري التقديري' : 'Monthly Payment'}
           </span>
           <span id="price-installment" class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 font-display">
-            0 SAR / شهر
+            {isAr ? '0 ريال / شهر' : '0 SAR / mo'}
           </span>
         </div>
       </div>
@@ -217,7 +217,7 @@ const isAr = lang === 'ar';
         rel="noopener noreferrer"
         class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-xs sm:text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90 active:scale-95"
       >
-        <svg class="size-4 fill-current" viewBox="0 0 24 24">
+        <svg class="size-4 fill-current" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
         </svg>
         <span>{isAr ? 'طلب تسعيرة رسمية وحجز تقسيط بالرياض' : 'Request Official Quote & Installment Booking'}</span>

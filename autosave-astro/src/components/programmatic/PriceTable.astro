@@ -4,6 +4,7 @@
  * Used on service, component, and city pages.
  */
 import type { Language } from '../../lib/i18n';
+import DataTable from '../DataTable.astro';
 
 interface PriceRow {
   label: string;
@@ -57,43 +58,45 @@ const sectionTitle =
       </div>
 
       {/* Desktop: table layout */}
-      <div class="hidden overflow-hidden rounded-xl border border-border bg-card shadow-sm sm:block">
-        <table class="w-full text-start">
-          <thead>
-            <tr class="border-b border-border bg-secondary/40">
-              <th class="px-6 py-4 text-start font-display font-semibold text-foreground">
-                {lang === 'ar' ? 'الخدمة' : 'Service'}
+      <DataTable
+        caption={sectionTitle}
+        wrapperClass="hidden rounded-xl border border-border bg-card shadow-sm sm:block"
+        tableClass="w-full text-start"
+      >
+        <thead>
+          <tr class="border-b border-border bg-secondary/40">
+            <th scope="col" class="px-6 py-4 text-start font-display font-semibold text-foreground">
+              {lang === 'ar' ? 'الخدمة' : 'Service'}
+            </th>
+            <th scope="col" class="px-6 py-4 text-start font-display font-semibold text-foreground">
+              {lang === 'ar' ? 'التفاصيل' : 'Details'}
+            </th>
+            <th scope="col" class="px-6 py-4 text-start font-display font-semibold text-foreground">
+              {lang === 'ar' ? 'ملاحظات' : 'Notes'}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, index) => (
+            <tr
+              class:list={[
+                'border-b border-border last:border-b-0',
+                index % 2 === 1 ? 'bg-secondary/20' : '',
+              ]}
+            >
+              <th scope="row" class="px-6 py-4 text-start font-medium text-foreground">
+                {row.label}
               </th>
-              <th class="px-6 py-4 text-start font-display font-semibold text-foreground">
-                {lang === 'ar' ? 'التفاصيل' : 'Details'}
-              </th>
-              <th class="px-6 py-4 text-start font-display font-semibold text-foreground">
-                {lang === 'ar' ? 'ملاحظات' : 'Notes'}
-              </th>
+              <td class="px-6 py-4 font-bold text-primary">
+                {row.details}
+              </td>
+              <td class="px-6 py-4 text-sm text-muted-foreground">
+                {row.note ?? '—'}
+              </td>
             </tr>
-          </thead>
-          <tbody>
-            {rows.map((row, index) => (
-              <tr
-                class:list={[
-                  'border-b border-border last:border-b-0',
-                  index % 2 === 1 ? 'bg-secondary/20' : '',
-                ]}
-              >
-                <td class="px-6 py-4 font-medium text-foreground">
-                  {row.label}
-                </td>
-                <td class="px-6 py-4 font-bold text-primary">
-                  {row.details}
-                </td>
-                <td class="px-6 py-4 text-sm text-muted-foreground">
-                  {row.note ?? '—'}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </DataTable>
 
       <p class="mt-4 text-center text-sm text-muted-foreground">
         {lang === 'ar'
