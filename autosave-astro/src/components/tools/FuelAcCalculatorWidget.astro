@@ -21,7 +21,7 @@ const initialResult = calculateAcFuelCost({
 });
 ---
 
-<div class="w-full max-w-5xl mx-auto" id="fuel-ac-calculator-widget">
+<div class="w-full max-w-5xl mx-auto" id="fuel-ac-calculator-widget" data-lang={lang}>
   {/* Calculator Container Card */}
   <div class="rounded-3xl border border-border/80 bg-card p-6 sm:p-10 shadow-xl">
     {/* Header */}
@@ -47,13 +47,13 @@ const initialResult = calculateAcFuelCost({
       {/* Left / Input Controls (7 cols) */}
       <div class="lg:col-span-7 space-y-6">
         {/* 1. Engine Cylinder Selector */}
-        <div>
-          <label class="block text-sm font-bold text-foreground mb-2">
+        <fieldset class="border-0 p-0 min-w-0">
+          <legend class="block text-sm font-bold text-foreground mb-2 p-0">
             1. {isAr ? 'اختر حجم ومحرك سيارتك:' : 'Select Your Engine Size:'}
-          </label>
+          </legend>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             {Object.values(ENGINE_CATEGORIES).map((engine, idx) => (
-              <label class="relative flex flex-col p-3.5 rounded-2xl border cursor-pointer transition-all border-border bg-background hover:border-primary/50 [&:has(input:checked)]:border-primary [&:has(input:checked)]:bg-primary/5 [&:has(input:checked)]:ring-1 [&:has(input:checked)]:ring-primary">
+              <label class="relative flex flex-col p-3.5 rounded-2xl border cursor-pointer transition-all border-border bg-background hover:border-primary/50 [&:has(input:checked)]:border-primary [&:has(input:checked)]:bg-primary/5 [&:has(input:checked)]:ring-1 [&:has(input:checked)]:ring-primary [&:has(input:focus-visible)]:ring-2 [&:has(input:focus-visible)]:ring-primary [&:has(input:focus-visible)]:ring-offset-2">
                 <input
                   type="radio"
                   name="calc-engine"
@@ -70,16 +70,16 @@ const initialResult = calculateAcFuelCost({
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
         {/* 2. Fuel Grade Selector */}
-        <div>
-          <label class="block text-sm font-bold text-foreground mb-2">
+        <fieldset class="border-0 p-0 min-w-0">
+          <legend class="block text-sm font-bold text-foreground mb-2 p-0">
             2. {isAr ? 'نوع الوقود وسعره الحالي بالسعودية:' : 'Select Fuel Grade (Official Saudi Aramco Price):'}
-          </label>
+          </legend>
           <div class="grid grid-cols-3 gap-2.5">
             {Object.values(SAUDI_FUEL_PRICES).map((fuel, idx) => (
-              <label class="relative flex flex-col items-center justify-center p-3 rounded-2xl border cursor-pointer text-center transition-all border-border bg-background hover:border-primary/50 [&:has(input:checked)]:border-primary [&:has(input:checked)]:bg-primary/5 [&:has(input:checked)]:ring-1 [&:has(input:checked)]:ring-primary">
+              <label class="relative flex flex-col items-center justify-center p-3 rounded-2xl border cursor-pointer text-center transition-all border-border bg-background hover:border-primary/50 [&:has(input:checked)]:border-primary [&:has(input:checked)]:bg-primary/5 [&:has(input:checked)]:ring-1 [&:has(input:checked)]:ring-primary [&:has(input:focus-visible)]:ring-2 [&:has(input:focus-visible)]:ring-primary [&:has(input:focus-visible)]:ring-offset-2">
                 <input
                   type="radio"
                   name="calc-fuel"
@@ -96,14 +96,14 @@ const initialResult = calculateAcFuelCost({
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
         {/* 3. Daily Driving Distance Slider */}
         <div class="rounded-2xl border border-border bg-background/50 p-4">
           <div class="flex items-center justify-between text-sm mb-2">
-            <span class="font-bold text-foreground">
+            <label for="calc-daily-km" class="font-bold text-foreground">
               3. {isAr ? 'المسافة اليومية المقطوعة بالسيارة:' : 'Daily Commute Distance:'}
-            </span>
+            </label>
             <span class="font-mono font-bold text-primary text-base">
               <span id="display-daily-km">50</span> {isAr ? 'كم / يوم' : 'km / day'}
             </span>
@@ -115,6 +115,7 @@ const initialResult = calculateAcFuelCost({
             max="200"
             step="5"
             value="50"
+            aria-valuetext={isAr ? '50 كم / يوم' : '50 km / day'}
             class="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
           />
           <div class="flex justify-between text-[11px] text-muted-foreground mt-1.5">
@@ -128,9 +129,9 @@ const initialResult = calculateAcFuelCost({
         {/* 4. Traffic & City vs Highway Environment */}
         <div class="rounded-2xl border border-border bg-background/50 p-4">
           <div class="flex items-center justify-between text-sm mb-2">
-            <span class="font-bold text-foreground">
+            <label for="calc-traffic-ratio" class="font-bold text-foreground">
               4. {isAr ? 'طبيعة المشاوير (زحمة ووقوف vs خط سريع):' : 'Driving Route (Traffic vs Highway):'}
-            </span>
+            </label>
             <span class="font-mono font-bold text-primary text-xs">
               <span id="display-city-pct">60</span>% {isAr ? 'زحمة' : 'City'} / <span id="display-hwy-pct">40</span>% {isAr ? 'خط' : 'Highway'}
             </span>
@@ -142,6 +143,7 @@ const initialResult = calculateAcFuelCost({
             max="100"
             step="10"
             value="60"
+            aria-valuetext={isAr ? '60% زحمة / 40% خط' : '60% City / 40% Highway'}
             class="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-primary"
           />
           <div class="flex justify-between text-[11px] text-muted-foreground mt-1.5">
@@ -288,6 +290,8 @@ const initialResult = calculateAcFuelCost({
   } from '../../data/fuel-ac-calculator';
 
   function initFuelCalculator() {
+    const root = document.getElementById('fuel-ac-calculator-widget');
+    const isAr = (root?.dataset.lang || document.documentElement.lang || 'ar') === 'ar';
     const engineRadios = document.querySelectorAll<HTMLInputElement>('input[name="calc-engine"]');
     const fuelRadios = document.querySelectorAll<HTMLInputElement>('input[name="calc-fuel"]');
     const dailyKmInput = document.getElementById('calc-daily-km') as HTMLInputElement | null;
@@ -324,6 +328,15 @@ const initialResult = calculateAcFuelCost({
       if (displayCityPct) displayCityPct.textContent = String(cityPct);
       if (displayHwyPct) displayHwyPct.textContent = String(hwyPct);
 
+      dailyKmInput?.setAttribute(
+        'aria-valuetext',
+        isAr ? `${dailyKm} كم / يوم` : `${dailyKm} km / day`
+      );
+      trafficInput?.setAttribute(
+        'aria-valuetext',
+        isAr ? `${cityPct}% زحمة / ${hwyPct}% خط` : `${cityPct}% City / ${hwyPct}% Highway`
+      );
+
       const result = calculateAcFuelCost({
         engineId,
         fuelId,
@@ -342,6 +355,8 @@ const initialResult = calculateAcFuelCost({
     fuelRadios.forEach((r) => r.addEventListener('change', recalculate));
     dailyKmInput.addEventListener('input', recalculate);
     trafficInput.addEventListener('input', recalculate);
+
+    recalculate();
   }
 
   initFuelCalculator();
