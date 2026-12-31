@@ -45,9 +45,9 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
             <h2 class="text-2xl font-bold tracking-tight font-display sm:text-3xl">Live Car Showcase Screen</h2>
             <span class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Auto-switches every 2 seconds</span>
           </header>
-          <div class="installment-slider-screen relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary/40" style={`--slide-count:${carImages.length};`}>
+          <div id="workshop-slider" class="installment-slider-screen relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary/40">
             {carImages.map((image, index) => (
-              <figure class="installment-slide" style={`--slide-index:${index};`}>
+              <figure class:list={['installment-slide', index === 0 && 'is-active']}>
                 <Image
                   src={image.src}
                   alt={image.alt}
@@ -143,6 +143,87 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
   </section>
 
   <script>
+    const slider = document.getElementById('workshop-slider');
+    const slides = slider ? Array.from(slider.querySelectorAll<HTMLElement>('.installment-slide')) : [];
+    const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentIndex = 0;
+    let intervalId: number | undefined;
+    let cleanupTimeoutId: number | undefined;
+
+    const preloadSlideImage = (index: number) => {
+      const img = slides[index]?.querySelector<HTMLImageElement>('img');
+      if (img && img.loading === 'lazy') {
+        img.loading = 'eager';
+      }
+    };
+
+    const advanceSlide = () => {
+      if (slides.length < 2) return;
+      const prevIndex = currentIndex;
+      const nextIndex = (currentIndex + 1) % slides.length;
+      currentIndex = nextIndex;
+
+      if (cleanupTimeoutId !== undefined) {
+        window.clearTimeout(cleanupTimeoutId);
+      }
+
+      slides.forEach((slide, idx) => {
+        if (idx !== prevIndex && idx !== nextIndex) {
+          slide.classList.remove('is-active', 'is-leaving');
+        }
+      });
+
+      const prevSlide = slides[prevIndex];
+      const nextSlide = slides[nextIndex];
+      prevSlide.classList.remove('is-active');
+      prevSlide.classList.add('is-leaving');
+      nextSlide.classList.remove('is-leaving');
+      nextSlide.classList.add('is-active');
+
+      preloadSlideImage((nextIndex + 1) % slides.length);
+
+      cleanupTimeoutId = window.setTimeout(() => {
+        prevSlide.classList.remove('is-leaving');
+        cleanupTimeoutId = undefined;
+      }, 650);
+    };
+
+    const stopSlider = () => {
+      if (intervalId !== undefined) {
+        window.clearInterval(intervalId);
+        intervalId = undefined;
+      }
+      if (cleanupTimeoutId !== undefined) {
+        window.clearTimeout(cleanupTimeoutId);
+        cleanupTimeoutId = undefined;
+      }
+      slides.forEach((slide, idx) => {
+        slide.classList.toggle('is-active', idx === 0);
+        slide.classList.remove('is-leaving');
+      });
+      currentIndex = 0;
+    };
+
+    const startSlider = () => {
+      if (slides.length < 2 || reduceMotionQuery.matches || intervalId !== undefined) return;
+      preloadSlideImage(1);
+      intervalId = window.setInterval(advanceSlide, 2000);
+    };
+
+    if (reduceMotionQuery.matches) {
+      stopSlider();
+    } else {
+      startSlider();
+    }
+
+    reduceMotionQuery.addEventListener('change', (event) => {
+      if (event.matches) {
+        stopSlider();
+      } else {
+        startSlider();
+      }
+    });
+
     const btn = document.getElementById('load-more-btn') as HTMLButtonElement | null;
     const spinner = document.getElementById('load-more-spinner');
     const text = document.getElementById('load-more-text');
