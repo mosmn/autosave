@@ -11,7 +11,7 @@ const allCodes = getAllOBDCodes();
 const prefix = isAr ? '' : '/en';
 ---
 
-<div class="w-full max-w-5xl mx-auto" id="obd-lookup-widget">
+<div class="w-full max-w-5xl mx-auto" id="obd-lookup-widget" data-lang={lang}>
   {/* Search & Filter Header Bar */}
   <div class="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-xl">
     <div class="text-center max-w-2xl mx-auto">
@@ -254,7 +254,13 @@ const prefix = isAr ? '' : '/en';
 </div>
 
 <script>
+  import { announceStatus } from '../../lib/live-announcer';
+
   function initOBDLookup() {
+    const root = document.getElementById('obd-lookup-widget');
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+
     const input = document.getElementById('obd-search-input') as HTMLInputElement | null;
     const clearBtn = document.getElementById('obd-search-clear');
     const filterBtns = document.querySelectorAll<HTMLButtonElement>('.obd-filter-btn');
@@ -266,7 +272,7 @@ const prefix = isAr ? '' : '/en';
 
     let activeFilter = 'all';
 
-    function filterCards() {
+    function filterCards(options: { announce?: boolean; debounceMs?: number } = {}) {
       const query = input?.value.trim().toLowerCase() || '';
       let visibleCount = 0;
 
@@ -315,21 +321,38 @@ const prefix = isAr ? '' : '/en';
         }
       }
 
+      const isArabic = root?.dataset.lang
+        ? root.dataset.lang === 'ar'
+        : document.documentElement.lang !== 'en';
+
       if (countText) {
-        const isArabic = document.documentElement.lang !== 'en';
         countText.textContent = isArabic
           ? `عرض ${visibleCount} رمز عطل مطابقة`
           : `Showing ${visibleCount} matching trouble codes`;
       }
+
+      if (options.announce) {
+        const statusMessage =
+          visibleCount === 0
+            ? isArabic
+              ? 'لم نعثر على كود مطابق لبحثك.'
+              : 'No matching fault code found.'
+            : isArabic
+              ? `عرض ${visibleCount} رمز عطل مطابق.`
+              : `Showing ${visibleCount} matching trouble codes.`;
+        announceStatus(statusMessage, { debounceMs: options.debounceMs ?? 0 });
+      }
     }
 
-    input.addEventListener('input', filterCards);
+    input.addEventListener('input', () => {
+      filterCards({ announce: true, debounceMs: 350 });
+    });
 
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         input.value = '';
         input.focus();
-        filterCards();
+        filterCards({ announce: true, debounceMs: 0 });
       });
     }
 
@@ -344,12 +367,13 @@ const prefix = isAr ? '' : '/en';
         btn.classList.remove('border-border', 'bg-card', 'text-muted-foreground');
 
         activeFilter = btn.dataset.filter || 'all';
-        filterCards();
+        filterCards({ announce: true, debounceMs: 0 });
       });
     });
   }
 
   // Initialize on load & page navigation
-  initOBDLookup();
+  document.addEventListener('DOMContentLoaded', initOBDLookup);
   document.addEventListener('astro:page-load', initOBDLookup);
+  initOBDLookup();
 </script>

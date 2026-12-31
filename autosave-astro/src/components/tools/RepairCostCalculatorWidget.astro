@@ -227,9 +227,12 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import { announceStatus } from '../../lib/live-announcer';
+
   function initCostCalculator() {
     const root = document.getElementById('repair-cost-widget');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
@@ -256,7 +259,7 @@ const isAr = lang === 'ar';
     const installmentEl = document.getElementById('price-installment');
     const waBtn = document.getElementById('btn-whatsapp-quote') as HTMLAnchorElement;
 
-    function recalculate() {
+    function recalculate(shouldAnnounce = true) {
       if (!vehSelect || !jobSelect || !partsSelect) return;
 
       const vId = vehSelect.value;
@@ -328,13 +331,21 @@ const isAr = lang === 'ar';
 
         waBtn.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`;
       }
+
+      if (shouldAnnounce) {
+        announceStatus(
+          isAr
+            ? `التكلفة التقديرية ${totalMin} إلى ${totalMax} ريال، القسط الشهري ${instMin} إلى ${instMax} ريال.`
+            : `Estimated total: ${totalMin} to ${totalMax} SAR, monthly installment ${instMin} to ${instMax} SAR.`
+        );
+      }
     }
 
-    vehSelect.addEventListener('change', recalculate);
-    jobSelect.addEventListener('change', recalculate);
-    partsSelect.addEventListener('change', recalculate);
+    vehSelect.addEventListener('change', () => recalculate(true));
+    jobSelect.addEventListener('change', () => recalculate(true));
+    partsSelect.addEventListener('change', () => recalculate(true));
 
-    recalculate();
+    recalculate(false);
   }
 
   document.addEventListener('DOMContentLoaded', initCostCalculator);

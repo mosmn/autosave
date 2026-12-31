@@ -21,7 +21,7 @@ const initialResult = calculateAcFuelCost({
 });
 ---
 
-<div class="w-full max-w-5xl mx-auto" id="fuel-ac-calculator-widget">
+<div class="w-full max-w-5xl mx-auto" id="fuel-ac-calculator-widget" data-lang={lang}>
   {/* Calculator Container Card */}
   <div class="rounded-3xl border border-border/80 bg-card p-6 sm:p-10 shadow-xl">
     {/* Header */}
@@ -286,8 +286,14 @@ const initialResult = calculateAcFuelCost({
     ENGINE_CATEGORIES,
     calculateAcFuelCost,
   } from '../../data/fuel-ac-calculator';
+  import { announceStatus } from '../../lib/live-announcer';
 
   function initFuelCalculator() {
+    const root = document.getElementById('fuel-ac-calculator-widget');
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
+
+    const isAr = (root.dataset.lang || 'ar') === 'ar';
     const engineRadios = document.querySelectorAll<HTMLInputElement>('input[name="calc-engine"]');
     const fuelRadios = document.querySelectorAll<HTMLInputElement>('input[name="calc-fuel"]');
     const dailyKmInput = document.getElementById('calc-daily-km') as HTMLInputElement | null;
@@ -336,6 +342,13 @@ const initialResult = calculateAcFuelCost({
       if (resAnnualCost) resAnnualCost.textContent = String(result.acExtraAnnualCostSAR);
       if (resIdleHourly) resIdleHourly.textContent = String(result.idleCostPerHourSAR);
       if (resSharePct) resSharePct.textContent = String(result.acCostSharePercentage);
+
+      announceStatus(
+        isAr
+          ? `التكلفة الشهرية الإضافية ${result.acExtraMonthlyCostSAR} ريال، بمعدل ${result.acExtraMonthlyLiters} لتر إضافي.`
+          : `Extra monthly AC cost: ${result.acExtraMonthlyCostSAR} SAR, about ${result.acExtraMonthlyLiters} extra liters.`,
+        { debounceMs: 350 }
+      );
     }
 
     engineRadios.forEach((r) => r.addEventListener('change', recalculate));
@@ -344,6 +357,7 @@ const initialResult = calculateAcFuelCost({
     trafficInput.addEventListener('input', recalculate);
   }
 
-  initFuelCalculator();
+  document.addEventListener('DOMContentLoaded', initFuelCalculator);
   document.addEventListener('astro:page-load', initFuelCalculator);
+  initFuelCalculator();
 </script>

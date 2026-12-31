@@ -1,6 +1,7 @@
 ---
 import SEO from '../components/SEO.astro';
 import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
+import LiveAnnouncer from '../components/LiveAnnouncer.astro';
 import type { Language } from '../lib/i18n';
 import { getContentByLanguage } from '../lib/content';
 import { normalizeSeoMeta } from '../lib/seo-meta-normalization';
@@ -111,6 +112,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <slot />
     </main>
     <slot name="footer" />
+    <LiveAnnouncer />
 
     {/* Scroll-triggered animation observer */}
     <script is:inline>

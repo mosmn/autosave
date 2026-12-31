@@ -56,7 +56,11 @@ const isAr = lang === 'ar';
 
   {/* STEP 1: Select Primary Symptom */}
   <div id="diag-step-1" class="space-y-4">
-    <h4 class="text-sm font-bold text-foreground uppercase tracking-wider">
+    <h4
+      id="diag-step-1-heading"
+      tabindex="-1"
+      class="text-sm font-bold text-foreground uppercase tracking-wider focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded"
+    >
       {isAr ? 'الخطوة 1: اختر العرض الرئيسي الذي تشتكي منه في سيارتك:' : 'Step 1: Select the main issue you are experiencing:'}
     </h4>
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -99,7 +103,7 @@ const isAr = lang === 'ar';
       <span class="text-xs font-bold text-primary uppercase tracking-wider block">
         {isAr ? 'الخطوة 2: فحص أدق لتحديد السبب الجذري' : 'Step 2: Narrow down the root cause'}
       </span>
-      <h4 id="diag-question-text" class="text-base sm:text-lg font-bold font-display text-foreground mt-1"></h4>
+      <h4 id="diag-question-text" tabindex="-1" class="text-base sm:text-lg font-bold font-display text-foreground mt-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded"></h4>
     </div>
 
     <div id="diag-options-container" class="grid gap-3 sm:grid-cols-2">
@@ -115,7 +119,7 @@ const isAr = lang === 'ar';
           <span class="text-xs font-bold uppercase tracking-wider text-muted-foreground block">
             {isAr ? 'نتيجة الفحص الفني الذكي' : 'Smart Diagnostic Result'}
           </span>
-          <h4 id="res-primary-cause" class="text-xl sm:text-2xl font-bold font-display text-foreground mt-1"></h4>
+          <h4 id="res-primary-cause" tabindex="-1" class="text-xl sm:text-2xl font-bold font-display text-foreground mt-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 rounded"></h4>
         </div>
         <div class="flex items-center gap-2">
           <span id="res-confidence-badge" class="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-3 py-1 text-xs font-bold">
@@ -190,9 +194,12 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import { announceStatus } from '../../lib/live-announcer';
+
   function initACWizard() {
     const root = document.getElementById('ac-diagnostic-wizard');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
@@ -206,12 +213,14 @@ const isAr = lang === 'ar';
     const step2El = document.getElementById('diag-step-2');
     const step3El = document.getElementById('diag-step-3');
 
+    const step1Heading = document.getElementById('diag-step-1-heading');
     const badge1 = document.getElementById('wizard-badge-1');
     const badge2 = document.getElementById('wizard-badge-2');
     const badge3 = document.getElementById('wizard-badge-3');
 
     const questionTextEl = document.getElementById('diag-question-text');
     const optionsContainer = document.getElementById('diag-options-container');
+    const primaryCauseEl = document.getElementById('res-primary-cause');
 
     const backStep1Btn = document.getElementById('btn-back-step-1');
     const restartBtn = document.getElementById('btn-restart-diag');
@@ -230,6 +239,10 @@ const isAr = lang === 'ar';
         badge2.className = stepNumber >= 2 ? 'rounded-full bg-primary text-primary-foreground px-2.5 py-1' : 'rounded-full bg-secondary text-muted-foreground px-2.5 py-1';
         badge3.className = stepNumber === 3 ? 'rounded-full bg-emerald-600 text-white px-2.5 py-1' : 'rounded-full bg-secondary text-muted-foreground px-2.5 py-1';
       }
+
+      const targetHeading =
+        stepNumber === 1 ? step1Heading : stepNumber === 2 ? questionTextEl : primaryCauseEl;
+      targetHeading?.focus();
     }
 
     // Bind Step 1 Buttons
@@ -240,9 +253,13 @@ const isAr = lang === 'ar';
         currentSymptom = tree.find((t: any) => t.id === symId);
         if (!currentSymptom) return;
 
+        const questionText = isAr
+          ? currentSymptom.subQuestion.questionAr
+          : currentSymptom.subQuestion.questionEn;
+
         // Populate Step 2
         if (questionTextEl && optionsContainer) {
-          questionTextEl.textContent = isAr ? currentSymptom.subQuestion.questionAr : currentSymptom.subQuestion.questionEn;
+          questionTextEl.textContent = questionText;
           optionsContainer.innerHTML = '';
 
           currentSymptom.subQuestion.options.forEach((opt: any) => {
@@ -261,11 +278,12 @@ const isAr = lang === 'ar';
         }
 
         setStep(2);
+        announceStatus(isAr ? `الخطوة 2: ${questionText}` : `Step 2: ${questionText}`);
       });
     });
 
     function renderResult(result: any) {
-      const causeEl = document.getElementById('res-primary-cause');
+      const causeEl = primaryCauseEl;
       const confBadge = document.getElementById('res-confidence-badge');
       const sevBadge = document.getElementById('res-severity-badge');
       const costEl = document.getElementById('res-cost-estimate');
@@ -305,14 +323,26 @@ const isAr = lang === 'ar';
       }
 
       setStep(3);
+      announceStatus(
+        isAr
+          ? `نتيجة التشخيص: ${cause}، احتمال ${result.confidencePercent}%.`
+          : `Diagnostic result: ${cause}, ${result.confidencePercent}% confidence.`
+      );
+    }
+
+    function returnToStep1() {
+      setStep(1);
+      announceStatus(
+        isAr ? 'الخطوة 1: اختر العرض الرئيسي للعطل.' : 'Step 1: Select the main AC symptom.'
+      );
     }
 
     if (backStep1Btn) {
-      backStep1Btn.onclick = () => setStep(1);
+      backStep1Btn.onclick = returnToStep1;
     }
 
     if (restartBtn) {
-      restartBtn.onclick = () => setStep(1);
+      restartBtn.onclick = returnToStep1;
     }
   }
 

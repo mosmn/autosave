@@ -190,6 +190,7 @@ const isAr = lang === 'ar';
       <button
         type="button"
         id="btn-copy-specs"
+        aria-label={isAr ? 'نسخ بيانات الشحن' : 'Copy Specifications'}
         class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground transition hover:bg-secondary active:scale-95"
       >
         <svg class="size-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -228,10 +229,13 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import { announceStatus } from '../../lib/live-announcer';
+
   // Client-side interactive logic
   function initFreonCalculator() {
     const root = document.getElementById('freon-calculator-widget');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
@@ -290,7 +294,7 @@ const isAr = lang === 'ar';
       modelSelect.disabled = false;
     }
 
-    function updateYears(brandSlug: string, modelSlug: string) {
+    function updateYears(brandSlug: string, modelSlug: string, shouldAnnounce = true) {
       yearSelect.innerHTML = `<option value="">${isAr ? '-- سنة الصنع --' : '-- Year Range --'}</option>`;
       resultsContainer.classList.add('hidden');
 
@@ -316,11 +320,11 @@ const isAr = lang === 'ar';
       // Auto select first generation
       if (found.generations.length > 0) {
         yearSelect.selectedIndex = 1;
-        renderResults(found, found.generations[0]);
+        renderResults(found, found.generations[0], shouldAnnounce);
       }
     }
 
-    function renderResults(spec: any, gen: any) {
+    function renderResults(spec: any, gen: any, shouldAnnounce = true) {
       const brandName = isAr ? spec.brandNameAr : spec.brandNameEn;
       const modelName = isAr ? spec.modelNameAr : spec.modelNameEn;
 
@@ -398,6 +402,14 @@ const isAr = lang === 'ar';
 
       resultsContainer.classList.remove('hidden');
 
+      if (shouldAnnounce) {
+        announceStatus(
+          isAr
+            ? `${brandName} ${modelName} (${gen.years}): فريون ${gen.refrigerantType}، ${gen.capacityGrams} جرام.`
+            : `${brandName} ${modelName} (${gen.years}): ${gen.refrigerantType}, ${gen.capacityGrams}g.`
+        );
+      }
+
       // Setup Copy specs button
       const copyBtn = document.getElementById('btn-copy-specs');
       const copyText = document.getElementById('btn-copy-text');
@@ -406,6 +418,9 @@ const isAr = lang === 'ar';
           const textToCopy = `${brandName} ${modelName} (${gen.years})\n${isAr ? 'نوع الفريون' : 'Refrigerant'}: ${gen.refrigerantType}\n${isAr ? 'كمية الفريون' : 'Capacity'}: ${gen.capacityGrams}g (±${gen.toleranceGrams}g)${gen.capacityGramsDualAc ? ` [Dual AC: ${gen.capacityGramsDualAc}g]` : ''}\n${isAr ? 'زيت الكمبروسر' : 'Oil'}: ${gen.oilType} (${gen.oilCapacityMl} ml)\n${isAr ? 'المصدر: أوتو سيف الرياض' : 'Source: Auto Save KSA'} https://autosaveks.com`;
           navigator.clipboard.writeText(textToCopy).then(() => {
             copyText.textContent = isAr ? 'تم النسخ بنجاح!' : 'Copied to Clipboard!';
+            announceStatus(
+              isAr ? 'تم نسخ بيانات الفريون بنجاح.' : 'Specifications copied to clipboard.'
+            );
             setTimeout(() => {
               copyText.textContent = isAr ? 'نسخ بيانات الشحن' : 'Copy Specifications';
             }, 2500);
@@ -422,7 +437,7 @@ const isAr = lang === 'ar';
     modelSelect.addEventListener('change', (e) => {
       const m = (e.target as HTMLSelectElement).value;
       const b = brandSelect.value;
-      updateYears(b, m);
+      updateYears(b, m, true);
     });
 
     yearSelect.addEventListener('change', (e) => {
@@ -431,17 +446,17 @@ const isAr = lang === 'ar';
       const m = modelSelect.value;
       const found = specs.find((s: any) => s.brandSlug === b && s.modelSlug === m);
       if (found && !isNaN(idx) && found.generations[idx]) {
-        renderResults(found, found.generations[idx]);
+        renderResults(found, found.generations[idx], true);
       }
     });
 
-    // Auto-select initial brand / model if provided
+    // Auto-select initial brand / model if provided (suppress live announcement on hydration)
     if (initialBrand) {
       brandSelect.value = initialBrand;
       updateModels(initialBrand);
       if (initialModel) {
         modelSelect.value = initialModel;
-        updateYears(initialBrand, initialModel);
+        updateYears(initialBrand, initialModel, false);
       }
     }
   }
