@@ -467,18 +467,16 @@ const faqSchema = {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Book car sunroof solutions on WhatsApp"
             class="inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
           >
-            Book on WhatsApp
+            Book on WhatsApp<span class="sr-only"> for car sunroof solutions</span>
           </a>
           <a
             id="sunroof-language-switch"
             href={alternatePath}
-            aria-label="Switch to Arabic sunroof solutions page"
             class="inline-flex min-h-11 items-center justify-center rounded-lg border border-[#f0ebe0]/35 px-6 py-3 text-sm font-semibold text-[#f0ebe0] transition hover:bg-[#f0ebe0]/10"
           >
-            Arabic Version
+            Arabic Version<span class="sr-only"> of the car sunroof solutions page</span>
           </a>
         </nav>
       </div>
@@ -497,7 +495,6 @@ const faqSchema = {
             <li data-animate="fade-in-up" data-animate-delay={String(((index % 3) + 1) * 100)}>
               <button
                 type="button"
-                aria-label={`Open service details for ${issue.title}`}
                 data-service-title={issue.title}
                 data-service-icon={issue.icon}
                 data-service-description={issue.description}
@@ -578,7 +575,7 @@ const faqSchema = {
             aria-label="Close service details modal"
             class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border bg-secondary/50 text-foreground transition hover:bg-secondary"
           >
-            ×
+            <span aria-hidden="true">×</span>
           </button>
         </header>
 
@@ -594,18 +591,16 @@ const faqSchema = {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Book this sunroof service on WhatsApp"
             class="inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-md"
           >
-            Book This Service
+            Book This Service<span class="sr-only"> on WhatsApp</span>
           </a>
           <button
             id="service-modal-close-secondary"
             type="button"
-            aria-label="Close modal"
             class="inline-flex min-h-11 items-center justify-center rounded-lg border border-primary/30 px-6 py-3 text-sm font-semibold text-primary transition hover:bg-primary/5"
           >
-            Close
+            Close<span class="sr-only"> modal</span>
           </button>
         </footer>
       </article>
@@ -624,7 +619,6 @@ const faqSchema = {
             <li data-animate="fade-in-up" data-animate-delay={String((index + 1) * 100)}>
               <button
                 type="button"
-                aria-label={`Open details for ${item.title}`}
                 data-service-title={item.title}
                 data-service-icon={item.icon}
                 data-service-description={item.description}
@@ -668,7 +662,6 @@ const faqSchema = {
             <li data-animate="fade-in-up" data-animate-delay={String((index + 1) * 100)}>
               <button
                 type="button"
-                aria-label={`Open details for ${item.title}`}
                 data-service-title={item.title}
                 data-service-icon={item.icon}
                 data-service-description={item.description}
@@ -712,7 +705,6 @@ const faqSchema = {
             <li data-animate="fade-in-up" data-animate-delay={String((index + 1) * 100)}>
               <button
                 type="button"
-                aria-label={`Open details for ${item.issue}`}
                 data-service-title={item.issue}
                 data-service-icon="motor"
                 data-service-description={`${item.issueDescription} ${item.service}`}
@@ -751,7 +743,6 @@ const faqSchema = {
             <li data-animate="fade-in-up" data-animate-delay={String((index + 1) * 100)}>
               <button
                 type="button"
-                aria-label={`Open details for ${item.issue}`}
                 data-service-title={item.issue}
                 data-service-icon="calibration"
                 data-service-description={`${item.issueDescription} ${item.service}`}
@@ -826,10 +817,9 @@ const faqSchema = {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Start sunroof diagnosis over WhatsApp"
           class="mt-8 inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
         >
-          Start Diagnosis
+          Start Diagnosis<span class="sr-only"> for sunroof repair over WhatsApp</span>
         </a>
         <div class="mx-auto mt-10 flex w-full max-w-sm flex-col items-center gap-3 rounded-2xl border border-white/35 bg-white px-5 py-5 shadow-lg shadow-black/10" data-animate="fade-in-up" data-animate-delay="200">
           <img

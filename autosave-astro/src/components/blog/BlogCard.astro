@@ -57,7 +57,6 @@ const safeExcerpt = sanitizeMoney(post.excerpt);
     )}
     <a
       href={href}
-      aria-label={`${readMoreLabel}: ${post.title}`}
       class="group grid gap-8 lg:grid-cols-2 rounded-xl border border-border bg-card shadow-sm overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all duration-300"
     >
       <div class="aspect-video lg:aspect-auto overflow-hidden bg-muted blog-card-image">
@@ -99,7 +98,6 @@ const safeExcerpt = sanitizeMoney(post.excerpt);
   >
     <a
       href={href}
-      aria-label={`${readMoreLabel}: ${post.title}`}
       class="group flex flex-col h-full rounded-xl border border-border bg-card shadow-sm transition-all duration-300 hover:shadow-lg hover:border-primary/30 overflow-hidden card-hover-lift"
     >
       <div class="aspect-video overflow-hidden bg-muted blog-card-image">
