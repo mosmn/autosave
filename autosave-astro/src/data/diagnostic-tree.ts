@@ -366,3 +366,59 @@ export const diagnosticTree: PrimarySymptomNode[] = [
     },
   },
 ];
+
+export interface LocalizedDiagnosticResult {
+  primaryCause: string;
+  confidencePercent: number;
+  severity: 'critical' | 'high' | 'medium' | 'low';
+  costEstimate: string;
+  explanation: string;
+  diyCheck: string;
+  warning?: string;
+}
+
+export interface LocalizedDiagnosticOption {
+  label: string;
+  result: LocalizedDiagnosticResult;
+}
+
+export interface LocalizedDiagnosticSubQuestion {
+  question: string;
+  options: LocalizedDiagnosticOption[];
+}
+
+export interface LocalizedPrimarySymptomNode {
+  id: string;
+  title: string;
+  subQuestion: LocalizedDiagnosticSubQuestion;
+}
+
+export function getLocalizedDiagnosticTree(lang: 'ar' | 'en'): LocalizedPrimarySymptomNode[] {
+  const isAr = lang === 'ar';
+
+  return diagnosticTree.map((node) => ({
+    id: node.id,
+    title: isAr ? node.titleAr : node.titleEn,
+    subQuestion: {
+      question: isAr ? node.subQuestion.questionAr : node.subQuestion.questionEn,
+      options: node.subQuestion.options.map((opt) => {
+        const warning = isAr ? opt.result.warningAr : opt.result.warningEn;
+        const result: LocalizedDiagnosticResult = {
+          primaryCause: isAr ? opt.result.primaryCauseAr : opt.result.primaryCauseEn,
+          confidencePercent: opt.result.confidencePercent,
+          severity: opt.result.severity,
+          costEstimate: isAr ? opt.result.costEstimateAr : opt.result.costEstimateEn,
+          explanation: isAr ? opt.result.explanationAr : opt.result.explanationEn,
+          diyCheck: isAr ? opt.result.diyCheckAr : opt.result.diyCheckEn,
+        };
+        if (warning !== undefined) {
+          result.warning = warning;
+        }
+        return {
+          label: isAr ? opt.labelAr : opt.labelEn,
+          result,
+        };
+      }),
+    },
+  }));
+}

@@ -1639,3 +1639,57 @@ export function getAllFreonBrands(): { brandSlug: string; brandNameAr: string; b
     count: val.count,
   }));
 }
+
+export interface LocalizedFreonGenerationSpec {
+  years: string;
+  refrigerantType: 'R134a' | 'R1234yf';
+  capacityGrams: number;
+  capacityGramsDualAc?: number;
+  toleranceGrams: number;
+  oilType: string;
+  oilCapacityMl: number;
+  lowPressurePsiSummer: string;
+  highPressurePsiSummer: string;
+  notes?: string;
+}
+
+export interface LocalizedFreonVehicleSpec {
+  brandSlug: string;
+  brandName: string;
+  modelSlug: string;
+  modelName: string;
+  category: 'sedan' | 'suv' | 'truck' | 'luxury';
+  generations: LocalizedFreonGenerationSpec[];
+}
+
+export function getLocalizedFreonSpecs(lang: 'ar' | 'en'): LocalizedFreonVehicleSpec[] {
+  const isAr = lang === 'ar';
+
+  return freonSpecs.map((spec) => ({
+    brandSlug: spec.brandSlug,
+    brandName: isAr ? spec.brandNameAr : spec.brandNameEn,
+    modelSlug: spec.modelSlug,
+    modelName: isAr ? spec.modelNameAr : spec.modelNameEn,
+    category: spec.category,
+    generations: spec.generations.map((gen) => {
+      const notes = isAr ? gen.notesAr : gen.notesEn;
+      const localizedGen: LocalizedFreonGenerationSpec = {
+        years: gen.years,
+        refrigerantType: gen.refrigerantType,
+        capacityGrams: gen.capacityGrams,
+        toleranceGrams: gen.toleranceGrams,
+        oilType: gen.oilType,
+        oilCapacityMl: gen.oilCapacityMl,
+        lowPressurePsiSummer: gen.lowPressurePsiSummer,
+        highPressurePsiSummer: gen.highPressurePsiSummer,
+      };
+      if (gen.capacityGramsDualAc !== undefined) {
+        localizedGen.capacityGramsDualAc = gen.capacityGramsDualAc;
+      }
+      if (notes !== undefined) {
+        localizedGen.notes = notes;
+      }
+      return localizedGen;
+    }),
+  }));
+}

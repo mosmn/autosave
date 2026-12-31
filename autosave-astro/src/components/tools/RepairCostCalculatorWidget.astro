@@ -6,8 +6,6 @@
 import {
   vehicleTiers,
   serviceJobs,
-  type VehicleTierId,
-  type PartsTierId,
 } from '../../data/repair-pricing';
 import type { Language } from '../../lib/i18n';
 import { WHATSAPP_NUMBER } from '../../lib/whatsapp';
@@ -18,14 +16,15 @@ interface Props {
 
 const { lang } = Astro.props;
 const isAr = lang === 'ar';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const endpoint = `${base}/data/repair-pricing-${lang}.json`;
 ---
 
 <div
   class="w-full rounded-2xl border border-primary/20 bg-card p-5 sm:p-8 shadow-xl"
   id="repair-cost-widget"
   data-lang={lang}
-  data-tiers={JSON.stringify(vehicleTiers)}
-  data-services={JSON.stringify(serviceJobs)}
+  data-endpoint={endpoint}
   data-whatsapp={WHATSAPP_NUMBER}
 >
   <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-5">
@@ -130,6 +129,37 @@ const isAr = lang === 'ar';
     </div>
   </div>
 
+  {/* Loading Indicator */}
+  <div
+    id="repair-cost-loading"
+    role="status"
+    aria-live="polite"
+    class="hidden mt-4 flex items-center gap-2 rounded-xl border border-border bg-secondary/40 px-4 py-3 text-xs font-medium text-muted-foreground"
+  >
+    <span class="size-3.5 rounded-full border-2 border-primary border-t-transparent animate-spin shrink-0"></span>
+    <span>{isAr ? 'جاري تحميل جدول الأسعار والتقسيط...' : 'Loading repair pricing and installment rates...'}</span>
+  </div>
+
+  {/* Error & Retry State */}
+  <div
+    id="repair-cost-error"
+    role="alert"
+    class="hidden mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-900 dark:text-rose-200"
+  >
+    <span>
+      {isAr
+        ? 'تعذر تحميل بيانات الأسعار. يرجى التحقق من الاتصال والمحاولة مرة أخرى.'
+        : 'Unable to load pricing data. Please check your connection and try again.'}
+    </span>
+    <button
+      type="button"
+      id="repair-cost-retry-btn"
+      class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-700 active:scale-95"
+    >
+      {isAr ? 'إعادة المحاولة' : 'Retry'}
+    </button>
+  </div>
+
   {/* Real-time Calculation Result Box */}
   <div class="mt-6 rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-5 sm:p-7 border border-primary/20">
     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
@@ -227,26 +257,34 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import type {
+    LocalizedRepairPricingData,
+    LocalizedServiceJob,
+    LocalizedVehicleTier,
+    VehicleTierId,
+  } from '../../data/repair-pricing';
+  import { fetchWidgetData, hasCachedWidgetData } from '../../lib/widget-data-loader';
+
   function initCostCalculator() {
     const root = document.getElementById('repair-cost-widget');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
-    const rawTiers = root.dataset.tiers;
-    const rawServices = root.dataset.services;
+    const endpoint = root.dataset.endpoint;
     const whatsapp = root.dataset.whatsapp || '966537133080';
-    if (!rawTiers || !rawServices) return;
+    if (!endpoint) return;
 
-    const tiers = JSON.parse(rawTiers);
-    const services = JSON.parse(rawServices);
-
-    const vehSelect = document.getElementById('calc-veh-tier') as HTMLSelectElement;
-    const jobSelect = document.getElementById('calc-job') as HTMLSelectElement;
-    const partsSelect = document.getElementById('calc-parts-tier') as HTMLSelectElement;
+    const vehSelect = document.getElementById('calc-veh-tier') as HTMLSelectElement | null;
+    const jobSelect = document.getElementById('calc-job') as HTMLSelectElement | null;
+    const partsSelect = document.getElementById('calc-parts-tier') as HTMLSelectElement | null;
 
     const vehExamplesEl = document.getElementById('calc-veh-examples');
     const jobDurationEl = document.getElementById('calc-job-duration');
+    const loadingEl = document.getElementById('repair-cost-loading');
+    const errorEl = document.getElementById('repair-cost-error');
+    const retryBtn = document.getElementById('repair-cost-retry-btn');
 
     const totalRangeEl = document.getElementById('price-total-range');
     const warrantyBadgeEl = document.getElementById('price-warranty-badge');
@@ -254,24 +292,30 @@ const isAr = lang === 'ar';
     const partsEl = document.getElementById('price-parts');
     const durationEl = document.getElementById('price-duration');
     const installmentEl = document.getElementById('price-installment');
-    const waBtn = document.getElementById('btn-whatsapp-quote') as HTMLAnchorElement;
+    const waBtn = document.getElementById('btn-whatsapp-quote') as HTMLAnchorElement | null;
+
+    if (!vehSelect || !jobSelect || !partsSelect) return;
+
+    let tiers: LocalizedVehicleTier[] = [];
+    let services: LocalizedServiceJob[] = [];
 
     function recalculate() {
       if (!vehSelect || !jobSelect || !partsSelect) return;
+      if (tiers.length === 0 || services.length === 0) return;
 
-      const vId = vehSelect.value;
+      const vId = vehSelect.value as VehicleTierId;
       const jId = jobSelect.value;
       const pId = partsSelect.value;
 
-      const tier = tiers.find((t: any) => t.id === vId) ?? tiers[0];
-      const service = services.find((s: any) => s.id === jId) ?? services[0];
+      const tier = tiers.find((t) => t.id === vId) ?? tiers[0];
+      const service = services.find((s) => s.id === jId) ?? services[0];
 
       if (vehExamplesEl) {
-        vehExamplesEl.textContent = isAr ? tier.examplesAr : tier.examplesEn;
+        vehExamplesEl.textContent = tier.examples;
       }
 
       if (jobDurationEl) {
-        jobDurationEl.textContent = isAr ? service.durationHoursAr : service.durationHoursEn;
+        jobDurationEl.textContent = service.durationHours;
       }
 
       const pricing = service.partsPricing[vId] ?? service.partsPricing.sedan;
@@ -298,7 +342,7 @@ const isAr = lang === 'ar';
       }
 
       if (warrantyBadgeEl) {
-        warrantyBadgeEl.textContent = isAr ? service.warrantyAr : service.warrantyEn;
+        warrantyBadgeEl.textContent = service.warranty;
       }
 
       if (laborEl) {
@@ -310,7 +354,7 @@ const isAr = lang === 'ar';
       }
 
       if (durationEl) {
-        durationEl.textContent = isAr ? service.durationHoursAr : service.durationHoursEn;
+        durationEl.textContent = service.durationHours;
       }
 
       if (installmentEl) {
@@ -318,8 +362,8 @@ const isAr = lang === 'ar';
       }
 
       if (waBtn) {
-        const tierName = isAr ? tier.nameAr : tier.nameEn;
-        const jobName = isAr ? service.nameAr : service.nameEn;
+        const tierName = tier.name;
+        const jobName = service.name;
         const partsName = partsSelect.options[partsSelect.selectedIndex].text;
 
         const msg = isAr
@@ -334,7 +378,31 @@ const isAr = lang === 'ar';
     jobSelect.addEventListener('change', recalculate);
     partsSelect.addEventListener('change', recalculate);
 
-    recalculate();
+    async function loadPricing() {
+      if (!endpoint) return;
+      errorEl?.classList.add('hidden');
+      if (!hasCachedWidgetData(endpoint)) {
+        loadingEl?.classList.remove('hidden');
+      }
+
+      try {
+        const data = await fetchWidgetData<LocalizedRepairPricingData>(endpoint);
+        tiers = data.vehicleTiers;
+        services = data.serviceJobs;
+        loadingEl?.classList.add('hidden');
+        errorEl?.classList.add('hidden');
+        recalculate();
+      } catch {
+        loadingEl?.classList.add('hidden');
+        errorEl?.classList.remove('hidden');
+      }
+    }
+
+    retryBtn?.addEventListener('click', () => {
+      void loadPricing();
+    });
+
+    void loadPricing();
   }
 
   document.addEventListener('DOMContentLoaded', initCostCalculator);
