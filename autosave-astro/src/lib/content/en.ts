@@ -138,8 +138,8 @@ export const enContent = {
       accent: "Fixed Right",
       description:
         "Stop sweating in traffic. We provide the best fix services, find the best spare part prices, and guarantee quality car air conditioning repair with a price match promise.",
-      primaryCta: "Request Service",
-      secondaryCta: "Chat on WhatsApp",
+      primaryCta: "Book AC Check on WhatsApp",
+      secondaryCta: "View Plans & Pricing",
       stats: [
         { value: "250+", label: "Cars Serviced" },
         { value: "100%", label: "Price Guarantee" },

@@ -3,6 +3,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import { getContentByLanguage } from '../../lib/content';
 import { getLocalizedPath } from '../../lib/i18n';
 import ComingSoonLink from '../../components/ComingSoonLink.astro';
+import HeroConversionBar from '../../components/HeroConversionBar.astro';
 import FAQSchema from '../../components/FAQSchema.astro';
 import { services } from '../../data/services';
 import { components as acComponents } from '../../data/components';
@@ -51,17 +52,25 @@ const pricingFaqs = [
   {/* Hero */}
   <section class="relative overflow-hidden hero-gradient text-[#f0ebe0]">
     <div class="hero-pattern"></div>
-    <div class="relative z-10 mx-auto max-w-7xl px-4 py-24 lg:px-8 lg:py-32">
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-10 sm:py-16 lg:px-8 lg:py-20">
       <div class="max-w-2xl">
         <span class="hero-animate eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-primary">Pricing</span>
-        <h1 class="hero-animate hero-animate-delay-1 mt-4 text-4xl font-bold tracking-tight font-display sm:text-5xl">Car AC Repair Prices</h1>
-        <p class="hero-animate hero-animate-delay-2 mt-6 text-lg text-[#f0ebe0]/65 leading-relaxed">Transparent, upfront pricing for all car AC repair and maintenance services. We guarantee the best prices on spare parts through certified service centers.</p>
+        <h1 class="hero-animate hero-animate-delay-1 mt-3 text-3xl font-bold tracking-tight font-display sm:mt-4 sm:text-5xl">Car AC Repair Prices</h1>
+        <p class="hero-animate hero-animate-delay-2 mt-3 text-base text-[#f0ebe0]/75 leading-relaxed sm:mt-5 sm:text-lg">Transparent, upfront pricing for all car AC repair and maintenance services. We guarantee the best prices on spare parts through certified service centers.</p>
       </div>
+      <HeroConversionBar
+        lang={lang}
+        whatsappMessage="Hello Auto Save team, I would like to inquire about car AC repair pricing and book a free inspection."
+        primaryCtaLabel="Book Free Check on WhatsApp"
+        secondaryCtaLabel="View Service Plans"
+        secondaryCtaHref="#service-plans"
+        class="mt-5 sm:mt-7"
+      />
     </div>
   </section>
 
   {/* Service Plans */}
-  <section class="py-20 lg:py-28">
+  <section id="service-plans" class="py-20 lg:py-28">
     <div class="container mx-auto px-4">
       <div class="text-center mb-14" data-animate="fade-in-up">
         <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">Service Plans</span>
