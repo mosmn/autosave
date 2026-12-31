@@ -99,30 +99,6 @@ const cityNeighborhoodIntentParagraph = isAr
     ? `In ${cityName}, we cover multiple service zones such as ${neighborhoodSampleEn}, with the same inspection and quality standards for every AC request.`
     : `In ${cityName}, we provide AC inspection and repair services with post-service performance checks to ensure stable cooling in local conditions.`;
 
-const citySchema = {
-  '@context': 'https://schema.org',
-  '@type': 'AutoRepair',
-  name: isAr ? `اوتو سيف - ${cityName}` : `Auto Save - ${cityName}`,
-  description: pageDescription,
-  url: Astro.url.href,
-  areaServed: {
-    '@type': 'City',
-    name: cityName,
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: isAr ? `خدمات مكيف السيارة في ${cityName}` : `Car AC Services in ${cityName}`,
-    itemListElement: cityServiceLinks.slice(0, 4).map((link) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: link.title,
-        url: link.href,
-      },
-    })),
-  },
-};
-
 const cityPrimaryTextLength =
   pageDescription.length +
   (isAr ? city.introAr : city.introEn).length +
@@ -299,6 +275,4 @@ const noindexThinCity = shouldNoindexThinContent({
 
   {/* CTA */}
   <CTAWhatsApp lang={lang} message={whatsappMessage} />
-
-  <script type="application/ld+json" set:html={JSON.stringify(citySchema)} />
 </PageLayout>

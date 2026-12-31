@@ -272,9 +272,7 @@ const serviceSchema = {
   url: Astro.url.href,
   serviceType: serviceName,
   provider: {
-    '@type': 'AutoRepair',
-    name: isAr ? 'اوتو سيف' : 'Auto Save',
-    url: Astro.site?.origin ?? 'https://autosaveks.com',
+    '@id': `${siteOrigin}/#auto-save-riyadh`,
   },
   areaServed: {
     '@type': 'City',
