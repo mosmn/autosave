@@ -4,7 +4,8 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/move-noindex-to-backup.mjs",
+    "build": "astro build && node scripts/move-noindex-to-backup.mjs && node scripts/verify-images.mjs",
+    "verify:images": "node scripts/verify-images.mjs",
     "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs",
     "deploy:dist": "pnpm build:dist",
     "preview": "astro preview",

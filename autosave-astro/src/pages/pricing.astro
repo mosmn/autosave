@@ -1,5 +1,8 @@
 ---
+import { Picture } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
+import tabbyLogo from '../assets/images/tabby.png';
+import tammaraLogo from '../assets/images/tammara.png';
 import { getContentByLanguage } from '../lib/content';
 import { getLocalizedPath } from '../lib/i18n';
 import ComingSoonLink from '../components/ComingSoonLink.astro';
@@ -109,7 +112,7 @@ const pricingFaqs = [
                 aria-label="الدفع عبر تابي"
                 class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
               >
-                <img src="/images/tabby.png" alt="شعار تابي" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
+                <Picture src={tabbyLogo} formats={['avif', 'webp']} widths={[72, 144]} sizes="72px" width={70} height={32} loading="lazy" alt="شعار تابي" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-8 w-auto object-contain" />
               </a>
               <a
                 href="https://tamara.co/ar-sa"
@@ -118,7 +121,7 @@ const pricingFaqs = [
                 aria-label="الدفع عبر تمارا"
                 class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
               >
-                <img src="/images/tammara.png" alt="شعار تمارا" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
+                <Picture src={tammaraLogo} formats={['avif', 'webp']} widths={[32, 64]} sizes="32px" width={32} height={32} loading="lazy" alt="شعار تمارا" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-8 w-auto object-contain" />
               </a>
             </div>
           </div>
@@ -183,7 +186,7 @@ const pricingFaqs = [
                 aria-label="الدفع عبر تابي"
                 class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
               >
-                <img src="/images/tabby.png" alt="شعار تابي" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
+                <Picture src={tabbyLogo} formats={['avif', 'webp']} widths={[72, 144]} sizes="72px" width={70} height={32} loading="lazy" alt="شعار تابي" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-8 w-auto object-contain" />
               </a>
               <a
                 href="https://tamara.co/ar-sa"
@@ -192,7 +195,7 @@ const pricingFaqs = [
                 aria-label="الدفع عبر تمارا"
                 class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
               >
-                <img src="/images/tammara.png" alt="شعار تمارا" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
+                <Picture src={tammaraLogo} formats={['avif', 'webp']} widths={[32, 64]} sizes="32px" width={32} height={32} loading="lazy" alt="شعار تمارا" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-8 w-auto object-contain" />
               </a>
             </div>
           </div>

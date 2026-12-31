@@ -1,7 +1,12 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLocalizedPath } from '../../lib/i18n';
 import { getWhatsAppComposeUrl } from '../../lib/whatsapp';
+import heroCar from '../../assets/images/hero-car.jpeg';
+import saudiLogo from '../../assets/images/saudi-logo.png';
+
+const siteOrigin = Astro.site?.origin ?? 'https://autosaveks.com';
 
 const lang = 'en' as const;
 const pagePath = '/car-sunroof-solutions';
@@ -409,7 +414,7 @@ const serviceSchema = {
   url: `https://autosaveks.com${getLocalizedPath(pagePath, lang)}`,
   description:
     'Dedicated car sunroof solutions for all makes and models in Riyadh, including stuck panel repair, leak fixes, panoramic roof service, and calibration.',
-  image: 'https://autosaveks.com/images/hero-car.jpeg',
+  image: new URL(heroCar.src, siteOrigin).href,
   serviceType: [
     'Sunroof repair',
     'Panoramic roof repair',
@@ -832,12 +837,16 @@ const faqSchema = {
           Start Diagnosis
         </a>
         <div class="mx-auto mt-10 flex w-full max-w-sm flex-col items-center gap-3 rounded-2xl border border-white/35 bg-white px-5 py-5 shadow-lg shadow-black/10" data-animate="fade-in-up" data-animate-delay="200">
-          <img
-            src="/images/saudi-logo.png"
-            width="1524"
-            height="1536"
+          <Picture
+            src={saudiLogo}
+            formats={['avif', 'webp']}
+            widths={[128, 256]}
+            sizes="(min-width: 640px) 128px, 112px"
+            width={128}
+            height={129}
             loading="lazy"
             alt="Official service logo"
+            pictureAttributes={{ class: 'block' }}
             class="h-auto w-28 rounded-xl border border-border bg-white p-2 sm:w-32"
           />
           <p class="text-sm font-semibold text-foreground">Commercial Registration Number: 7034883475</p>

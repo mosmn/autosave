@@ -1,5 +1,8 @@
 ---
+import { Picture } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
+import tabbyLogo from '../assets/images/tabby.png';
+import tammaraLogo from '../assets/images/tammara.png';
 import { getContentByLanguage } from '../lib/content';
 import ComingSoonLink from '../components/ComingSoonLink.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../lib/whatsapp';
@@ -54,10 +57,10 @@ const aiContextLinks = [
                 <p class="text-xs font-medium text-foreground mb-3">شركاء بدون فوائد:</p>
                 <div class="flex flex-wrap items-center gap-2">
                   <a href="https://tabby.ai/ar-AE" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تابي" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
-                    <img src="/images/tabby.png" alt="شعار تابي" width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
+                    <Picture src={tabbyLogo} formats={['avif', 'webp']} widths={[72, 144]} sizes="72px" width={53} height={24} loading="lazy" alt="شعار تابي" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
                   </a>
                   <a href="https://tamara.co/ar-sa" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تمارا" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
-                    <img src="/images/tammara.png" alt="شعار تمارا" width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
+                    <Picture src={tammaraLogo} formats={['avif', 'webp']} widths={[32, 64]} sizes="32px" width={24} height={24} loading="lazy" alt="شعار تمارا" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
                   </a>
                 </div>
               </div>
@@ -89,10 +92,10 @@ const aiContextLinks = [
                 <p class="text-xs font-medium text-foreground mb-3">خطط دفع موثوقة:</p>
                 <div class="flex flex-wrap items-center gap-2">
                   <a href="https://tabby.ai/ar-AE" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تابي" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
-                    <img src="/images/tabby.png" alt="شعار تابي" width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
+                    <Picture src={tabbyLogo} formats={['avif', 'webp']} widths={[72, 144]} sizes="72px" width={53} height={24} loading="lazy" alt="شعار تابي" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
                   </a>
                   <a href="https://tamara.co/ar-sa" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تمارا" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
-                    <img src="/images/tammara.png" alt="شعار تمارا" width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
+                    <Picture src={tammaraLogo} formats={['avif', 'webp']} widths={[32, 64]} sizes="32px" width={24} height={24} loading="lazy" alt="شعار تمارا" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
                   </a>
                 </div>
               </div>

@@ -476,18 +476,26 @@ details[data-mobile-submenu][open] .mobile-submenu-panel-inner {
   inset: 0;
   margin: 0;
   opacity: 0;
-  animation-name: installmentSlideFrame;
-  animation-duration: calc(var(--slide-count) * var(--slide-duration));
-  animation-delay: calc(var(--slide-index) * var(--slide-duration));
-  animation-iteration-count: infinite;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.04) translateX(1.5%);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.installment-slide.is-active {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+  z-index: 1;
+  pointer-events: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .installment-slide {
-    animation: none;
+    transition: none;
+    transform: none;
   }
+  .installment-slide.is-active,
   .installment-slide:first-child {
     opacity: 1;
     transform: none;

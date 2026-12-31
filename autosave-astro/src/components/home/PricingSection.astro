@@ -1,7 +1,10 @@
 ---
+import { Picture } from 'astro:assets';
 import type { Language } from '../../lib/i18n';
 import ComingSoonLink from '../ComingSoonLink.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
+import tabbyLogo from '../../assets/images/tabby.png';
+import tammaraLogo from '../../assets/images/tammara.png';
 
 interface Props {
   content: {
@@ -96,7 +99,18 @@ function getPlanCtaUrl(planName: string): string {
                 aria-label={lang === 'ar' ? 'الدفع عبر تابي' : 'Pay with Tabby'}
                 class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50"
               >
-                <img src="/images/tabby.png" alt={lang === 'ar' ? 'شعار تابي' : 'Tabby payment logo'} width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
+                <Picture
+                  src={tabbyLogo}
+                  formats={['avif', 'webp']}
+                  widths={[72, 144]}
+                  sizes="72px"
+                  width={53}
+                  height={24}
+                  loading="lazy"
+                  alt={lang === 'ar' ? 'شعار تابي' : 'Tabby payment logo'}
+                  pictureAttributes={{ class: 'inline-flex items-center' }}
+                  class="h-6 w-auto object-contain"
+                />
               </a>
               <a
                 href="https://tamara.co/ar-sa"
@@ -105,7 +119,18 @@ function getPlanCtaUrl(planName: string): string {
                 aria-label={lang === 'ar' ? 'الدفع عبر تمارا' : 'Pay with Tamara'}
                 class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50"
               >
-                <img src="/images/tammara.png" alt={lang === 'ar' ? 'شعار تمارا' : 'Tamara payment logo'} width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
+                <Picture
+                  src={tammaraLogo}
+                  formats={['avif', 'webp']}
+                  widths={[32, 64]}
+                  sizes="32px"
+                  width={24}
+                  height={24}
+                  loading="lazy"
+                  alt={lang === 'ar' ? 'شعار تمارا' : 'Tamara payment logo'}
+                  pictureAttributes={{ class: 'inline-flex items-center' }}
+                  class="h-6 w-auto object-contain"
+                />
               </a>
             </div>
           </div>
