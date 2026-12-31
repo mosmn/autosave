@@ -228,11 +228,10 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
-  // Client-side interactive logic
-  function initFreonCalculator() {
-    const root = document.getElementById('freon-calculator-widget');
-    if (!root) return;
+  import { initWidget } from '../../lib/init-widget';
 
+  // Client-side interactive logic
+  function initFreonCalculator(root: HTMLElement) {
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
     const rawSpecs = root.dataset.specs;
@@ -447,7 +446,5 @@ const isAr = lang === 'ar';
   }
 
   // Support both direct load and Astro view transitions / client navigation
-  document.addEventListener('DOMContentLoaded', initFreonCalculator);
-  document.addEventListener('astro:page-load', initFreonCalculator);
-  initFreonCalculator();
+  initWidget('freon-calculator-widget', initFreonCalculator);
 </script>

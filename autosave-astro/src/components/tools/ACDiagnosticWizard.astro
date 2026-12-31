@@ -190,10 +190,9 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
-  function initACWizard() {
-    const root = document.getElementById('ac-diagnostic-wizard');
-    if (!root) return;
+  import { initWidget } from '../../lib/init-widget';
 
+  function initACWizard(root: HTMLElement) {
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
     const rawTree = root.dataset.tree;
@@ -316,7 +315,5 @@ const isAr = lang === 'ar';
     }
   }
 
-  document.addEventListener('DOMContentLoaded', initACWizard);
-  document.addEventListener('astro:page-load', initACWizard);
-  initACWizard();
+  initWidget('ac-diagnostic-wizard', initACWizard);
 </script>

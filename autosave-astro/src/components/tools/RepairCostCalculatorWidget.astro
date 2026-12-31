@@ -227,10 +227,9 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
-  function initCostCalculator() {
-    const root = document.getElementById('repair-cost-widget');
-    if (!root) return;
+  import { initWidget } from '../../lib/init-widget';
 
+  function initCostCalculator(root: HTMLElement) {
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
     const rawTiers = root.dataset.tiers;
@@ -337,7 +336,5 @@ const isAr = lang === 'ar';
     recalculate();
   }
 
-  document.addEventListener('DOMContentLoaded', initCostCalculator);
-  document.addEventListener('astro:page-load', initCostCalculator);
-  initCostCalculator();
+  initWidget('repair-cost-widget', initCostCalculator);
 </script>
