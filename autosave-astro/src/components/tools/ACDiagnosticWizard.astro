@@ -48,16 +48,25 @@ const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
     </div>
 
     {/* Progress Step Badges */}
-    <div class="flex items-center gap-2 text-xs font-bold text-muted-foreground self-start">
-      <span id="wizard-badge-1" class="rounded-full bg-primary text-primary-foreground px-2.5 py-1">1</span>
-      <span>{isAr ? 'العطل' : 'Symptom'}</span>
-      <span class="text-border">→</span>
-      <span id="wizard-badge-2" class="rounded-full bg-secondary text-muted-foreground px-2.5 py-1">2</span>
-      <span>{isAr ? 'الفحص' : 'Check'}</span>
-      <span class="text-border">→</span>
-      <span id="wizard-badge-3" class="rounded-full bg-secondary text-muted-foreground px-2.5 py-1">3</span>
-      <span>{isAr ? 'التقرير' : 'Report'}</span>
-    </div>
+    <ol
+      class="flex items-center gap-2 text-xs font-bold text-muted-foreground self-start list-none p-0 m-0"
+      aria-label={isAr ? 'خطوات التشخيص' : 'Diagnostic steps'}
+    >
+      <li id="wizard-step-item-1" class="inline-flex items-center gap-2" aria-current="step">
+        <span id="wizard-badge-1" class="rounded-full bg-primary text-primary-foreground px-2.5 py-1">1</span>
+        <span>{isAr ? 'العطل' : 'Symptom'}</span>
+        <span class="text-border" aria-hidden="true">→</span>
+      </li>
+      <li id="wizard-step-item-2" class="inline-flex items-center gap-2">
+        <span id="wizard-badge-2" class="rounded-full bg-secondary text-muted-foreground px-2.5 py-1">2</span>
+        <span>{isAr ? 'الفحص' : 'Check'}</span>
+        <span class="text-border" aria-hidden="true">→</span>
+      </li>
+      <li id="wizard-step-item-3" class="inline-flex items-center gap-2">
+        <span id="wizard-badge-3" class="rounded-full bg-secondary text-muted-foreground px-2.5 py-1">3</span>
+        <span>{isAr ? 'التقرير' : 'Report'}</span>
+      </li>
+    </ol>
   </div>
 
   {/* Loading Indicator */}
@@ -145,7 +154,7 @@ const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
     <button
       type="button"
       id="btn-back-step-1"
-      class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline mb-2"
+      class="inline-flex items-center gap-1.5 min-h-6 min-w-6 py-1.5 text-xs font-semibold text-primary hover:underline mb-2"
     >
       <svg class={`size-3.5 ${isAr ? '' : 'rotate-180'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -300,6 +309,10 @@ const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
     const badge2 = document.getElementById('wizard-badge-2');
     const badge3 = document.getElementById('wizard-badge-3');
 
+    const stepItem1 = document.getElementById('wizard-step-item-1');
+    const stepItem2 = document.getElementById('wizard-step-item-2');
+    const stepItem3 = document.getElementById('wizard-step-item-3');
+
     const questionTextEl = document.getElementById('diag-question-text');
     const optionsContainer = document.getElementById('diag-options-container');
     const loadingEl = document.getElementById('diag-loading');
@@ -339,6 +352,15 @@ const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
         badge2.className = stepNumber >= 2 ? 'rounded-full bg-primary text-primary-foreground px-2.5 py-1' : 'rounded-full bg-secondary text-muted-foreground px-2.5 py-1';
         badge3.className = stepNumber === 3 ? 'rounded-full bg-emerald-600 text-white px-2.5 py-1' : 'rounded-full bg-secondary text-muted-foreground px-2.5 py-1';
       }
+
+      [stepItem1, stepItem2, stepItem3].forEach((item, index) => {
+        if (!item) return;
+        if (index + 1 === stepNumber) {
+          item.setAttribute('aria-current', 'step');
+        } else {
+          item.removeAttribute('aria-current');
+        }
+      });
     }
 
     function openSymptom(symId: string) {
