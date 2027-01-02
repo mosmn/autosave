@@ -268,6 +268,8 @@ const isCurrentRoute = (href: string) => {
     // Mobile Menu Toggle & Lazy Population
     const closeMobileMenu = () => {
       mobileMenu?.classList.remove('is-open');
+      mobileMenu?.setAttribute('inert', '');
+      mobileMenu?.setAttribute('aria-hidden', 'true');
       mobileBtn?.setAttribute('aria-expanded', 'false');
       mobileIconOpen?.classList.remove('hidden');
       mobileIconClose?.classList.add('hidden');
@@ -316,6 +318,8 @@ const isCurrentRoute = (href: string) => {
       }
       ensureMobileMenu();
       mobileMenu?.classList.add('is-open');
+      mobileMenu?.removeAttribute('inert');
+      mobileMenu?.setAttribute('aria-hidden', 'false');
       mobileBtn?.setAttribute('aria-expanded', 'true');
       mobileIconOpen?.classList.add('hidden');
       mobileIconClose?.classList.remove('hidden');
