@@ -1342,23 +1342,64 @@ Remember these absolute rules:
   },
 ];
 
+export function countWords(content: string): number {
+  const plainText = (content || "")
+    .replace(/\[([^\]]+)\]\((?:https?:\/\/[^\s)]+|\/[^\s)]*)\)/g, "$1")
+    .replace(/^\|[\s\-:|]+\|$/gm, " ")
+    .replace(/^\s*[-*]\s+/gm, " ")
+    .replace(/[#*`|]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+
+  if (!plainText) return 0
+  return plainText.split(" ").filter(Boolean).length
+}
+
+export function computeReadTime(content: string, lang: Language): string {
+  const words = countWords(content)
+  const minutes = Math.max(1, Math.ceil(words / 200))
+
+  if (lang === "ar") {
+    if (minutes === 1) return "دقيقة قراءة"
+    if (minutes === 2) return "دقيقتان قراءة"
+    if (minutes >= 3 && minutes <= 10) return `${minutes} دقائق قراءة`
+    return `${minutes} دقيقة قراءة`
+  }
+
+  return `${minutes} min read`
+}
+
 function localizeBlogPost(post: BlogPost, language: Language): BlogPost {
-  if (language !== "ar") return post
+  if (language !== "ar") {
+    return {
+      ...post,
+      readTime: computeReadTime(post.content, language),
+      updatedDate: post.updatedDate ?? post.date,
+      author: post.author ?? "Auto Save KSA",
+    }
+  }
 
   const ar = arabicBlogTranslations[post.slug]
-  if (!ar) return post
+  if (!ar) {
+    return {
+      ...post,
+      readTime: computeReadTime(post.content, language),
+      updatedDate: post.updatedDate ?? post.date,
+      author: post.author ?? "اوتو سيف",
+    }
+  }
 
   return {
     ...post,
     title: ar.title,
     excerpt: ar.excerpt,
     imageAlt: ar.imageAlt,
-    readTime: ar.readTime,
+    readTime: computeReadTime(ar.content, language),
     category: ar.category,
     tags: ar.tags,
     content: ar.content,
     updatedDate: post.updatedDate ?? post.date,
-    author: post.author ?? (language === 'ar' ? 'اوتو سيف' : 'Auto Save KSA'),
+    author: post.author ?? "اوتو سيف",
   }
 }
 
