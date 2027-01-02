@@ -1,0 +1,60 @@
+---
+/**
+ * StatusBadge — shared high-contrast badge/pill primitive.
+ * Enforces WCAG 2.2 AA contrast tokens across light and dark surfaces.
+ *
+ * Variants:
+ *   - "gold"     — Desert Luxury gold gradient with dark navy ink (#0c1b2e, 7.16:1–10.32:1)
+ *   - "whatsapp" — Semantic WhatsApp tint with #127838 ink (≥ 4.65:1 on light surfaces)
+ *   - "primary"  — Context-aware primary tint with --primary ink (5.50:1 light / 8.2:1+ dark)
+ *   - "neutral"  — Secondary surface with foreground ink and accessible border
+ */
+export interface Props {
+  variant?: 'gold' | 'whatsapp' | 'primary' | 'neutral';
+  size?: 'sm' | 'md';
+  as?: 'span' | 'div';
+  class?: string;
+  id?: string;
+  'aria-label'?: string;
+  [key: string]: unknown;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  as = 'span',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const variantClasses: Record<NonNullable<Props['variant']>, string> = {
+  gold: 'gold-gradient text-brand-gold-ink shadow-sm',
+  whatsapp: 'bg-whatsapp/10 text-whatsapp border border-whatsapp/25 dark:bg-whatsapp/20 dark:text-emerald-300',
+  primary: 'bg-primary/10 text-primary border border-primary/25',
+  neutral: 'bg-secondary text-foreground border border-border',
+};
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  sm: 'px-3 py-1 text-xs',
+  md: 'px-4 py-1.5 text-xs',
+};
+
+const classes = [
+  'inline-flex items-center gap-1.5 rounded-full font-semibold',
+  variantClasses[variant],
+  sizeClasses[size],
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{as === 'div' ? (
+  <div class={classes} {...rest}>
+    <slot />
+  </div>
+) : (
+  <span class={classes} {...rest}>
+    <slot />
+  </span>
+)}

@@ -2,6 +2,7 @@
 import type { Language } from '../lib/i18n';
 import { BUSINESS_INFO } from '../lib/business-info';
 import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
+import ActionButton from './ui/ActionButton.astro';
 
 interface Props {
   lang: Language;
@@ -137,19 +138,20 @@ const copy = isAr
   </address>
 
   <div class="mt-6 flex flex-wrap items-center gap-3">
-    <a
+    <ActionButton
+      variant="gold"
       href={BUSINESS_INFO.mapsUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={copy.mapsAria}
-      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg gold-gradient gold-shimmer px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:shadow-md hover:shadow-primary/20"
+      class="min-h-11 px-5 py-2.5 shadow-sm hover:shadow-md hover:shadow-primary/20"
     >
       <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
       </svg>
       <span>{copy.mapsCta}</span>
-    </a>
+    </ActionButton>
 
     <a
       href={BUSINESS_INFO.telHref}
@@ -164,15 +166,16 @@ const copy = isAr
     </a>
 
     {showWhatsApp && (
-      <a
+      <ActionButton
+        variant="whatsapp"
         href={resolvedWhatsAppHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={copy.whatsappAria}
-        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#25D366]/20 transition hover:bg-[#1ebe5d] hover:shadow-md"
+        class="min-h-11 px-5 py-2.5 shadow-sm hover:shadow-md"
       >
         <span>{copy.whatsappCta}</span>
-      </a>
+      </ActionButton>
     )}
   </div>
 </aside>

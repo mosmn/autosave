@@ -9,6 +9,7 @@ import {
   WHATSAPP_NUMBER,
   getDiagnosticFallbackWhatsAppUrl,
 } from '../../lib/whatsapp';
+import ActionButton from '../ui/ActionButton.astro';
 
 interface Props {
   lang: Language;
@@ -138,18 +139,20 @@ const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
           ? 'تفضل التحدث مباشرة مع فني تكييف قبل إكمال الأسئلة؟'
           : 'Prefer direct help from an AC technician before completing the steps?'}
       </p>
-      <a
+      <ActionButton
+        variant="whatsapp"
+        size="sm"
         id="btn-whatsapp-diag-step1"
         href={step1FallbackWaUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 whitespace-nowrap"
+        class="gap-1.5 rounded-lg px-3.5 py-2 font-bold shadow-sm whitespace-nowrap"
       >
         <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
         </svg>
         <span>{isAr ? 'تواصل سريع عبر واتساب' : 'Quick WhatsApp Help'}</span>
-      </a>
+      </ActionButton>
     </div>
   </div>
 
@@ -184,18 +187,20 @@ const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
           ? 'غير متأكد من الإجابة؟ أرسل هذا العرض مباشرة لفني أوتو سيف عبر واتساب.'
           : 'Not sure which option fits? Send this symptom directly to an Auto Save technician on WhatsApp.'}
       </p>
-      <a
+      <ActionButton
+        variant="whatsapp"
+        size="sm"
         id="btn-whatsapp-diag-step2"
         href={step1FallbackWaUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 whitespace-nowrap"
+        class="gap-1.5 rounded-lg px-3.5 py-2 font-bold shadow-sm whitespace-nowrap"
       >
         <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
         </svg>
         <span>{isAr ? 'استشر فني حول هذا العطل' : 'Ask a Technician About This'}</span>
-      </a>
+      </ActionButton>
     </div>
   </div>
 
@@ -264,20 +269,22 @@ const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
           <span>{isAr ? 'فحص عطل آخر' : 'Diagnose Another Fault'}</span>
         </button>
 
-        <a
+        <ActionButton
+          variant="whatsapp"
+          size="sm"
           id="btn-whatsapp-diag-report"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
           data-wa-location="tool_cta"
           data-wa-tool="ac_diagnostic"
-          class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95"
+          class="px-5 py-2.5 font-bold shadow-sm active:scale-95"
         >
           <svg class="size-4 fill-current" viewBox="0 0 24 24">
             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
           </svg>
           <span>{isAr ? 'إرسال التقرير لمهندس الورشة عبر واتساب' : 'Send Report to Workshop Engineer'}</span>
-        </a>
+        </ActionButton>
       </div>
     </div>
   </div>
@@ -355,7 +362,7 @@ const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
       if (badge1 && badge2 && badge3) {
         badge1.className = stepNumber >= 1 ? 'rounded-full bg-primary text-primary-foreground px-2.5 py-1' : 'rounded-full bg-secondary text-muted-foreground px-2.5 py-1';
         badge2.className = stepNumber >= 2 ? 'rounded-full bg-primary text-primary-foreground px-2.5 py-1' : 'rounded-full bg-secondary text-muted-foreground px-2.5 py-1';
-        badge3.className = stepNumber === 3 ? 'rounded-full bg-emerald-600 text-white px-2.5 py-1' : 'rounded-full bg-secondary text-muted-foreground px-2.5 py-1';
+        badge3.className = stepNumber === 3 ? 'rounded-full bg-whatsapp text-whatsapp-foreground px-2.5 py-1' : 'rounded-full bg-secondary text-muted-foreground px-2.5 py-1';
       }
 
       [stepItem1, stepItem2, stepItem3].forEach((item, index) => {

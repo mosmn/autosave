@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import { getContentByLanguage } from '../lib/content';
 import ComingSoonLink from '../components/ComingSoonLink.astro';
+import ActionButton from '../components/ui/ActionButton.astro';
 import { BUSINESS_INFO } from '../lib/business-info';
 import BnplPaymentBox from '../components/pricing/BnplPaymentBox.astro';
 import BnplModal from '../components/pricing/BnplModal.astro';
@@ -108,15 +109,16 @@ const workshopHours = BUSINESS_INFO.hours[lang];
                   </li>
                 ))}
               </ul>
-              <ComingSoonLink
+              <ActionButton
+                variant="gold"
+                fullWidth
                 href={pickupBookingUrl}
-                lang={lang}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="mt-5 inline-flex w-full items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:shadow-lg hover:shadow-primary/20"
+                class="mt-5"
               >
                 {contact.bookNow}
-              </ComingSoonLink>
+              </ActionButton>
             </div>
           </div>
 
@@ -130,15 +132,14 @@ const workshopHours = BUSINESS_INFO.hours[lang];
           <div class="mt-8 rounded-xl border border-border bg-secondary/40 p-7">
             <h3 class="text-lg font-semibold mb-2 font-display">{contact.whatsappTitle}</h3>
             <p class="text-sm text-muted-foreground mb-4">{contact.whatsappDescription}</p>
-            <ComingSoonLink
+            <ActionButton
+              variant="whatsapp"
               href={generalWhatsappUrl}
-              lang={lang}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center justify-center rounded-lg bg-[#25D366] px-6 py-3 text-sm font-semibold text-white shadow-md shadow-[#25D366]/20 transition hover:bg-[#1ebe5d] hover:shadow-lg"
             >
               {contact.openWhatsapp}
-            </ComingSoonLink>
+            </ActionButton>
           </div>
         </div>
 

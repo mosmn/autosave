@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import type { Language } from '../../lib/i18n';
 import { getPricingData } from '../../data/pricing';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
+import ActionButton from '../ui/ActionButton.astro';
 
 interface Props {
   lang: Language;
@@ -104,7 +105,7 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
       <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
         {modal.steps.map((step) => (
           <div class="rounded-xl border border-border bg-background p-2.5 text-center">
-            <div class="mx-auto flex h-7 w-7 items-center justify-center rounded-full gold-gradient text-xs font-bold text-white font-display">
+            <div class="mx-auto flex h-7 w-7 items-center justify-center rounded-full gold-gradient text-xs font-bold text-brand-gold-ink font-display">
               {step.number}
             </div>
             <div class="mt-1.5 text-base font-bold text-primary font-display">{step.share}</div>
@@ -121,15 +122,17 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
 
     {/* Direct WhatsApp CTA */}
     <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
-      <a
+      <ActionButton
+        variant="gold"
+        fullWidth
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={modal.whatsappCta}
-        class="inline-flex min-h-11 w-full items-center justify-center rounded-lg gold-gradient gold-shimmer px-5 py-3 text-center text-sm font-semibold text-white shadow-md transition hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        class="min-h-11 px-5 py-3 text-center"
       >
         {modal.whatsappCta}
-      </a>
+      </ActionButton>
     </div>
   </div>
 </div>

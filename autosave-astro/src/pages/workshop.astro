@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import PageLayout from '../layouts/PageLayout.astro';
+import ActionButton from '../components/ui/ActionButton.astro';
 import WorkshopLocationCard from '../components/WorkshopLocationCard.astro';
 import CommercialHubBanner from '../components/CommercialHubBanner.astro';
 import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
@@ -118,15 +119,16 @@ const deferredCarImages = carImages.slice(1);
               </figcaption>
             </figure>
           </div>
-          <a
+          <ActionButton
+            variant="gold"
             href={contactWhatsAppUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="الانتقال إلى صفحة التواصل مع أوتو سيف"
-            class="mt-6 inline-flex min-h-11 items-center justify-center rounded-lg gold-gradient gold-shimmer px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:shadow-lg hover:shadow-primary/20"
+            class="mt-6 min-h-11"
           >
             احجز استشارتك الآن
-          </a>
+          </ActionButton>
         </aside>
       </div>
 

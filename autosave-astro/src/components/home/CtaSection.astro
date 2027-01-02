@@ -1,6 +1,7 @@
 ---
 import type { Language } from '../../lib/i18n';
 import ComingSoonLink from '../ComingSoonLink.astro';
+import ActionButton from '../ui/ActionButton.astro';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
 
 interface Props {
@@ -32,15 +33,16 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
       {content.description}
     </p>
     <div class="flex flex-col sm:flex-row gap-4 justify-center" data-animate="fade-in-up" data-animate-delay="200">
-      <ComingSoonLink
+      <ActionButton
+        variant="gold"
+        size="lg"
         href={contactWhatsAppUrl}
-        lang={lang}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center rounded-lg gold-gradient gold-shimmer px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
+        class="shadow-lg hover:shadow-xl"
       >
         {content.primary}
-      </ComingSoonLink>
+      </ActionButton>
       <ComingSoonLink
         href={contactWhatsAppUrl}
         lang={lang}

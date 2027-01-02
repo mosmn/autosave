@@ -36,7 +36,6 @@ const { content, lang } = Astro.props;
         <p class="hero-animate hero-animate-delay-2 text-base sm:text-lg text-[#f0ebe0]/75 leading-relaxed mb-6 sm:mb-7 max-w-2xl">
           {content.description}
         </p>
-
         <HeroConversionBar
           lang={lang}
           primaryCtaLabel={content.primaryCta}
@@ -50,7 +49,7 @@ const { content, lang } = Astro.props;
           {content.stats.map((stat) => (
             <div class="border-s-2 border-primary/40 ps-4 sm:ps-5">
               <div class="text-2xl sm:text-3xl font-bold text-primary font-display">{stat.value}</div>
-              <div class="text-xs sm:text-sm text-[#f0ebe0]/65 mt-0.5">{stat.label}</div>
+              <div class="text-xs sm:text-sm text-[#f0ebe0]/75 mt-0.5">{stat.label}</div>
             </div>
           ))}
         </div>

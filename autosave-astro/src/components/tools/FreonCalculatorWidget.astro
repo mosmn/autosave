@@ -5,6 +5,7 @@
  */
 import type { Language } from '../../lib/i18n';
 import { WHATSAPP_NUMBER } from '../../lib/whatsapp';
+import ActionButton from '../ui/ActionButton.astro';
 
 interface Props {
   lang: Language;
@@ -206,7 +207,7 @@ const riyadhPresets = [
             <span id="res-freon-grams" class="text-2xl sm:text-3xl font-extrabold text-primary font-display">0</span>
             <span class="text-xs font-bold text-muted-foreground">{isAr ? 'جرام' : 'g'}</span>
           </div>
-          <span id="res-freon-tolerance" class="text-[11px] text-muted-foreground/80 block mt-0.5">± 30g</span>
+          <span id="res-freon-tolerance" class="text-[11px] text-muted-foreground block mt-0.5">± 30g</span>
         </div>
 
         {/* Metric 2: Dual AC (if applicable) */}
@@ -218,7 +219,7 @@ const riyadhPresets = [
             <span id="res-dual-freon-grams" class="text-2xl sm:text-3xl font-extrabold text-foreground font-display">-</span>
             <span class="text-xs font-bold text-muted-foreground">{isAr ? 'جرام' : 'g'}</span>
           </div>
-          <span class="text-[11px] text-muted-foreground/80 block mt-0.5">{isAr ? 'للصف الخلفي' : 'Rear cabin'}</span>
+          <span class="text-[11px] text-muted-foreground block mt-0.5">{isAr ? 'للصف الخلفي' : 'Rear cabin'}</span>
         </div>
 
         {/* Metric 3: Oil Type & Viscosity */}
@@ -227,7 +228,7 @@ const riyadhPresets = [
             {isAr ? 'نوع زيت الكمبروسر' : 'Compressor Oil Spec'}
           </span>
           <span id="res-oil-type" class="mt-1 text-sm sm:text-base font-bold text-foreground block break-words leading-snug">PAG 46</span>
-          <span id="res-oil-capacity" class="text-[11px] text-muted-foreground/80 block mt-0.5">120 ml</span>
+          <span id="res-oil-capacity" class="text-[11px] text-muted-foreground block mt-0.5">120 ml</span>
         </div>
 
         {/* Metric 4: Summer Operating Pressure */}
@@ -236,7 +237,7 @@ const riyadhPresets = [
             {isAr ? 'ضغط الصيف (حرارة 45°م)' : 'Summer PSI @ 45°C'}
           </span>
           <span id="res-low-pressure" class="mt-1 text-sm sm:text-base font-bold text-foreground block">32 - 40 PSI</span>
-          <span id="res-high-pressure" class="text-[11px] text-muted-foreground/80 block mt-0.5">High: 220-270 PSI</span>
+          <span id="res-high-pressure" class="text-[11px] text-muted-foreground block mt-0.5">High: 220-270 PSI</span>
         </div>
       </div>
 
@@ -272,20 +273,22 @@ const riyadhPresets = [
           </svg>
         </a>
 
-        <a
+        <ActionButton
+          variant="whatsapp"
+          size="sm"
           id="link-whatsapp-book"
           href="#"
           target="_blank"
           rel="noopener noreferrer"
           data-wa-location="tool_cta"
           data-wa-tool="freon_calculator"
-          class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95"
+          class="font-bold shadow-sm active:scale-95"
         >
           <svg class="size-4 fill-current" viewBox="0 0 24 24">
             <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
           </svg>
           <span>{isAr ? 'حجز تعبئة بميزان إلكتروني في الرياض' : 'Book Scale Recharge in Riyadh'}</span>
-        </a>
+        </ActionButton>
       </div>
     </div>
   </div>

@@ -3,6 +3,7 @@ import PageLayout from '../../../layouts/PageLayout.astro';
 import OBDCodeLookupWidget from '../../../components/tools/OBDCodeLookupWidget.astro';
 import ToolWhatsAppBanner from '../../../components/tools/ToolWhatsAppBanner.astro';
 import FreonSchema from '../../../components/tools/FreonSchema.astro';
+import ActionButton from '../../../components/ui/ActionButton.astro';
 import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { getAllOBDCodes } from '../../../data/obd-codes';
 import { getWhatsAppComposeUrl, prependArabicGreeting } from '../../../lib/whatsapp';
@@ -159,16 +160,17 @@ const faqs = [
             </ol>
           </div>
 
-          <a
+          <ActionButton
+            variant="whatsapp"
             href={getWhatsAppComposeUrl(
               prependArabicGreeting('قمت بالفحص الذاتي لمكيف سيارتي وأرغب بمساعدة فني أوتو سيف.'),
             )}
             target="_blank"
             rel="noopener noreferrer"
-            class="shrink-0 inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
+            class="shrink-0 rounded-2xl py-3.5 font-bold"
           >
             تواصل مع فني تكييف أوتو سيف
-          </a>
+          </ActionButton>
         </div>
       </div>
     </div>

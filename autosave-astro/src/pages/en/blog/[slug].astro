@@ -5,6 +5,7 @@ import BlogPostContent from '../../../components/blog/BlogPostContent.astro';
 import BlogPostSchema from '../../../components/blog/BlogPostSchema.astro';
 import BlogSidebar from '../../../components/blog/BlogSidebar.astro';
 import BlogCard from '../../../components/blog/BlogCard.astro';
+import StatusBadge from '../../../components/ui/StatusBadge.astro';
 import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { getContentByLanguage } from '../../../lib/content';
 import { getLocalizedPath } from '../../../lib/i18n';
@@ -67,7 +68,7 @@ const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
           {blogContent.backToBlog}
         </a>
         <div class="hero-animate hero-animate-delay-1 flex flex-wrap items-center gap-3 mb-4">
-          <span class="rounded-full gold-gradient px-3 py-1 text-xs font-semibold text-white">{post.category}</span>
+          <StatusBadge variant="gold" size="sm">{post.category}</StatusBadge>
           <span class="flex items-center gap-1.5 text-sm text-[#f0ebe0]/60">
             <svg class="h-3.5 w-3.5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" /></svg>
             <time datetime={post.date}>{formattedDate}</time>
