@@ -107,18 +107,16 @@ function handleDocumentClick(event: MouseEvent): void {
     event.preventDefault();
     event.stopPropagation();
 
-    if (isAr) {
-      saveChatIntent('floating_button', ARABIC_GREETING);
-      const arabicUrl =
-        matched.getAttribute('data-whatsapp-ar') ||
-        matched.getAttribute('data-whatsapp-fallback') ||
-        DEFAULT_WHATSAPP_FALLBACK;
-      window.open(arabicUrl, '_blank', 'noopener,noreferrer');
-    } else {
-      const fallbackUrl =
-        matched.getAttribute('data-whatsapp-fallback') || DEFAULT_WHATSAPP_FALLBACK;
-      window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
-    }
+    const message =
+      matched.getAttribute('data-whatsapp-message') ?? (isAr ? ARABIC_GREETING : '');
+    saveChatIntent('floating_button', message);
+
+    const targetUrl =
+      matched.getAttribute('data-whatsapp-url') ||
+      (isAr ? matched.getAttribute('data-whatsapp-ar') : null) ||
+      matched.getAttribute('data-whatsapp-fallback') ||
+      DEFAULT_WHATSAPP_FALLBACK;
+    window.open(targetUrl, '_blank', 'noopener,noreferrer');
     return;
   }
 
