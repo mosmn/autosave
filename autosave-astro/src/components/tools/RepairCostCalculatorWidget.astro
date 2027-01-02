@@ -6,11 +6,10 @@
 import {
   vehicleTiers,
   serviceJobs,
-  type VehicleTierId,
-  type PartsTierId,
 } from '../../data/repair-pricing';
 import type { Language } from '../../lib/i18n';
 import { WHATSAPP_NUMBER } from '../../lib/whatsapp';
+import { getWorkshopAuthority } from '../../data/workshop-authority';
 
 interface Props {
   lang: Language;
@@ -18,14 +17,15 @@ interface Props {
 
 const { lang } = Astro.props;
 const isAr = lang === 'ar';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const endpoint = `${base}/data/repair-pricing-${lang}.json`;
 ---
 
 <div
   class="w-full rounded-2xl border border-primary/20 bg-card p-5 sm:p-8 shadow-xl"
   id="repair-cost-widget"
   data-lang={lang}
-  data-tiers={JSON.stringify(vehicleTiers)}
-  data-services={JSON.stringify(serviceJobs)}
+  data-endpoint={endpoint}
   data-whatsapp={WHATSAPP_NUMBER}
 >
   <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-5">
@@ -62,6 +62,7 @@ const isAr = lang === 'ar';
       <div class="relative">
         <select
           id="calc-veh-tier"
+          aria-describedby="calc-veh-examples"
           class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         >
           {vehicleTiers.map((tier) => (
@@ -71,7 +72,7 @@ const isAr = lang === 'ar';
           ))}
         </select>
         <div class="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-muted-foreground">
-          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="size-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
@@ -87,6 +88,7 @@ const isAr = lang === 'ar';
       <div class="relative">
         <select
           id="calc-job"
+          aria-describedby="calc-job-duration"
           class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         >
           {serviceJobs.map((job) => (
@@ -96,7 +98,7 @@ const isAr = lang === 'ar';
           ))}
         </select>
         <div class="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-muted-foreground">
-          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="size-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
@@ -112,6 +114,7 @@ const isAr = lang === 'ar';
       <div class="relative">
         <select
           id="calc-parts-tier"
+          aria-describedby="calc-parts-hint"
           class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         >
           <option value="denso">{isAr ? 'دينسو معتمد (Denso OEM Supplier)' : 'Denso Certified OEM Supplier'}</option>
@@ -119,15 +122,46 @@ const isAr = lang === 'ar';
           <option value="aftermarket">{isAr ? 'بديل تجاري معتمد (Premium Aftermarket)' : 'Certified Premium Aftermarket'}</option>
         </select>
         <div class="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3 text-muted-foreground">
-          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <svg class="size-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
       </div>
-      <span class="text-[11px] text-muted-foreground block mt-1">
+      <span id="calc-parts-hint" class="text-[11px] text-muted-foreground block mt-1">
         {isAr ? 'نوصي بـ دينسو لأفضل معادلة جودة وسعر' : 'Denso recommended for best value'}
       </span>
     </div>
+  </div>
+
+  {/* Loading Indicator */}
+  <div
+    id="repair-cost-loading"
+    role="status"
+    aria-live="polite"
+    class="hidden mt-4 flex items-center gap-2 rounded-xl border border-border bg-secondary/40 px-4 py-3 text-xs font-medium text-muted-foreground"
+  >
+    <span class="size-3.5 rounded-full border-2 border-primary border-t-transparent animate-spin shrink-0"></span>
+    <span>{isAr ? 'جاري تحميل جدول الأسعار والتقسيط...' : 'Loading repair pricing and installment rates...'}</span>
+  </div>
+
+  {/* Error & Retry State */}
+  <div
+    id="repair-cost-error"
+    role="alert"
+    class="hidden mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-900 dark:text-rose-200"
+  >
+    <span>
+      {isAr
+        ? 'تعذر تحميل بيانات الأسعار. يرجى التحقق من الاتصال والمحاولة مرة أخرى.'
+        : 'Unable to load pricing data. Please check your connection and try again.'}
+    </span>
+    <button
+      type="button"
+      id="repair-cost-retry-btn"
+      class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-700 active:scale-95"
+    >
+      {isAr ? 'إعادة المحاولة' : 'Retry'}
+    </button>
   </div>
 
   {/* Real-time Calculation Result Box */}
@@ -147,7 +181,7 @@ const isAr = lang === 'ar';
 
       <div class="flex items-center gap-2">
         <span id="price-warranty-badge" class="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-3.5 py-1 text-xs font-bold">
-          ضمان 6 أشهر
+          {isAr ? 'ضمان 6 أشهر' : '6 Months Warranty'}
         </span>
       </div>
     </div>
@@ -180,7 +214,7 @@ const isAr = lang === 'ar';
         <div>
           <div class="flex items-center gap-2">
             <span class="inline-flex rounded bg-emerald-600 px-2 py-0.5 text-[11px] font-extrabold text-white uppercase tracking-wider">
-              تمارا و تابي
+              {isAr ? 'تمارا و تابي' : 'Tamara & Tabby'}
             </span>
             <span class="text-xs font-bold text-emerald-900 dark:text-emerald-300">
               {isAr ? 'قسط فاتورة الصيانة على 4 دفعات بدون فوائد' : 'Split your repair into 4 interest-free payments'}
@@ -198,7 +232,7 @@ const isAr = lang === 'ar';
             {isAr ? 'القسط الشهري التقديري' : 'Monthly Payment'}
           </span>
           <span id="price-installment" class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 font-display">
-            0 SAR / شهر
+            {isAr ? '0 ريال / شهر' : '0 SAR / mo'}
           </span>
         </div>
       </div>
@@ -207,7 +241,7 @@ const isAr = lang === 'ar';
     {/* WhatsApp Lead Generation Button */}
     <div class="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
       <span class="text-xs text-muted-foreground">
-        {isAr ? 'ضمان استرجاع فرق السعر خلال 48 ساعة' : 'Best Price Guarantee in Riyadh'}
+        {getWorkshopAuthority(lang).guarantee.widgetBadge}
       </span>
 
       <a
@@ -215,6 +249,8 @@ const isAr = lang === 'ar';
         href="#"
         target="_blank"
         rel="noopener noreferrer"
+        data-wa-location="tool_cta"
+        data-wa-tool="repair_cost_calculator"
         class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-xs sm:text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90 active:scale-95"
       >
         <svg class="size-4 fill-current" viewBox="0 0 24 24">
@@ -227,26 +263,35 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import type {
+    LocalizedRepairPricingData,
+    LocalizedServiceJob,
+    LocalizedVehicleTier,
+    VehicleTierId,
+  } from '../../data/repair-pricing';
+  import { fetchWidgetData, hasCachedWidgetData } from '../../lib/widget-data-loader';
+  import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
+
   function initCostCalculator() {
     const root = document.getElementById('repair-cost-widget');
-    if (!root) return;
+    if (!root || root.dataset.costInitialized === 'true') return;
+    root.dataset.costInitialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
-    const rawTiers = root.dataset.tiers;
-    const rawServices = root.dataset.services;
+    const endpoint = root.dataset.endpoint;
     const whatsapp = root.dataset.whatsapp || '966537133080';
-    if (!rawTiers || !rawServices) return;
+    if (!endpoint) return;
 
-    const tiers = JSON.parse(rawTiers);
-    const services = JSON.parse(rawServices);
-
-    const vehSelect = document.getElementById('calc-veh-tier') as HTMLSelectElement;
-    const jobSelect = document.getElementById('calc-job') as HTMLSelectElement;
-    const partsSelect = document.getElementById('calc-parts-tier') as HTMLSelectElement;
+    const vehSelect = document.getElementById('calc-veh-tier') as HTMLSelectElement | null;
+    const jobSelect = document.getElementById('calc-job') as HTMLSelectElement | null;
+    const partsSelect = document.getElementById('calc-parts-tier') as HTMLSelectElement | null;
 
     const vehExamplesEl = document.getElementById('calc-veh-examples');
     const jobDurationEl = document.getElementById('calc-job-duration');
+    const loadingEl = document.getElementById('repair-cost-loading');
+    const errorEl = document.getElementById('repair-cost-error');
+    const retryBtn = document.getElementById('repair-cost-retry-btn');
 
     const totalRangeEl = document.getElementById('price-total-range');
     const warrantyBadgeEl = document.getElementById('price-warranty-badge');
@@ -254,24 +299,43 @@ const isAr = lang === 'ar';
     const partsEl = document.getElementById('price-parts');
     const durationEl = document.getElementById('price-duration');
     const installmentEl = document.getElementById('price-installment');
-    const waBtn = document.getElementById('btn-whatsapp-quote') as HTMLAnchorElement;
+    const waBtn = document.getElementById('btn-whatsapp-quote') as HTMLAnchorElement | null;
 
-    function recalculate() {
+    if (!vehSelect || !jobSelect || !partsSelect) return;
+
+    let tiers: LocalizedVehicleTier[] = [];
+    let services: LocalizedServiceJob[] = [];
+
+    let lastResultCategory = 'repair_estimate';
+
+    if (waBtn) {
+      waBtn.addEventListener('click', (event) => {
+        trackToolBookingClick(event, {
+          toolName: 'repair_cost_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+          ctaLocation: 'tool_cta',
+        });
+      });
+    }
+
+    function recalculate(isUserTriggered = false) {
       if (!vehSelect || !jobSelect || !partsSelect) return;
+      if (tiers.length === 0 || services.length === 0) return;
 
-      const vId = vehSelect.value;
+      const vId = vehSelect.value as VehicleTierId;
       const jId = jobSelect.value;
       const pId = partsSelect.value;
 
-      const tier = tiers.find((t: any) => t.id === vId) ?? tiers[0];
-      const service = services.find((s: any) => s.id === jId) ?? services[0];
+      const tier = tiers.find((t) => t.id === vId) ?? tiers[0];
+      const service = services.find((s) => s.id === jId) ?? services[0];
 
       if (vehExamplesEl) {
-        vehExamplesEl.textContent = isAr ? tier.examplesAr : tier.examplesEn;
+        vehExamplesEl.textContent = tier.examples;
       }
 
       if (jobDurationEl) {
-        jobDurationEl.textContent = isAr ? service.durationHoursAr : service.durationHoursEn;
+        jobDurationEl.textContent = service.durationHours;
       }
 
       const pricing = service.partsPricing[vId] ?? service.partsPricing.sedan;
@@ -298,7 +362,7 @@ const isAr = lang === 'ar';
       }
 
       if (warrantyBadgeEl) {
-        warrantyBadgeEl.textContent = isAr ? service.warrantyAr : service.warrantyEn;
+        warrantyBadgeEl.textContent = service.warranty;
       }
 
       if (laborEl) {
@@ -310,7 +374,7 @@ const isAr = lang === 'ar';
       }
 
       if (durationEl) {
-        durationEl.textContent = isAr ? service.durationHoursAr : service.durationHoursEn;
+        durationEl.textContent = service.durationHours;
       }
 
       if (installmentEl) {
@@ -318,8 +382,8 @@ const isAr = lang === 'ar';
       }
 
       if (waBtn) {
-        const tierName = isAr ? tier.nameAr : tier.nameEn;
-        const jobName = isAr ? service.nameAr : service.nameEn;
+        const tierName = tier.name;
+        const jobName = service.name;
         const partsName = partsSelect.options[partsSelect.selectedIndex].text;
 
         const msg = isAr
@@ -328,13 +392,46 @@ const isAr = lang === 'ar';
 
         waBtn.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`;
       }
+
+      lastResultCategory = `${vId}_${jId}_${pId}`;
+      if (isUserTriggered) {
+        trackToolResultGenerated({
+          toolName: 'repair_cost_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+        });
+      }
     }
 
-    vehSelect.addEventListener('change', recalculate);
-    jobSelect.addEventListener('change', recalculate);
-    partsSelect.addEventListener('change', recalculate);
+    vehSelect.addEventListener('change', () => recalculate(true));
+    jobSelect.addEventListener('change', () => recalculate(true));
+    partsSelect.addEventListener('change', () => recalculate(true));
 
-    recalculate();
+    async function loadPricing() {
+      if (!endpoint) return;
+      errorEl?.classList.add('hidden');
+      if (!hasCachedWidgetData(endpoint)) {
+        loadingEl?.classList.remove('hidden');
+      }
+
+      try {
+        const data = await fetchWidgetData<LocalizedRepairPricingData>(endpoint);
+        tiers = data.vehicleTiers;
+        services = data.serviceJobs;
+        loadingEl?.classList.add('hidden');
+        errorEl?.classList.add('hidden');
+        recalculate(false);
+      } catch {
+        loadingEl?.classList.add('hidden');
+        errorEl?.classList.remove('hidden');
+      }
+    }
+
+    retryBtn?.addEventListener('click', () => {
+      void loadPricing();
+    });
+
+    void loadPricing();
   }
 
   document.addEventListener('DOMContentLoaded', initCostCalculator);

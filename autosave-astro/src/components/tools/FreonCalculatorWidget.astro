@@ -3,7 +3,6 @@
  * FreonCalculatorWidget — Interactive client-side selector and calculator
  * for Car AC Refrigerant & Compressor Oil Capacity.
  */
-import { getAllFreonSpecs, type FreonVehicleSpec } from '../../data/freon-specs';
 import type { Language } from '../../lib/i18n';
 import { WHATSAPP_NUMBER } from '../../lib/whatsapp';
 
@@ -14,21 +13,30 @@ interface Props {
 }
 
 const { lang, initialBrand, initialModel } = Astro.props;
-const specs = getAllFreonSpecs();
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const endpoint = `${base}/data/freon-specs-${lang}.json`;
 
 const isAr = lang === 'ar';
+
+const riyadhPresets = [
+  { brandSlug: 'toyota', modelSlug: 'camry', labelAr: 'كامري', labelEn: 'Camry', ariaAr: 'تويوتا كامري', ariaEn: 'Toyota Camry' },
+  { brandSlug: 'hyundai', modelSlug: 'elantra', labelAr: 'النترا', labelEn: 'Elantra', ariaAr: 'هيونداي النترا', ariaEn: 'Hyundai Elantra' },
+  { brandSlug: 'toyota', modelSlug: 'land-cruiser', labelAr: 'لاندكروزر', labelEn: 'Land Cruiser', ariaAr: 'تويوتا لاندكروزر', ariaEn: 'Toyota Land Cruiser' },
+  { brandSlug: 'hyundai', modelSlug: 'sonata', labelAr: 'سوناتا', labelEn: 'Sonata', ariaAr: 'هيونداي سوناتا', ariaEn: 'Hyundai Sonata' },
+  { brandSlug: 'toyota', modelSlug: 'yaris', labelAr: 'يارس', labelEn: 'Yaris', ariaAr: 'تويوتا يارس', ariaEn: 'Toyota Yaris' },
+];
 ---
 
 <div
-  class="w-full rounded-2xl border border-primary/20 bg-card p-5 sm:p-8 shadow-xl"
+  class="w-full scroll-mt-24 rounded-2xl border border-primary/20 bg-card p-4 sm:p-8 shadow-xl"
   id="freon-calculator-widget"
   data-lang={lang}
-  data-specs={JSON.stringify(specs)}
+  data-endpoint={endpoint}
   data-initial-brand={initialBrand ?? ''}
   data-initial-model={initialModel ?? ''}
   data-whatsapp={WHATSAPP_NUMBER}
 >
-  <div class="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-5">
+  <div class="mb-4 sm:mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-b border-border pb-4 sm:pb-5">
     <div>
       <span class="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
         <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -36,18 +44,39 @@ const isAr = lang === 'ar';
         </svg>
         {isAr ? 'حاسبة فورية مجانية' : 'Instant Free Calculator'}
       </span>
-      <h3 class="mt-2 text-xl font-bold tracking-tight font-display text-foreground sm:text-2xl">
+      <h3 class="mt-2 text-lg font-bold tracking-tight font-display text-foreground sm:text-2xl">
         {isAr ? 'فاحص كمية ونوع فريون وزيت سيارتك' : 'Check Freon Capacity & Oil Specs'}
       </h3>
       <p class="mt-1 text-xs sm:text-sm text-muted-foreground">
         {isAr
-          ? 'اختر الشركة المصنعة والموديل لمعرفة كمية الفريون بالجرام ونوع الزيت الموصى به بدقة'
-          : 'Select your vehicle make and model for exact refrigerant grams and recommended compressor oil'}
+          ? 'اختر سيارة شائعة بضغطة واحدة أو حدد الماركة والموديل لمعرفة سعة الفريون والزيت بدقة'
+          : 'Tap a popular Riyadh car or select your make and model for exact refrigerant grams and compressor oil'}
       </p>
     </div>
-    <div class="flex items-center gap-2 text-xs font-medium text-muted-foreground bg-secondary/50 rounded-lg px-3 py-2 self-start">
+    <div class="hidden sm:flex items-center gap-2 text-xs font-medium text-muted-foreground bg-secondary/50 rounded-lg px-3 py-2 self-start">
       <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
       {isAr ? 'محدث لمعايير صيف 2026' : 'Calibrated for Summer 2026'}
+    </div>
+  </div>
+
+  {/* Popular Riyadh Car Preset Chips */}
+  <div class="mb-4 sm:mb-5">
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label={isAr ? 'السيارات الأكثر شيوعاً في الرياض' : 'Popular cars in Riyadh'}>
+      <span class="text-xs font-bold text-muted-foreground me-1">
+        {isAr ? 'الأكثر طلباً في الرياض:' : 'Popular in Riyadh:'}
+      </span>
+      {riyadhPresets.map((preset) => (
+        <button
+          type="button"
+          data-preset-brand={preset.brandSlug}
+          data-preset-model={preset.modelSlug}
+          aria-pressed="false"
+          aria-label={isAr ? `عرض مواصفات فريون ${preset.ariaAr}` : `Show freon specs for ${preset.ariaEn}`}
+          class="freon-preset-chip inline-flex min-h-[36px] items-center rounded-full border border-border bg-secondary/60 px-3.5 py-1.5 text-xs font-semibold text-foreground transition hover:border-primary/60 hover:bg-primary/10 hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground aria-pressed:shadow-sm aria-pressed:hover:bg-primary/90 aria-pressed:hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 active:scale-95"
+        >
+          {isAr ? preset.labelAr : preset.labelEn}
+        </button>
+      ))}
     </div>
   </div>
 
@@ -61,7 +90,8 @@ const isAr = lang === 'ar';
       <div class="relative">
         <select
           id="calc-brand"
-          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          disabled
+          class="w-full appearance-none rounded-xl border border-input bg-background px-4 py-3 text-sm font-medium text-foreground transition disabled:opacity-50 disabled:cursor-not-allowed focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
         >
           <option value="">{isAr ? '-- اختر الشركة المصنعة --' : '-- Select Vehicle Make --'}</option>
         </select>
@@ -116,6 +146,37 @@ const isAr = lang === 'ar';
     </div>
   </div>
 
+  {/* Loading Indicator */}
+  <div
+    id="freon-loading"
+    role="status"
+    aria-live="polite"
+    class="hidden mt-4 flex items-center gap-2 rounded-xl border border-border bg-secondary/40 px-4 py-3 text-xs font-medium text-muted-foreground"
+  >
+    <span class="size-3.5 rounded-full border-2 border-primary border-t-transparent animate-spin shrink-0"></span>
+    <span>{isAr ? 'جاري تحميل بيانات الفريون والموديلات...' : 'Loading vehicle refrigerant specifications...'}</span>
+  </div>
+
+  {/* Error & Retry State */}
+  <div
+    id="freon-error"
+    role="alert"
+    class="hidden mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-900 dark:text-rose-200"
+  >
+    <span>
+      {isAr
+        ? 'تعذر تحميل بيانات الفريون. يرجى التحقق من الاتصال والمحاولة مرة أخرى.'
+        : 'Unable to load refrigerant specifications. Please check your connection and try again.'}
+    </span>
+    <button
+      type="button"
+      id="freon-retry-btn"
+      class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-700 active:scale-95"
+    >
+      {isAr ? 'إعادة المحاولة' : 'Retry'}
+    </button>
+  </div>
+
   {/* Results Container (Hidden until selected) */}
   <div id="calc-results" class="hidden mt-6 pt-6 border-t border-border">
     {/* Highlight Banner */}
@@ -161,11 +222,11 @@ const isAr = lang === 'ar';
         </div>
 
         {/* Metric 3: Oil Type & Viscosity */}
-        <div class="rounded-xl border border-border bg-card p-3 sm:p-4 text-center">
+        <div class="min-w-0 rounded-xl border border-border bg-card p-3 sm:p-4 text-center">
           <span class="text-xs text-muted-foreground font-medium block">
             {isAr ? 'نوع زيت الكمبروسر' : 'Compressor Oil Spec'}
           </span>
-          <span id="res-oil-type" class="mt-1 text-sm sm:text-base font-bold text-foreground block truncate">PAG 46</span>
+          <span id="res-oil-type" class="mt-1 text-sm sm:text-base font-bold text-foreground block break-words leading-snug">PAG 46</span>
           <span id="res-oil-capacity" class="text-[11px] text-muted-foreground/80 block mt-0.5">120 ml</span>
         </div>
 
@@ -215,6 +276,8 @@ const isAr = lang === 'ar';
           href="#"
           target="_blank"
           rel="noopener noreferrer"
+          data-wa-location="tool_cta"
+          data-wa-tool="freon_calculator"
           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95"
         >
           <svg class="size-4 fill-current" viewBox="0 0 24 24">
@@ -228,47 +291,86 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import type {
+    LocalizedFreonGenerationSpec,
+    LocalizedFreonVehicleSpec,
+  } from '../../data/freon-specs';
+  import { fetchWidgetData, hasCachedWidgetData } from '../../lib/widget-data-loader';
+  import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
+
   // Client-side interactive logic
   function initFreonCalculator() {
     const root = document.getElementById('freon-calculator-widget');
-    if (!root) return;
+    if (!root || root.dataset.freonInitialized === 'true') return;
+    root.dataset.freonInitialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
-    const rawSpecs = root.dataset.specs;
-    if (!rawSpecs) return;
+    const endpoint = root.dataset.endpoint;
+    if (!endpoint) return;
 
-    const specs = JSON.parse(rawSpecs);
     const initialBrand = root.dataset.initialBrand;
     const initialModel = root.dataset.initialModel;
     const whatsappNumber = root.dataset.whatsapp || '966537133080';
 
-    const brandSelect = document.getElementById('calc-brand') as HTMLSelectElement;
-    const modelSelect = document.getElementById('calc-model') as HTMLSelectElement;
-    const yearSelect = document.getElementById('calc-year') as HTMLSelectElement;
-    const resultsContainer = document.getElementById('calc-results');
+    const brandSelect = document.getElementById('calc-brand') as HTMLSelectElement | null;
+    const modelSelect = document.getElementById('calc-model') as HTMLSelectElement | null;
+    const yearSelect = document.getElementById('calc-year') as HTMLSelectElement | null;
+    const resultsEl = document.getElementById('calc-results');
+    const loadingEl = document.getElementById('freon-loading');
+    const errorEl = document.getElementById('freon-error');
+    const retryBtn = document.getElementById('freon-retry-btn');
+    const presetChips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-preset-brand][data-preset-model]'));
 
-    if (!brandSelect || !modelSelect || !yearSelect || !resultsContainer) return;
+    if (!brandSelect || !modelSelect || !yearSelect || !resultsEl) return;
+    const resultsContainer: HTMLElement = resultsEl;
 
-    // Populate Brands (Unique)
-    const brandMap = new Map();
-    specs.forEach((s: any) => {
-      if (!brandMap.has(s.brandSlug)) {
-        brandMap.set(s.brandSlug, {
-          name: isAr ? s.brandNameAr : s.brandNameEn,
-          slug: s.brandSlug,
+    function syncActivePreset(brandSlug: string, modelSlug: string) {
+      presetChips.forEach((chip) => {
+        const isActive = chip.dataset.presetBrand === brandSlug && chip.dataset.presetModel === modelSlug;
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    let specs: LocalizedFreonVehicleSpec[] = [];
+    let lastResultCategory = 'freon_spec';
+
+    const waBookLink = document.getElementById('link-whatsapp-book');
+    if (waBookLink) {
+      waBookLink.addEventListener('click', (event) => {
+        trackToolBookingClick(event, {
+          toolName: 'freon_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+          ctaLocation: 'tool_cta',
         });
-      }
-    });
+      });
+    }
 
-    brandMap.forEach((brand) => {
-      const opt = document.createElement('option');
-      opt.value = brand.slug;
-      opt.textContent = brand.name;
-      brandSelect.appendChild(opt);
-    });
+    function populateBrands() {
+      if (!brandSelect) return;
+      brandSelect.innerHTML = `<option value="">${isAr ? '-- اختر الشركة المصنعة --' : '-- Select Vehicle Make --'}</option>`;
+
+      const brandMap = new Map<string, { name: string; slug: string }>();
+      specs.forEach((s) => {
+        if (!brandMap.has(s.brandSlug)) {
+          brandMap.set(s.brandSlug, {
+            name: s.brandName,
+            slug: s.brandSlug,
+          });
+        }
+      });
+
+      brandMap.forEach((brand) => {
+        const opt = document.createElement('option');
+        opt.value = brand.slug;
+        opt.textContent = brand.name;
+        brandSelect.appendChild(opt);
+      });
+    }
 
     function updateModels(selectedBrandSlug: string) {
+      if (!modelSelect || !yearSelect || !resultsContainer) return;
       modelSelect.innerHTML = `<option value="">${isAr ? '-- اختر الموديل --' : '-- Select Model --'}</option>`;
       yearSelect.innerHTML = `<option value="">${isAr ? '-- سنة الصنع --' : '-- Year Range --'}</option>`;
       yearSelect.disabled = true;
@@ -279,18 +381,19 @@ const isAr = lang === 'ar';
         return;
       }
 
-      const matchingModels = specs.filter((s: any) => s.brandSlug === selectedBrandSlug);
-      matchingModels.forEach((s: any) => {
+      const matchingModels = specs.filter((s) => s.brandSlug === selectedBrandSlug);
+      matchingModels.forEach((s) => {
         const opt = document.createElement('option');
         opt.value = s.modelSlug;
-        opt.textContent = isAr ? s.modelNameAr : s.modelNameEn;
+        opt.textContent = s.modelName;
         modelSelect.appendChild(opt);
       });
 
       modelSelect.disabled = false;
     }
 
-    function updateYears(brandSlug: string, modelSlug: string) {
+    function updateYears(brandSlug: string, modelSlug: string, isUserTriggered = false) {
+      if (!yearSelect || !resultsContainer) return;
       yearSelect.innerHTML = `<option value="">${isAr ? '-- سنة الصنع --' : '-- Year Range --'}</option>`;
       resultsContainer.classList.add('hidden');
 
@@ -299,13 +402,13 @@ const isAr = lang === 'ar';
         return;
       }
 
-      const found = specs.find((s: any) => s.brandSlug === brandSlug && s.modelSlug === modelSlug);
+      const found = specs.find((s) => s.brandSlug === brandSlug && s.modelSlug === modelSlug);
       if (!found) {
         yearSelect.disabled = true;
         return;
       }
 
-      found.generations.forEach((gen: any, idx: number) => {
+      found.generations.forEach((gen, idx) => {
         const opt = document.createElement('option');
         opt.value = idx.toString();
         opt.textContent = gen.years;
@@ -316,13 +419,18 @@ const isAr = lang === 'ar';
       // Auto select first generation
       if (found.generations.length > 0) {
         yearSelect.selectedIndex = 1;
-        renderResults(found, found.generations[0]);
+        renderResults(found, found.generations[0], isUserTriggered);
       }
     }
 
-    function renderResults(spec: any, gen: any) {
-      const brandName = isAr ? spec.brandNameAr : spec.brandNameEn;
-      const modelName = isAr ? spec.modelNameAr : spec.modelNameEn;
+    function renderResults(
+      spec: LocalizedFreonVehicleSpec,
+      gen: LocalizedFreonGenerationSpec,
+      isUserTriggered = false,
+    ) {
+      if (!resultsContainer) return;
+      const brandName = spec.brandName;
+      const modelName = spec.modelName;
 
       const resBadgeBrand = document.getElementById('res-badge-brand');
       const resTitle = document.getElementById('res-title');
@@ -338,8 +446,8 @@ const isAr = lang === 'ar';
       const resHighPressure = document.getElementById('res-high-pressure');
       const resNoteBox = document.getElementById('res-note-box');
       const resNoteText = document.getElementById('res-note-text');
-      const linkModelPage = document.getElementById('link-model-page') as HTMLAnchorElement;
-      const linkWhatsappBook = document.getElementById('link-whatsapp-book') as HTMLAnchorElement;
+      const linkModelPage = document.getElementById('link-model-page') as HTMLAnchorElement | null;
+      const linkWhatsappBook = document.getElementById('link-whatsapp-book') as HTMLAnchorElement | null;
 
       if (resBadgeBrand) resBadgeBrand.textContent = brandName;
       if (resTitle) resTitle.textContent = `${modelName} (${gen.years})`;
@@ -374,7 +482,7 @@ const isAr = lang === 'ar';
       if (resLowPressure) resLowPressure.textContent = gen.lowPressurePsiSummer;
       if (resHighPressure) resHighPressure.textContent = `High: ${gen.highPressurePsiSummer}`;
 
-      const note = isAr ? gen.notesAr : gen.notesEn;
+      const note = gen.notes;
       if (resNoteBox && resNoteText) {
         if (note) {
           resNoteText.textContent = note;
@@ -398,6 +506,15 @@ const isAr = lang === 'ar';
 
       resultsContainer.classList.remove('hidden');
 
+      lastResultCategory = `${spec.category || 'vehicle'}_${gen.refrigerantType || 'unknown'}`;
+      if (isUserTriggered) {
+        trackToolResultGenerated({
+          toolName: 'freon_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+        });
+      }
+
       // Setup Copy specs button
       const copyBtn = document.getElementById('btn-copy-specs');
       const copyText = document.getElementById('btn-copy-text');
@@ -417,33 +534,128 @@ const isAr = lang === 'ar';
     brandSelect.addEventListener('change', (e) => {
       const b = (e.target as HTMLSelectElement).value;
       updateModels(b);
+      syncActivePreset(b, '');
     });
 
     modelSelect.addEventListener('change', (e) => {
       const m = (e.target as HTMLSelectElement).value;
       const b = brandSelect.value;
-      updateYears(b, m);
+      updateYears(b, m, true);
+      syncActivePreset(b, m);
     });
 
     yearSelect.addEventListener('change', (e) => {
       const idx = parseInt((e.target as HTMLSelectElement).value, 10);
       const b = brandSelect.value;
       const m = modelSelect.value;
-      const found = specs.find((s: any) => s.brandSlug === b && s.modelSlug === m);
+      const found = specs.find((s) => s.brandSlug === b && s.modelSlug === m);
       if (found && !isNaN(idx) && found.generations[idx]) {
-        renderResults(found, found.generations[idx]);
+        renderResults(found, found.generations[idx], true);
       }
     });
 
-    // Auto-select initial brand / model if provided
-    if (initialBrand) {
-      brandSelect.value = initialBrand;
-      updateModels(initialBrand);
-      if (initialModel) {
-        modelSelect.value = initialModel;
-        updateYears(initialBrand, initialModel);
+    let pendingSelection: {
+      brand: string;
+      model?: string;
+      focusModel?: boolean;
+      isUserTriggered?: boolean;
+    } | null = null;
+
+    function applySelection(
+      brandSlug: string,
+      modelSlug = '',
+      focusModel = false,
+      isUserTriggered = false,
+    ) {
+      if (!brandSelect || !modelSelect) return;
+      brandSelect.value = brandSlug;
+      updateModels(brandSlug);
+      if (modelSlug) {
+        modelSelect.value = modelSlug;
+        updateYears(brandSlug, modelSlug, isUserTriggered);
+        syncActivePreset(brandSlug, modelSlug);
+      } else {
+        syncActivePreset(brandSlug, '');
+        if (focusModel) {
+          modelSelect.focus({ preventScroll: true });
+        }
       }
     }
+
+    // Preset chips click handlers
+    presetChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const b = chip.dataset.presetBrand || '';
+        const m = chip.dataset.presetModel || '';
+        if (!b || !m) return;
+        if (specs.length > 0) {
+          applySelection(b, m, false, true);
+        } else {
+          pendingSelection = { brand: b, model: m, isUserTriggered: true };
+          syncActivePreset(b, m);
+          void loadSpecs();
+        }
+      });
+    });
+
+    // Brand grid card click interception (preserves crawlable href & modifier-click navigation)
+    document.querySelectorAll<HTMLAnchorElement>('[data-brand-select]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+          return;
+        }
+        const brandSlug = card.dataset.brandSelect || '';
+        if (!brandSlug) return;
+        e.preventDefault();
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (specs.length > 0) {
+          applySelection(brandSlug, '', true);
+        } else {
+          pendingSelection = { brand: brandSlug, focusModel: true };
+          syncActivePreset(brandSlug, '');
+          void loadSpecs();
+        }
+      });
+    });
+
+    async function loadSpecs() {
+      if (!endpoint || !brandSelect || !modelSelect) return;
+      errorEl?.classList.add('hidden');
+      if (!hasCachedWidgetData(endpoint)) {
+        loadingEl?.classList.remove('hidden');
+      }
+      brandSelect.disabled = true;
+
+      try {
+        specs = await fetchWidgetData<LocalizedFreonVehicleSpec[]>(endpoint);
+        loadingEl?.classList.add('hidden');
+        errorEl?.classList.add('hidden');
+        populateBrands();
+        brandSelect.disabled = false;
+
+        if (pendingSelection) {
+          const selection = pendingSelection;
+          pendingSelection = null;
+          applySelection(
+            selection.brand,
+            selection.model ?? '',
+            Boolean(selection.focusModel),
+            Boolean(selection.isUserTriggered),
+          );
+        } else if (initialBrand) {
+          applySelection(initialBrand, initialModel ?? '', false, false);
+        }
+      } catch {
+        loadingEl?.classList.add('hidden');
+        errorEl?.classList.remove('hidden');
+      }
+    }
+
+    retryBtn?.addEventListener('click', () => {
+      void loadSpecs();
+    });
+
+    void loadSpecs();
   }
 
   // Support both direct load and Astro view transitions / client navigation

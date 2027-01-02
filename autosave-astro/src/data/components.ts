@@ -34,7 +34,7 @@ export const components: ACComponent[] = [
     descriptionAr:
       'الكمبروسر هو القلب النابض لنظام تكييف السيارة. يقوم بضغط غاز الفريون وضخه في الدورة لتوفير التبريد. تلفه يعني توقف نظام التكييف بالكامل.',
     descriptionEn:
-      'The compressor is the heart of the car AC system. It compresses and circulates refrigerant through the system to provide cooling. Its failure means complete AC system shutdown.',
+      'The AC compressor compresses and circulates refrigerant to cool the cabin. Inspect failure signs and OEM or aftermarket replacement options in Riyadh.',
     functionAr:
       'يضغط غاز الفريون من حالة الضغط المنخفض إلى الضغط العالي، مما يرفع درجة حرارته تمهيداً لتبريده في المكثف.',
     functionEn:
@@ -96,7 +96,7 @@ export const components: ACComponent[] = [
     descriptionAr:
       'المكثف (الكوندنسر) يقع أمام الرديتر ويقوم بتبريد غاز الفريون المضغوط وتحويله من حالة غازية إلى سائلة. معرض للحصى والأتربة أثناء القيادة.',
     descriptionEn:
-      'The condenser sits in front of the radiator and cools compressed refrigerant gas, converting it from gas to liquid. It is exposed to road debris and dust while driving.',
+      'The AC condenser cools compressed refrigerant gas into liquid in front of the radiator. Learn common damage signs and condenser repair options in Riyadh.',
     functionAr:
       'يبرد غاز الفريون عالي الضغط القادم من الكمبروسر ويحوله إلى سائل عبر تبادل الحرارة مع الهواء الخارجي.',
     functionEn:
@@ -146,9 +146,9 @@ export const components: ACComponent[] = [
     nameAr: 'ثلاجة مكيف السيارة (إيفابوريتور)',
     nameEn: 'Car AC Evaporator',
     descriptionAr:
-      'الثلاجة يقع داخل لوحة القيادة وهو المسؤول عن تبريد الهواء الذي يدخل المقصورة. يمتص الحرارة من الهواء الداخلي ويرسل هواءً بارداً.',
+      'ثلاجة المكيف تقع داخل الطبلون وتبرد الهواء الداخل للمقصورة بامتصاص الحرارة. تعرف على أعراض تلف الثلاجة وخيارات الفحص والتبديل في الرياض.',
     descriptionEn:
-      'The evaporator is located inside the dashboard and is responsible for cooling the air entering the cabin. It absorbs heat from interior air and delivers cold air.',
+      'The AC evaporator sits inside the dashboard to absorb cabin heat and deliver cold air. Explore leak symptoms and replacement options in Riyadh.',
     functionAr:
       'يتحول الفريون السائل إلى غاز داخل الثلاجة، وهذا التحول يمتص الحرارة من الهواء المحيط مما يبرد الهواء الداخل للمقصورة.',
     functionEn:
@@ -198,9 +198,9 @@ export const components: ACComponent[] = [
     nameAr: 'صمام التمدد (إكسبانشن فالف)',
     nameEn: 'Expansion Valve',
     descriptionAr:
-      'صمام التمدد يتحكم في كمية الفريون السائل التي تدخل الثلاجة. يقلل ضغط الفريون ويحوله من سائل عالي الضغط إلى رذاذ منخفض الضغط.',
+      'صمام التمدد يتحكم بكمية الفريون السائل الداخلة للثلاجة ويخفض ضغطه لتبريد مستقر. تعرف على أعراض تلفه وخيارات الفحص والتغيير في الرياض.',
     descriptionEn:
-      'The expansion valve controls the amount of liquid refrigerant entering the evaporator. It reduces refrigerant pressure, converting it from high-pressure liquid to low-pressure mist.',
+      'The AC expansion valve regulates liquid refrigerant entering the evaporator and balances system pressure. Check fault symptoms and repair in Riyadh.',
     functionAr:
       'ينظم تدفق الفريون إلى الثلاجة حسب حاجة النظام للتبريد، ويحافظ على التوازن بين الضغط العالي والمنخفض في الدورة.',
     functionEn:
@@ -250,9 +250,9 @@ export const components: ACComponent[] = [
     nameAr: 'فلتر التجفيف (رسيفر دراير)',
     nameEn: 'Receiver Dryer',
     descriptionAr:
-      'فلتر التجفيف يقع بين المكثف وصمام التمدد. يزيل الرطوبة والشوائب من الفريون ويخزن الفريون الزائد لضمان تدفق منتظم.',
+      'فلتر التجفيف يقع بين المكثف وصمام التمدد ليزيل الرطوبة والشوائب من الفريون ويضمن تدفقاً منتظماً. تعرف على أعراض تلفه وتبديله في الرياض.',
     descriptionEn:
-      'The receiver-dryer sits between the condenser and expansion valve. It removes moisture and contaminants from the refrigerant and stores excess refrigerant for consistent flow.',
+      'The AC receiver-dryer removes moisture and contaminants from refrigerant between the condenser and expansion valve. Learn failure signs in Riyadh.',
     functionAr:
       'يمتص الرطوبة من الفريون بواسطة مادة مجففة داخلية (ديسيكانت)، ويصفي الشوائب لحماية باقي المكونات من التلف.',
     functionEn:
@@ -302,7 +302,7 @@ export const components: ACComponent[] = [
     nameAr: 'فلتر المقصورة (فلتر المكيف)',
     nameEn: 'Cabin Air Filter',
     descriptionAr:
-      'فلتر المقصورة ينقي الهواء الداخل من الخارج قبل دخوله لنظام التكييف والمقصورة. يحجز الغبار والأتربة وحبوب اللقاح والملوثات.',
+      'فلتر المقصورة ينقي الهواء الداخل لنظام التكييف ويحجز الغبار والأتربة وحبوب اللقاح. تعرف على علامات انسداده وموعد تغييره في ورشة الرياض.',
     descriptionEn:
       'The cabin air filter purifies outside air before it enters the AC system and cabin. It captures dust, dirt, pollen, and pollutants.',
     functionAr:
@@ -340,9 +340,9 @@ export const components: ACComponent[] = [
     nameAr: 'خراطيم مكيف السيارة',
     nameEn: 'Car AC Hoses',
     descriptionAr:
-      'خراطيم المكيف تنقل الفريون بين مكونات نظام التكييف. تتعرض للتآكل والتشقق مع الوقت مما يسبب تسريب الفريون.',
+      'خراطيم المكيف تنقل الفريون بين أجزاء نظام التكييف، ومع الحرارة تتعرض للتشقق وتسريب الفريون. تعرف على علامات التلف وفحص التسريب بالرياض.',
     descriptionEn:
-      'AC hoses transport refrigerant between AC system components. They deteriorate and crack over time, causing freon leaks.',
+      'Car AC hoses carry refrigerant between system components and can crack under Riyadh heat, causing freon leaks. Learn inspection and repair options.',
     functionAr:
       'تربط مكونات نظام التكييف ببعضها وتنقل الفريون تحت ضغوط مختلفة (خرطوم الضغط العالي وخرطوم الضغط المنخفض).',
     functionEn:
@@ -392,7 +392,7 @@ export const components: ACComponent[] = [
     nameAr: 'كلتش كمبروسر المكيف',
     nameEn: 'AC Compressor Clutch',
     descriptionAr:
-      'كلتش الكمبروسر هو الجزء المسؤول عن تشبيك وفك الكمبروسر مع المحرك. يعمل كهربائياً ويسمح للكمبروسر بالدوران عند الحاجة فقط.',
+      'كلتش الكمبروسر مسؤول عن تشبيك وفك الكمبروسر مع المحرك كهربائياً ليعمل عند الحاجة فقط. تعرف على أعراض تلف الكلتش وطرق إصلاحه في الرياض.',
     descriptionEn:
       'The compressor clutch engages and disengages the compressor from the engine. It operates electrically and allows the compressor to spin only when needed.',
     functionAr:
@@ -430,9 +430,9 @@ export const components: ACComponent[] = [
     nameAr: 'بيرنق كمبروسر المكيف',
     nameEn: 'AC Compressor Bearing',
     descriptionAr:
-      'بيرنق الكمبروسر يسمح لبكرة الكمبروسر بالدوران بسلاسة. تلفه يسبب أصوات صرير مزعجة وقد يؤدي لتلف الكمبروسر بالكامل.',
+      'بيرنق الكمبروسر يسمح لبكرة الكمبروسر بالدوران بسلاسة، وتلفه يسبب صوت صرير مزعج وقد يعطل الكمبروسر. تعرف على أعراضه وتغييره في الرياض.',
     descriptionEn:
-      'The compressor bearing allows the compressor pulley to spin smoothly. Its failure causes annoying squealing noises and can lead to complete compressor failure.',
+      'The AC compressor bearing lets the pulley spin smoothly; wear causes loud squealing and risks full compressor failure. See repair options in Riyadh.',
     functionAr:
       'يدعم دوران بكرة الكمبروسر بسلاسة وبدون احتكاك، سواء كان المكيف يعمل أو متوقف.',
     functionEn:
@@ -468,7 +468,7 @@ export const components: ACComponent[] = [
     nameAr: 'سير مكيف السيارة',
     nameEn: 'Car AC Belt',
     descriptionAr:
-      'سير المكيف (حزام السربنتاين) ينقل الحركة من المحرك إلى كمبروسر المكيف. يتآكل مع الاستخدام ويحتاج تغيير دوري.',
+      'سير المكيف ينقل الحركة من المحرك إلى الكمبروسر، ويتعرض للتآكل والتشقق مع الوقت مما يسبب صريراً وضعف تبريد. تعرف على موعد تغييره بالرياض.',
     descriptionEn:
       'The AC belt (serpentine belt) transfers power from the engine to the AC compressor. It wears over time and needs periodic replacement.',
     functionAr:
@@ -542,9 +542,9 @@ export const components: ACComponent[] = [
     nameAr: 'موتور مروحة المكيف',
     nameEn: 'AC Blower Motor',
     descriptionAr:
-      'موتور المروحة (البلور) يدفع الهواء من خلال الثلاجة إلى داخل مقصورة السيارة. يتحكم في قوة تدفق الهواء من فتحات التهوية.',
+      'موتور المروحة (البلور) يدفع الهواء عبر الثلاجة إلى مقصورة السيارة ويتحكم بقوة الدفع من الفتحات. تعرف على أعراض ضعفه وتبديله في الرياض.',
     descriptionEn:
-      'The blower motor pushes air through the evaporator into the car cabin. It controls the airflow force from the vents.',
+      'The AC blower motor pushes air across the evaporator into your cabin and controls vent airflow strength. Check failure symptoms and repair in Riyadh.',
     functionAr:
       'يسحب الهواء ويدفعه عبر الثلاجة ثم إلى فتحات التهوية في المقصورة بسرعات مختلفة حسب إعداد المروحة.',
     functionEn:
@@ -580,7 +580,7 @@ export const components: ACComponent[] = [
     nameAr: 'ريلي مكيف السيارة',
     nameEn: 'Car AC Relay',
     descriptionAr:
-      'ريلي المكيف مفتاح كهربائي يتحكم في تشغيل الكمبروسر والمراوح. تلفه يمنع وصول الكهرباء لمكونات المكيف.',
+      'ريلي المكيف مفتاح كهربائي يتحكم بتشغيل الكمبروسر والمراوح، وتلفه يمنع وصول الكهرباء للمكيف. تعرف على أعراض عطل الريلي وفحصه في الرياض.',
     descriptionEn:
       'The AC relay is an electrical switch that controls the compressor and fans. Its failure prevents electrical current from reaching AC components.',
     functionAr:
@@ -616,7 +616,7 @@ export const components: ACComponent[] = [
     nameAr: 'فيوز مكيف السيارة',
     nameEn: 'Car AC Fuse',
     descriptionAr:
-      'فيوز المكيف يحمي الدائرة الكهربائية لنظام التكييف من الحمل الزائد. احتراقه المتكرر يشير لمشكلة كهربائية تحتاج فحص.',
+      'فيوز المكيف يحمي الدائرة الكهربائية لنظام التكييف من الحمل الزائد، واحتراقه المتكرر يكشف خللاً كهربائياً يحتاج فحصاً دقيقاً في الرياض.',
     descriptionEn:
       'The AC fuse protects the AC electrical circuit from overload. Repeated blowing indicates an electrical problem that needs diagnosis.',
     functionAr:
@@ -652,9 +652,9 @@ export const components: ACComponent[] = [
     nameAr: 'حساس ضغط مكيف السيارة',
     nameEn: 'AC Pressure Sensor',
     descriptionAr:
-      'حساس الضغط يراقب ضغط الفريون في النظام ويرسل البيانات لوحدة التحكم. يحمي النظام من العمل بضغط منخفض أو مرتفع جداً.',
+      'حساس ضغط الفريون يراقب الضغط داخل نظام التكييف ويرسل القراءات لوحدة التحكم لحماية الكمبروسر. تعرف على أعراض تلف الحساس وتغييره بالرياض.',
     descriptionEn:
-      'The pressure sensor monitors refrigerant pressure in the system and sends data to the control unit. It protects the system from operating at dangerously low or high pressure.',
+      'The AC pressure sensor monitors refrigerant pressure and signals the control unit to protect the compressor. Learn fault symptoms and replacement.',
     functionAr:
       'يقيس ضغط الفريون ويرسل إشارة كهربائية لوحدة التحكم التي تقرر تشغيل أو إيقاف الكمبروسر بناءً على القراءة.',
     functionEn:

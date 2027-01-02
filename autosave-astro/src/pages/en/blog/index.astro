@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import BlogCard from '../../../components/blog/BlogCard.astro';
+import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { getContentByLanguage } from '../../../lib/content';
 import { getBlogPosts, getAllCategories, getAllTags } from '../../../lib/blog-data';
 
@@ -15,8 +16,8 @@ const remainingPosts = posts.slice(1);
 ---
 
 <PageLayout
-  title="Car AC Repair Blog | Tips, Guides & Expert Advice"
-  description="Expert articles on car air conditioning repair, maintenance tips, troubleshooting guides, and auto AC cost breakdowns."
+  title="Car AC Repair Blog: Tips & Guides | Auto Save"
+  description="Practical guides on car AC repair, freon recharge, leak detection, compressor care, and seasonal maintenance tailored for Riyadh driving conditions."
   lang={lang}
   keywords={['car AC blog', 'auto AC repair tips', 'car air conditioning guide', 'AC maintenance articles']}
 >
@@ -89,4 +90,6 @@ const remainingPosts = posts.slice(1);
       </div>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

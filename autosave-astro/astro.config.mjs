@@ -1,10 +1,28 @@
 // @ts-check
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const require = createRequire(import.meta.url);
+const astroRequire = createRequire(require.resolve('astro/package.json'));
+const sharpFileUrl = pathToFileURL(astroRequire.resolve('sharp')).href;
+
+/** @type {import('vite').Plugin} */
+const resolveAstroSharpPlugin = {
+  name: 'resolve-astro-sharp',
+  enforce: 'pre',
+  resolveId(source) {
+    if (source === 'sharp') {
+      return { id: sharpFileUrl, external: true };
+    }
+    return null;
+  },
+};
+
 const isGitHubPages = process.env.DEPLOY_TARGET === 'github-pages' || process.env.GITHUB_PAGES === 'true';
-const excludedSitemapSnippets = ['/coming-soon', '/draft', '/test', '/preview', '/staging', '/tmp', '/404', '/car-ac/'];
+const excludedSitemapSnippets = ['/coming-soon', '/draft', '/test', '/preview', '/staging', '/tmp', '/404', '/car-ac/', '/data/'];
 const fallbackCitySlug = 'riyadh';
 const nonIndexableCitySlugs = [
   'jeddah',
@@ -78,6 +96,9 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [resolveAstroSharpPlugin, tailwindcss()],
+    build: {
+      assetsInlineLimit: 0,
+    },
   },
 });

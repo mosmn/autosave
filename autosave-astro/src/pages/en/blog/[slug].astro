@@ -1,9 +1,11 @@
 ---
+import { Picture } from 'astro:assets';
 import PageLayout from '../../../layouts/PageLayout.astro';
 import BlogPostContent from '../../../components/blog/BlogPostContent.astro';
 import BlogPostSchema from '../../../components/blog/BlogPostSchema.astro';
 import BlogSidebar from '../../../components/blog/BlogSidebar.astro';
 import BlogCard from '../../../components/blog/BlogCard.astro';
+import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { getContentByLanguage } from '../../../lib/content';
 import { getLocalizedPath } from '../../../lib/i18n';
 import { blogPosts, getBlogPost, getRelatedPosts } from '../../../lib/blog-data';
@@ -82,12 +84,16 @@ const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
 
     {/* Featured Image */}
     <div class="relative -mt-1 aspect-[21/9] w-full overflow-hidden bg-[#1a1612]">
-      <img
+      <Picture
         src={post.image}
         alt={post.imageAlt}
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1200]}
+        sizes="100vw"
+        pictureAttributes={{ class: 'block h-full w-full' }}
         class="h-full w-full object-cover"
-        width="1200"
-        height="514"
+        width={1200}
+        height={514}
         loading="eager"
         fetchpriority="high"
       />
@@ -100,7 +106,7 @@ const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
         <div class="grid gap-12 lg:grid-cols-[1fr_280px]">
           {/* Main content */}
           <div class="prose prose-lg max-w-none">
-            <BlogPostContent content={post.content} />
+            <BlogPostContent content={post.content} lang={lang} />
 
             {/* Tags */}
             <footer class="mt-16 border-t border-border pt-8">
@@ -119,6 +125,9 @@ const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
       </div>
     </section>
   </article>
+
+  {/* Commercial Hub Banner */}
+  <CommercialHubBanner lang={lang} />
 
   {/* Continue Reading */}
   {relatedPosts.length > 0 && (

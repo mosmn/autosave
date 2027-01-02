@@ -36,7 +36,7 @@ const schema = {
   },
   headline: post.title,
   description: sanitizeMoney(post.excerpt),
-  image: post.image.startsWith('http') ? post.image : `${site}${post.image}`,
+  image: new URL(post.image.src, site).href,
   datePublished: post.date,
   dateModified: post.updatedDate ?? post.date,
   author: {

@@ -1,8 +1,15 @@
 ---
+import { Picture } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
+import heroCar from '../assets/images/hero-car.jpeg';
 import { getContentByLanguage } from '../lib/content';
 import ComingSoonLink from '../components/ComingSoonLink.astro';
+import CommercialHubBanner from '../components/CommercialHubBanner.astro';
 import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
+import WorkshopDiagnosticWorkflow from '../components/authority/WorkshopDiagnosticWorkflow.astro';
+import TechnicalGuidanceSection from '../components/authority/TechnicalGuidanceSection.astro';
+import GuaranteePolicyCard from '../components/authority/GuaranteePolicyCard.astro';
+import CoreServiceLinks from '../components/authority/CoreServiceLinks.astro';
 
 const lang = 'ar' as const;
 const content = getContentByLanguage(lang);
@@ -11,8 +18,8 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
 ---
 
 <PageLayout
-  title="من نحن | أفضل ورشة صيانة تكييف السيارات ومكيف السيارة"
-  description="تعرف على اوتو سيف، خبرة في صيانة تكييف السيارات وإصلاح مكيف السيارة وتوفير أفضل أسعار قطع الغيار لجميع السيارات."
+  title="من نحن — ورشة صيانة تكييف السيارات بالرياض | اوتو سيف"
+  description="تعرف على ورشة اوتو سيف في الرياض: خبرة متخصصة في صيانة وإصلاح مكيفات السيارات، فحص التسريب، وتوفير قطع غيار أصلية وبديلة بأفضل الأسعار."
   lang={lang}
 >
   {/* Hero */}
@@ -52,12 +59,16 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
           </div>
         </div>
         <div class="relative aspect-square overflow-hidden rounded-2xl lg:aspect-[4/3]">
-          <img
-            src="/images/hero-car.jpeg"
+          <Picture
+            src={heroCar}
+            formats={['avif', 'webp']}
+            widths={[400, 600, 900]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
             alt="فني محترف يفحص نظام تكييف السيارة"
+            pictureAttributes={{ class: 'block h-full w-full' }}
             class="h-full w-full object-cover"
-            width="600"
-            height="450"
+            width={600}
+            height={450}
             loading="lazy"
           />
         </div>
@@ -120,6 +131,12 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
     </div>
   </section>
 
+  {/* Diagnostic Standards, Riyadh Heat-Load Guidance & Unified Warranty */}
+  <WorkshopDiagnosticWorkflow lang={lang} variant="full" bgClass="bg-secondary/40" />
+  <TechnicalGuidanceSection lang={lang} topic="heat-load" bgClass="bg-background" />
+  <GuaranteePolicyCard lang={lang} variant="full" bgClass="bg-secondary/40" />
+  <CoreServiceLinks lang={lang} context="about" bgClass="bg-background" />
+
   {/* CTA */}
   <section class="relative py-20 lg:py-28 overflow-hidden hero-gradient text-[#f0ebe0]">
     <div class="hero-pattern"></div>
@@ -140,4 +157,6 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
       </ComingSoonLink>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

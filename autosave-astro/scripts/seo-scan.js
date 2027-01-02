@@ -1,10 +1,48 @@
-﻿const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const root = path.join(process.cwd(), 'dist');
 const files = [];
+const MAX_TITLE_LENGTH = 68;
 const MIN_DESC_LENGTH = 130;
 const MAX_DESC_LENGTH = 155;
+
+const BOILERPLATE_PATTERNS = [
+  'يغطي هذا الدليل',
+  'احجز فحصاً دقيقاً عبر واتساب اليوم',
+  'تشمل الخدمة فحص السبب الجذري قبل تغيير القطع',
+  'يشمل ذلك خطوات فحص واضحة لتحديد سبب العطل بدقة في',
+  'احجز الموعد الآن عبر واتساب مع شرح التكلفة قبل التنفيذ',
+  'Covers ',
+  'Book a precise AC inspection on WhatsApp today',
+  'Includes root-cause checks before parts replacement',
+  'Includes a clear root-cause checklist tailored for',
+  'Book now on WhatsApp for same-day guidance and transparent pricing',
+  ' | خدمة مكيف السيارة',
+  ' | Car AC Service',
+];
+
+const DANGLING_EN_RE =
+  /\b(and|or|to|for|with|the|a|an|of|in|on|at|from|by|is|are|was|were|be|been|being|that|this|these|those|which|who|when|while|whether|into|about|before|after|under|over|without|your|our)[.!?]?$/i;
+const DANGLING_AR_RE =
+  /(?:^|\s)(و|أو|في|من|على|إلى|عن|مع|قبل|بعد|حتى|ثم|بين|الذي|التي|هذا|هذه|ذلك|بسبب|أثناء|خلال)[.!?؟]?$/;
+
+function hasBrandInTitle(title) {
+  return title.includes('اوتو سيف') || title.includes('Auto Save');
+}
+
+function findBoilerplateMatches(title, desc) {
+  const combined = `${title} ${desc}`;
+  return BOILERPLATE_PATTERNS.filter((pattern) => combined.includes(pattern));
+}
+
+function isClippedDescription(desc) {
+  const trimmed = (desc || '').trim();
+  if (!trimmed) return false;
+  if (!/[.!?؟]$/.test(trimmed)) return true;
+  if (DANGLING_EN_RE.test(trimmed) || DANGLING_AR_RE.test(trimmed)) return true;
+  return false;
+}
 
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -83,6 +121,10 @@ for (const file of files) {
   const wordCount = stripHtml(html).split(' ').filter(Boolean).length;
   const isRedirectDoc = /Redirecting to:|http-equiv="refresh"|window\.location\.replace/i.test(html);
 
+  const missingBrand = !hasBrandInTitle(title);
+  const boilerplateMatches = findBoilerplateMatches(title, desc);
+  const clippedDesc = isClippedDescription(desc);
+
   pages.push({
     route,
     file: path.relative(process.cwd(), file).replace(/\\/g, '/'),
@@ -90,6 +132,9 @@ for (const file of files) {
     desc,
     titleLen: title.length,
     descLen: desc.length,
+    missingBrand,
+    boilerplateMatches,
+    clippedDesc,
     noindex,
     canonical,
     hreflangCount,
@@ -120,6 +165,13 @@ function dupGroups(rows, key) {
 const dupTitles = dupGroups(indexable, 'title');
 const dupDescs = dupGroups(indexable, 'desc');
 
+const missingBrandPages = indexable.filter((p) => p.missingBrand);
+const longTitlePages = indexable.filter((p) => p.titleLen > MAX_TITLE_LENGTH);
+const boilerplatePages = indexable.filter((p) => p.boilerplateMatches.length > 0);
+const clippedDescPages = indexable.filter((p) => p.clippedDesc);
+const shortDescPages = indexable.filter((p) => p.descLen > 0 && p.descLen < MIN_DESC_LENGTH);
+const longDescPages = indexable.filter((p) => p.descLen > MAX_DESC_LENGTH);
+
 const report = {
   stats: {
     totalPages: pages.length,
@@ -128,10 +180,13 @@ const report = {
     redirectDocs: pages.filter((p) => p.isRedirectDoc).length,
     missingTitle: indexable.filter((p) => !p.title).length,
     shortTitle: indexable.filter((p) => p.titleLen > 0 && p.titleLen < 30).length,
-    longTitle: indexable.filter((p) => p.titleLen > 65).length,
+    longTitle: longTitlePages.length,
+    missingBrandTitle: missingBrandPages.length,
     missingDesc: indexable.filter((p) => !p.desc).length,
-    shortDesc: indexable.filter((p) => p.descLen > 0 && p.descLen < MIN_DESC_LENGTH).length,
-    longDesc: indexable.filter((p) => p.descLen > MAX_DESC_LENGTH).length,
+    shortDesc: shortDescPages.length,
+    longDesc: longDescPages.length,
+    boilerplateDesc: boilerplatePages.length,
+    clippedDesc: clippedDescPages.length,
     missingCanonical: indexable.filter((p) => !p.canonical).length,
     missingH1: indexable.filter((p) => p.h1Count === 0).length,
     multiH1: indexable.filter((p) => p.h1Count > 1).length,
@@ -142,9 +197,12 @@ const report = {
     duplicateDescriptionGroups: dupDescs.length,
   },
   topIssues: {
-    longTitle: indexable.filter((p) => p.titleLen > 65).slice(0, 40),
-    shortDesc: indexable.filter((p) => p.descLen > 0 && p.descLen < MIN_DESC_LENGTH).slice(0, 40),
-    longDesc: indexable.filter((p) => p.descLen > MAX_DESC_LENGTH).slice(0, 40),
+    missingBrandTitle: missingBrandPages.slice(0, 40),
+    longTitle: longTitlePages.slice(0, 40),
+    boilerplateDesc: boilerplatePages.slice(0, 40),
+    clippedDesc: clippedDescPages.slice(0, 40),
+    shortDesc: shortDescPages.slice(0, 40),
+    longDesc: longDescPages.slice(0, 40),
     lowWordCount: indexable.filter((p) => p.wordCount < 250).slice(0, 60),
     noSchema: indexable.filter((p) => p.jsonLdCount === 0).slice(0, 40),
     missingHreflang: indexable.filter((p) => p.hreflangCount < 2).slice(0, 40),
