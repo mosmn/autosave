@@ -148,7 +148,7 @@ const modelServiceSchema = {
         {services.slice(0, 6).map((s) => (
           <a href={`/services/${s.slug}/`} class="card-hover-lift rounded-xl border border-border bg-white p-5 transition-all">
             <h3 class="font-display text-lg font-semibold text-foreground">{s.nameAr}</h3>
-            <p class="mt-2 text-sm text-muted-foreground line-clamp-2">{s.descriptionAr}</p>
+            <p class="mt-2 text-sm text-muted-foreground">{s.descriptionAr}</p>
             <p class="mt-3 text-sm font-medium text-primary">تفاصيل الخدمة تُحدَّد بعد الفحص</p>
           </a>
         ))}
