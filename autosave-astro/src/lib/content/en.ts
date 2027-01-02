@@ -81,11 +81,27 @@ export const enContent = {
       ],
     },
     quoteButton: "Get a Quote",
+    whatsappButton: "Book on WhatsApp",
+    whatsappButtonShort: "WhatsApp",
+    whatsappAriaLabel: "Book or inquire directly on WhatsApp",
+    callButton: "Call Now",
+    callAriaLabel: "Call Auto Save workshop at +966 53 713 3080",
     menuToggle: "Toggle menu",
   },
   footer: {
     description:
       "Expert car air conditioning repair and maintenance. We provide the best fix services and guarantee the best prices on AC spare parts.",
+    contact: {
+      title: "Workshop Contact",
+      whatsappCta: "Book on WhatsApp",
+      whatsappAriaLabel: "Contact and book directly on WhatsApp",
+      phoneLabel: "Phone",
+      phoneAriaLabel: "Call +966 53 713 3080",
+      addressLabel: "Address",
+      addressValue: "Old Industrial District, Riyadh, Saudi Arabia",
+      hoursLabel: "Working Hours",
+      hoursValue: "Sat - Thu: 8 AM - 8 PM",
+    },
     groups: {
       services: {
         title: "Services",
@@ -142,8 +158,8 @@ export const enContent = {
       accent: "Fixed Right",
       description:
         "Stop sweating in traffic. We provide the best fix services, find the best spare part prices, and guarantee quality car air conditioning repair with a price match promise.",
-      primaryCta: "Request Service",
-      secondaryCta: "Chat on WhatsApp",
+      primaryCta: "Book AC Check on WhatsApp",
+      secondaryCta: "View Plans & Pricing",
       stats: [
         { value: "250+", label: "Cars Serviced" },
         { value: "100%", label: "Price Guarantee" },
