@@ -274,34 +274,33 @@ details .faq-answer-inner {
 }
 
 /* ═════════════════════════════════
-   WhatsApp Float Pulse Animation
+   WhatsApp Sticky Bar & Desktop Pill
    ═════════════════════════════════ */
 @keyframes whatsappPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4);
+    box-shadow: 0 0 0 0 rgba(17, 122, 63, 0.4);
   }
   50% {
-    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+    box-shadow: 0 0 0 12px rgba(17, 122, 63, 0);
   }
 }
 
-.whatsapp-pulse {
-  animation: whatsappPulse 2.5s ease-in-out infinite;
-}
-
-@keyframes floatEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+@media (min-width: 768px) {
+  .whatsapp-pulse {
+    animation: whatsappPulse 2.5s ease-in-out infinite;
   }
 }
 
-.whatsapp-entrance {
-  animation: floatEntrance 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-pulse {
+    animation: none;
+  }
 }
 
 /* ═══════════════════════════

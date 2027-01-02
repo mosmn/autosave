@@ -6,6 +6,7 @@ import tammaraLogo from '../assets/images/tammara.png';
 import { getContentByLanguage } from '../lib/content';
 import ComingSoonLink from '../components/ComingSoonLink.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../lib/whatsapp';
+import { getTabbyUrl, getTamaraUrl } from '../lib/payments';
 
 const lang = 'ar' as const;
 const content = getContentByLanguage(lang);
@@ -13,6 +14,8 @@ const contact = content.contact;
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const generalWhatsappUrl = getGeneralContactWhatsAppUrl(lang);
+const tabbyUrl = getTabbyUrl(lang);
+const tamaraUrl = getTamaraUrl(lang);
 const aiContextLinks = [
   { label: 'الرئيسي', href: '/llms.txt' },
   { label: 'EN', href: '/llms-en.txt' },
@@ -56,10 +59,10 @@ const aiContextLinks = [
                 <p class="text-xs text-muted-foreground mb-3 leading-relaxed">قسّم تكلفة الإصلاح والقطع على دفعات شهرية مريحة بدون فوائد، مع موافقة سريعة وخطة دفع واضحة.</p>
                 <p class="text-xs font-medium text-foreground mb-3">شركاء بدون فوائد:</p>
                 <div class="flex flex-wrap items-center gap-2">
-                  <a href="https://tabby.ai/ar-AE" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تابي" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
+                  <a href={tabbyUrl} target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تابي" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
                     <Picture src={tabbyLogo} formats={['avif', 'webp']} widths={[72, 144]} sizes="72px" width={53} height={24} loading="lazy" alt="شعار تابي" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
                   </a>
-                  <a href="https://tamara.co/ar-sa" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تمارا" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
+                  <a href={tamaraUrl} target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تمارا" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
                     <Picture src={tammaraLogo} formats={['avif', 'webp']} widths={[32, 64]} sizes="32px" width={24} height={24} loading="lazy" alt="شعار تمارا" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
                   </a>
                 </div>
@@ -91,10 +94,10 @@ const aiContextLinks = [
                 <p class="text-xs text-muted-foreground mb-3 leading-relaxed">لا مفاجآت مالية: قسّم إجمالي تكلفة الإصلاح والقطع على دفعات شهرية مريحة بنسبة فائدة صفر وموافقة فورية.</p>
                 <p class="text-xs font-medium text-foreground mb-3">خطط دفع موثوقة:</p>
                 <div class="flex flex-wrap items-center gap-2">
-                  <a href="https://tabby.ai/ar-AE" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تابي" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
+                  <a href={tabbyUrl} target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تابي" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
                     <Picture src={tabbyLogo} formats={['avif', 'webp']} widths={[72, 144]} sizes="72px" width={53} height={24} loading="lazy" alt="شعار تابي" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
                   </a>
-                  <a href="https://tamara.co/ar-sa" target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تمارا" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
+                  <a href={tamaraUrl} target="_blank" rel="noopener noreferrer" aria-label="الدفع عبر تمارا" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
                     <Picture src={tammaraLogo} formats={['avif', 'webp']} widths={[32, 64]} sizes="32px" width={24} height={24} loading="lazy" alt="شعار تمارا" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
                   </a>
                 </div>
