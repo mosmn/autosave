@@ -13,9 +13,11 @@ interface BreadcrumbItem {
 interface Props {
   items: BreadcrumbItem[];
   lang: Language;
+  variant?: 'light' | 'dark';
 }
 
-const { items, lang } = Astro.props;
+const { items, lang, variant = 'light' } = Astro.props;
+const isDark = variant === 'dark';
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
 
 const breadcrumbSchema = {
@@ -31,7 +33,12 @@ const breadcrumbSchema = {
 ---
 
 <nav aria-label={lang === 'ar' ? 'مسار التصفح' : 'Breadcrumb'} class="mb-6">
-  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
+  <ol
+    class:list={[
+      'flex flex-wrap items-center gap-1.5 text-sm',
+      isDark ? 'text-[#f0ebe0]/80' : 'text-muted-foreground',
+    ]}
+  >
     {items.map((item, index) => (
       <li class="flex items-center gap-1.5">
         {index > 0 && (
@@ -57,12 +64,21 @@ const breadcrumbSchema = {
         {item.href && index < items.length - 1 ? (
           <a
             href={item.href}
-            class="transition-colors hover:text-primary"
+            class:list={[
+              'transition-colors',
+              isDark ? 'hover:text-[#ffffff]' : 'hover:text-primary',
+            ]}
           >
             {item.label}
           </a>
         ) : (
-          <span class="font-medium text-foreground" aria-current="page">
+          <span
+            class:list={[
+              'font-medium',
+              isDark ? 'text-[#ffffff]' : 'text-foreground',
+            ]}
+            aria-current="page"
+          >
             {item.label}
           </span>
         )}
