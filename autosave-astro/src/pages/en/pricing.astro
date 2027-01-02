@@ -7,12 +7,15 @@ import FAQSchema from '../../components/FAQSchema.astro';
 import { services } from '../../data/services';
 import { components as acComponents } from '../../data/components';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
+import { getTabbyUrl, getTamaraUrl } from '../../lib/payments';
 
 const lang = 'en' as const;
 const content = getContentByLanguage(lang);
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
+const tabbyUrl = getTabbyUrl(lang);
+const tamaraUrl = getTamaraUrl(lang);
 
 const pricingFaqs = [
   {
@@ -103,7 +106,7 @@ const pricingFaqs = [
             <p class="text-xs font-medium text-foreground mb-3">Zero-interest partners:</p>
             <div class="mt-3 flex flex-wrap items-center gap-3">
               <a
-                href="https://tabby.ai/ar-AE"
+                href={tabbyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Pay with Tabby"
@@ -112,7 +115,7 @@ const pricingFaqs = [
                 <img src="/images/tabby.png" alt="Tabby payment logo" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
               </a>
               <a
-                href="https://tamara.co/ar-sa"
+                href={tamaraUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Pay with Tamara"
@@ -177,7 +180,7 @@ const pricingFaqs = [
             <p class="text-xs font-medium text-foreground mb-3">Trusted payment plans:</p>
             <div class="mt-3 flex flex-wrap items-center gap-3">
               <a
-                href="https://tabby.ai/ar-AE"
+                href={tabbyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Pay with Tabby"
@@ -186,7 +189,7 @@ const pricingFaqs = [
                 <img src="/images/tabby.png" alt="Tabby payment logo" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
               </a>
               <a
-                href="https://tamara.co/ar-sa"
+                href={tamaraUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Pay with Tamara"
