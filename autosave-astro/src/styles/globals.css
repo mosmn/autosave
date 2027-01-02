@@ -369,7 +369,7 @@ details .faq-answer-inner {
     background-color: #117A3F;
     pointer-events: none;
     z-index: -1;
-    animation: whatsappPulse 2.5s ease-out infinite;
+    animation: whatsappPulse 2s ease-out 2;
   }
 }
 
