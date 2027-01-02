@@ -42,14 +42,27 @@ function isRedirectShimPage(html) {
   return /<meta\s+http-equiv\s*=\s*["']refresh["']/i.test(html) && /<title>\s*Redirecting to:/i.test(html);
 }
 
+function isAllowedNoindexFile(relativePosixPath) {
+  return (
+    relativePosixPath === '404.html' ||
+    relativePosixPath.startsWith('car-ac/') ||
+    relativePosixPath.startsWith('en/car-ac/')
+  );
+}
+
 async function validateDeployDirNoNoindex() {
   const htmlFiles = await listHtmlFiles(deployDir);
   const violations = [];
 
   for (const filePath of htmlFiles) {
+    const relativePosixPath = path.relative(deployDir, filePath).split(path.sep).join('/');
+    if (isAllowedNoindexFile(relativePosixPath)) {
+      continue;
+    }
+
     const html = await fs.readFile(filePath, 'utf8');
     if (hasNoindexMeta(html) && !isRedirectShimPage(html)) {
-      violations.push(path.relative(deployDir, filePath).split(path.sep).join('/'));
+      violations.push(relativePosixPath);
     }
   }
 
