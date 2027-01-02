@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
+import WorkshopLocationCard from '../components/WorkshopLocationCard.astro';
 import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
 
 const lang = 'ar' as const;
@@ -20,8 +21,8 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
 ---
 
 <PageLayout
-  title="أفضل ورشة في الرياض | صيانة تكييف السيارات ومكيف السيارة"
-  description="تعرف على ورشة اوتو سيف لصيانة تكييف السيارات وإصلاح مكيف السيارة، وشاهد سيارات تم خدمتها بجودة عالية."
+  title="ورشة صيانة وتكييف السيارات في الرياض | اوتو سيف"
+  description="تعرف على ورشة اوتو سيف في الرياض لصيانة وإصلاح مكيفات السيارات، وشاهد نماذج من السيارات المخدومة بأحدث أجهزة الفحص والتعبئة الإلكترونية."
   lang={lang}
 >
   <section class="relative overflow-hidden hero-gradient text-[#f0ebe0]">
@@ -90,6 +91,10 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
             احجز استشارتك الآن
           </a>
         </aside>
+      </div>
+
+      <div class="mt-10" data-animate="fade-in-up">
+        <WorkshopLocationCard lang={lang} />
       </div>
     </div>
   </section>

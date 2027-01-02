@@ -1,6 +1,7 @@
 ---
 import SEO from '../components/SEO.astro';
 import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import type { Language } from '../lib/i18n';
 import { getContentByLanguage } from '../lib/content';
 import { normalizeSeoMeta } from '../lib/seo-meta-normalization';
@@ -52,22 +53,6 @@ const fontUrl =
 <!doctype html>
 <html lang={lang} dir={dir}>
    <head>
-    <!-- Google Tag Manager -->
-    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-K9P6ZHLC');</script>
-    <!-- End Google Tag Manager -->
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9467XFRGK1"></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-9467XFRGK1');
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
@@ -100,110 +85,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     {/* Sitemap discovery */}
     <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap-index.xml`} />
+
+    {/* Deferred Google Analytics 4 */}
+    <GoogleAnalytics />
   </head>
-   <body class="font-sans antialiased min-h-screen flex flex-col">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K9P6ZHLC"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+   <body class="font-sans antialiased min-h-screen flex flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
     <slot name="header" />
     <main class="flex-1">
       <slot />
     </main>
     <slot name="footer" />
 
-    {/* Scroll-triggered animation observer */}
-    <script is:inline>
-      (function() {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-        );
-        function observe() {
-          document.querySelectorAll('[data-animate]').forEach((el) => observer.observe(el));
-        }
-        if (document.readyState === 'loading') {
-          document.addEventListener('DOMContentLoaded', observe);
-        } else {
-          observe();
-        }
-      })();
+    {/* Consolidated shared UI module (scroll-reveal + WhatsApp delegation) */}
+    <script>
+      import { initSiteUi } from '../lib/site-ui';
+      initSiteUi();
     </script>
 
-        {/* WhatsApp force-send interception + Arabic greeting — Arabic pages only. */}
-    {lang === 'ar' && (
-      <script is:inline>
-        (function() {
-          var ARABIC_GREETING = 'السلام عليكم ورحمه الله وبركاته';
-          var STORAGE_INTENT_KEY = 'autosave_chat_intent';
-          var STORAGE_HISTORY_KEY = 'autosave_chat_history';
-
-          function prependGreeting(message) {
-            if (!message) return ARABIC_GREETING;
-            // Upgrade "السلام عليكم" → full greeting
-            var shortRe = /^السلام عليكم/;
-            if (shortRe.test(message)) {
-              return message.replace(shortRe, ARABIC_GREETING);
-            }
-            return ARABIC_GREETING + '\n' + message;
-          }
-
-          function saveChatIntent(message) {
-            try {
-              var data = { intent: 'whatsapp_redirect', message: message || '', pageUrl: window.location.href, pageTitle: document.title, timestamp: new Date().toISOString() };
-              localStorage.setItem(STORAGE_INTENT_KEY, JSON.stringify(data));
-              var history = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || '[]');
-              history.push(data);
-              if (history.length > 50) history = history.slice(-50);
-              localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(history));
-            } catch (e) {}
-          }
-
-          function extractMessageFromHref(href) {
-            try { var url = new URL(href, window.location.origin); return decodeURIComponent(url.searchParams.get('text') || ''); }
-            catch (e) { return ''; }
-          }
-
-          function buildWhatsAppUrlWithGreeting(href) {
-            try {
-              var url = new URL(href, window.location.origin);
-              var phone = url.pathname.replace(/^\//, '');
-              return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(ARABIC_GREETING);
-            } catch (e) { return href; }
-          }
-
-          function isWhatsAppLink(a) {
-            var h = (a.getAttribute('href') || '').toLowerCase();
-            return h.indexOf('wa.me') !== -1 || h.indexOf('whatsapp.com') !== -1 || h.indexOf('api.whatsapp') !== -1;
-          }
-
-          // Intercept WhatsApp <a> links on Arabic pages:
-          // Redirect with the Arabic greeting as the message, no confirm dialog.
-          document.addEventListener('click', function(e) {
-            var el = e.target;
-            while (el && el !== document) {
-              if (el.id === 'whatsapp-float-btn') return; // Handled by WhatsAppFloat
-              if (el.tagName === 'A' && isWhatsAppLink(el)) {
-                e.preventDefault(); e.stopPropagation();
-                var orig = el.getAttribute('href') || '';
-                saveChatIntent(ARABIC_GREETING);
-                var nu = buildWhatsAppUrlWithGreeting(orig);
-                window.open(nu, '_blank', 'noopener,noreferrer');
-                return;
-              }
-              el = el.parentElement;
-            }
-          });
-        })();
-      </script>
-    )}
-
+    {/* Unified client-side dataLayer & GA4 WhatsApp conversion tracker */}
+    <script>
+      import { initWhatsAppTracker } from '../lib/analytics';
+      initWhatsAppTracker();
+    </script>
   </body>
 </html>

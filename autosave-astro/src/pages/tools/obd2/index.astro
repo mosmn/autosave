@@ -1,9 +1,10 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import OBDCodeLookupWidget from '../../../components/tools/OBDCodeLookupWidget.astro';
+import ToolWhatsAppBanner from '../../../components/tools/ToolWhatsAppBanner.astro';
 import FreonSchema from '../../../components/tools/FreonSchema.astro';
 import { getAllOBDCodes } from '../../../data/obd-codes';
-import { WHATSAPP_NUMBER } from '../../../lib/whatsapp';
+import { getWhatsAppComposeUrl, prependArabicGreeting } from '../../../lib/whatsapp';
 
 const lang = 'ar' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
@@ -11,7 +12,7 @@ const allCodes = getAllOBDCodes();
 
 const title = 'دليل ومترجم أكواد أعطال تكييف السيارة OBD-II | اوتو سيف الرياض';
 const description =
-  'فسر رموز وأكواد كمبيوتر مكيف السيارة (B-Codes و P-Codes): كود B1421 تويوتا، حساس الفريون P0532، بوابات التكييف B1441، وتعرف على الأكواد الطبيعية في الظل قبل دفع تكاليف فحص غير ضرورية.';
+  'فسر أكواد أعطال مكيف السيارة OBD-II (مثل B1421 وP0532 وB1441) وتعرف على الأكواد الطبيعية في الظل وخطوات الفحص وتكلفة الإصلاح في الرياض.';
 const keywords = [
   'اكواد اعطال مكيف السيارة',
   'كود B1421 تويوتا',
@@ -158,7 +159,9 @@ const faqs = [
           </div>
 
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%2C%20%D9%82%D9%85%D8%AA%20%D8%A8%D8%A7%D9%84%D9%81%D8%AD%D8%B5%20%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%20%D9%84%D9%85%D9%83%D9%8A%D9%81%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%86%D9%8A%20%D8%A3%D9%88%D8%AA%D9%88%20%D8%B3%D9%8A%D9%81.`}
+            href={getWhatsAppComposeUrl(
+              prependArabicGreeting('قمت بالفحص الذاتي لمكيف سيارتي وأرغب بمساعدة فني أوتو سيف.'),
+            )}
             target="_blank"
             rel="noopener noreferrer"
             class="shrink-0 inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
@@ -199,6 +202,15 @@ const faqs = [
           </details>
         ))}
       </div>
+      <ToolWhatsAppBanner
+        lang={lang}
+        class="mt-10"
+        badge="فحص كمبيوتر التكييف بالرياض"
+        heading="هل ظهر لك كود عطل وتريد التأكد قبل تغيير أي قطعة؟"
+        description="تواصل مع مهندسي أوتو سيف بالرياض لفحص كمبيوتر التكييف وقراءة القيم الحية للحساسات بدقة وتجنب الصيانة غير الضرورية."
+        buttonLabel="احجز فحص كمبيوتر عبر واتساب"
+        whatsappMessage="أرغب بحجز موعد فحص كمبيوتر مكيف السيارة وتفسير أكواد OBD-II في مركز أوتو سيف بالرياض."
+      />
     </div>
   </section>
 </PageLayout>
