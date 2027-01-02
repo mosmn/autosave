@@ -1,0 +1,91 @@
+---
+import type { Language } from '../../lib/i18n';
+import { getPricingData } from '../../data/pricing';
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const { breakdownTable } = getPricingData(lang);
+---
+
+<section class="py-16 lg:py-24 bg-secondary/40" id="fee-breakdown">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12" data-animate="fade-in-up">
+      <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">
+        {breakdownTable.eyebrow}
+      </span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight font-display sm:text-4xl">
+        {breakdownTable.title}
+      </h2>
+      <p class="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
+        {breakdownTable.description}
+      </p>
+    </div>
+
+    {/* Desktop / Tablet semantic table */}
+    <div class="hidden md:block overflow-x-auto max-w-5xl mx-auto" data-animate="fade-in-up">
+      <table class="w-full border-collapse rounded-xl overflow-hidden shadow-sm border border-border">
+        <thead>
+          <tr class="bg-foreground text-card">
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">
+              {breakdownTable.columns.item}
+            </th>
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">
+              {breakdownTable.columns.pricingBasis}
+            </th>
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">
+              {breakdownTable.columns.dropOff}
+            </th>
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">
+              {breakdownTable.columns.pickup}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          {breakdownTable.rows.map((row, i) => (
+            <tr class:list={['transition hover:bg-secondary/60', i % 2 === 0 ? 'bg-card' : 'bg-secondary/20']}>
+              <th scope="row" class="px-6 py-4 text-start align-top">
+                <span class="font-semibold text-sm text-foreground">{row.item}</span>
+              </th>
+              <td class="px-6 py-4 text-sm text-muted-foreground align-top leading-relaxed">
+                {row.pricingBasis}
+              </td>
+              <td class="px-6 py-4 text-sm font-semibold text-primary align-top">
+                {row.dropOff}
+              </td>
+              <td class="px-6 py-4 text-sm font-semibold text-foreground align-top">
+                {row.pickup}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    {/* Mobile stacked cards */}
+    <div class="md:hidden space-y-4 max-w-xl mx-auto" data-animate="fade-in-up">
+      {breakdownTable.rows.map((row) => (
+        <article class="rounded-xl border border-border bg-card p-5 shadow-sm">
+          <h3 class="text-base font-bold font-display text-foreground">{row.item}</h3>
+          <p class="mt-2 text-xs text-muted-foreground leading-relaxed">{row.pricingBasis}</p>
+          <dl class="mt-4 grid grid-cols-1 gap-3 border-t border-border pt-4">
+            <div class="flex flex-col gap-0.5 rounded-lg bg-primary/5 p-3 border border-primary/15">
+              <dt class="text-xs font-medium text-muted-foreground">{breakdownTable.columns.dropOff}</dt>
+              <dd class="text-sm font-semibold text-primary">{row.dropOff}</dd>
+            </div>
+            <div class="flex flex-col gap-0.5 rounded-lg bg-secondary/40 p-3 border border-border">
+              <dt class="text-xs font-medium text-muted-foreground">{breakdownTable.columns.pickup}</dt>
+              <dd class="text-sm font-semibold text-foreground">{row.pickup}</dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+
+    <p class="mt-6 text-center text-xs text-muted-foreground max-w-2xl mx-auto">
+      {breakdownTable.footnote}
+    </p>
+  </div>
+</section>
