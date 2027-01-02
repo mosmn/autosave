@@ -173,6 +173,9 @@ const noindexThinCity = shouldNoindexThinContent({
     description={redactMoney(isAr ? city.introAr : city.introEn)}
     lang={lang}
     breadcrumbs={breadcrumbs}
+    whatsappMessage={whatsappMessage}
+    secondaryCtaLabel={isAr ? `تصفح خدمات ${cityName}` : `Explore ${cityName} Services`}
+    secondaryCtaHref="#city-services"
   />
 
   {/* City intro & climate info */}
@@ -216,7 +219,7 @@ const noindexThinCity = shouldNoindexThinContent({
   </section>
 
   {/* Services grid */}
-  <div class="bg-secondary/40">
+  <div id="city-services" class="bg-secondary/40">
     <ServiceList
       lang={lang}
       title={isAr
