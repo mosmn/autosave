@@ -197,3 +197,43 @@ export function calculateRepairCost(
     installmentMax,
   };
 }
+
+export interface LocalizedVehicleTier {
+  id: VehicleTierId;
+  name: string;
+  examples: string;
+}
+
+export interface LocalizedServiceJob {
+  id: string;
+  name: string;
+  durationHours: string;
+  warranty: string;
+  baseLaborSar: number;
+  partsPricing: ServiceJob['partsPricing'];
+}
+
+export interface LocalizedRepairPricingData {
+  vehicleTiers: LocalizedVehicleTier[];
+  serviceJobs: LocalizedServiceJob[];
+}
+
+export function getLocalizedRepairPricing(lang: 'ar' | 'en'): LocalizedRepairPricingData {
+  const isAr = lang === 'ar';
+
+  return {
+    vehicleTiers: vehicleTiers.map((tier) => ({
+      id: tier.id,
+      name: isAr ? tier.nameAr : tier.nameEn,
+      examples: isAr ? tier.examplesAr : tier.examplesEn,
+    })),
+    serviceJobs: serviceJobs.map((job) => ({
+      id: job.id,
+      name: isAr ? job.nameAr : job.nameEn,
+      durationHours: isAr ? job.durationHoursAr : job.durationHoursEn,
+      warranty: isAr ? job.warrantyAr : job.warrantyEn,
+      baseLaborSar: job.baseLaborSar,
+      partsPricing: job.partsPricing,
+    })),
+  };
+}
