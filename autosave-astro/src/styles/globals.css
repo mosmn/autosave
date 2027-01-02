@@ -134,7 +134,11 @@ html[lang='en'] {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(201, 162, 39, 0.06), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(184, 115, 51, 0.05), transparent 45%),
+    radial-gradient(rgba(240, 235, 224, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
   pointer-events: none;
   z-index: 1;
 }
@@ -290,29 +294,32 @@ details .faq-answer-inner {
    WhatsApp Sticky Bar & Desktop Pill
    ═════════════════════════════════ */
 @keyframes whatsappPulse {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(17, 122, 63, 0.4);
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
   }
-  50% {
-    box-shadow: 0 0 0 12px rgba(17, 122, 63, 0);
+  70%, 100% {
+    transform: scale(1.09, 1.45);
+    opacity: 0;
   }
 }
 
 @media (min-width: 768px) {
-  .whatsapp-pulse {
-    animation: whatsappPulse 2.5s ease-in-out infinite;
+  .whatsapp-pulse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background-color: #117A3F;
+    pointer-events: none;
+    z-index: -1;
+    animation: whatsappPulse 2.5s ease-out infinite;
   }
 }
 
 @media (max-width: 767px) {
   html {
     scroll-padding-bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .whatsapp-pulse {
-    animation: none;
   }
 }
 
@@ -448,24 +455,6 @@ details[data-mobile-submenu][open] .mobile-submenu-panel-inner {
 /* ════════════════════════════════════════
   workshop image screen slider
   ════════════════════════════════════════ */
-@keyframes installmentSlideFrame {
-  0% {
-    opacity: 0;
-    transform: scale(1.08) translateX(1.5%);
-  }
-  8% {
-    opacity: 1;
-  }
-  72% {
-    opacity: 1;
-    transform: scale(1) translateX(0);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(0.98) translateX(-1.5%);
-  }
-}
-
 .installment-slider-screen {
   --slide-duration: 2s;
   position: relative;
@@ -488,23 +477,61 @@ details[data-mobile-submenu][open] .mobile-submenu-panel-inner {
   inset: 0;
   margin: 0;
   opacity: 0;
-  animation-name: installmentSlideFrame;
-  animation-duration: calc(var(--slide-count) * var(--slide-duration));
-  animation-delay: calc(var(--slide-index) * var(--slide-duration));
-  animation-iteration-count: infinite;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.06) translateX(1.5%);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.6s;
+}
+
+.installment-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
+  transform: scale(1) translateX(0);
   will-change: transform, opacity;
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.installment-slide.is-leaving {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  z-index: 0;
+  transform: scale(0.98) translateX(-1.5%);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.6s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .installment-slide {
+  .installment-slide,
+  .installment-slide.is-active,
+  .installment-slide.is-leaving {
     animation: none;
+    transition: none;
+    will-change: auto;
   }
   .installment-slide:first-child {
     opacity: 1;
+    visibility: visible;
     transform: none;
   }
+  .whatsapp-pulse,
+  .whatsapp-pulse::before,
+  .whatsapp-entrance,
   .hero-animate {
     animation: none;
+  }
+  .whatsapp-pulse::before {
+    opacity: 0;
   }
 }
