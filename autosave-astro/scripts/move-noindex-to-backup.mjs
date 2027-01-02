@@ -161,9 +161,10 @@ async function main() {
     const relativePath = path.relative(distDir, filePath);
     const route = routeFromRelativeHtmlPath(relativePath);
 
-    // Keep /car-ac/* pages live as HTTP 200 with noindex, follow so users never hit 404s
-    // while Google drops them from the index and removes them from sitemaps.
-    if (route.startsWith('/car-ac/') || route.startsWith('/en/car-ac/')) {
+    // Keep 404.html and /car-ac/* pages live with noindex, follow so 404s return real
+    // HTTP 404 responses and /car-ac/* users never hit 404s while Google drops them
+    // from the index and they are removed from sitemaps.
+    if (route === '/404/' || route.startsWith('/car-ac/') || route.startsWith('/en/car-ac/')) {
       removedRoutes.add(route);
       continue;
     }
@@ -183,12 +184,15 @@ async function main() {
     });
   }
 
+  if (removedRoutes.size > 0) {
+    await cleanSitemaps(removedRoutes);
+  }
+
   if (moved.length === 0) {
-    console.log('[noindex-cleanup] no noindex pages found.');
+    console.log('[noindex-cleanup] no noindex pages moved.');
     return;
   }
 
-  await cleanSitemaps(removedRoutes);
   await pruneEmptyDirectories(distDir);
 
   const manifest = {
