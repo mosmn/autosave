@@ -7,7 +7,7 @@ const __dirname = path.dirname(__filename);
 const projectRoot = path.resolve(__dirname, '..');
 const distDir = path.join(projectRoot, 'dist');
 
-const MAX_HEADER_BYTES = 8 * 1024; // 8 KB uncompressed cap
+const MAX_HEADER_BYTES = 10 * 1024; // 10 KB uncompressed cap (includes static top-bar WhatsApp CTA)
 const MAX_HEADER_ELEMENTS = 50; // 50 DOM elements cap
 
 const EMPTY_CONTAINER_IDS = [

@@ -1,4 +1,9 @@
 import { getLocalizedPath, type Language } from './i18n';
+import {
+  getGeneralContactWhatsAppUrl,
+  WHATSAPP_DISPLAY_NUMBER,
+  WHATSAPP_NUMBER,
+} from './whatsapp';
 
 export type DesktopMenuKey = 'services' | 'cars' | 'tools';
 
@@ -14,6 +19,7 @@ export type HeaderIconKey =
   | 'tools'
   | 'car'
   | 'globe'
+  | 'phone'
   | 'menuOpen'
   | 'menuClose';
 
@@ -44,9 +50,15 @@ export const HEADER_ICON_PATHS: Record<HeaderIconKey, readonly string[]> = {
   globe: [
     'M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418',
   ],
+  phone: [
+    'M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z',
+  ],
   menuOpen: ['M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5'],
   menuClose: ['M6 18 18 6M6 6l12 12'],
 };
+
+const WHATSAPP_ICON_PATH =
+  'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z';
 
 interface FeaturedServiceItem {
   slug: string;
@@ -171,7 +183,10 @@ interface HeaderMenuLocaleData {
     items: readonly ToolMenuItem[];
   };
   contactLabel: string;
-  quoteButton: string;
+  whatsappButton: string;
+  whatsappAriaLabel: string;
+  callButton: string;
+  callAriaLabel: string;
   toggleLabel: string;
 }
 
@@ -244,7 +259,10 @@ const HEADER_MENU_DATA: Record<Language, HeaderMenuLocaleData> = {
       ],
     },
     contactLabel: 'تواصل معنا',
-    quoteButton: 'اطلب عرض سعر',
+    whatsappButton: 'احجز عبر واتساب',
+    whatsappAriaLabel: 'احجز أو استفسر مباشرة عبر واتساب',
+    callButton: 'اتصل الآن',
+    callAriaLabel: 'اتصل بورشة اوتو سيف على الرقم +966 53 713 3080',
     toggleLabel: 'English',
   },
   en: {
@@ -315,7 +333,10 @@ const HEADER_MENU_DATA: Record<Language, HeaderMenuLocaleData> = {
       ],
     },
     contactLabel: 'Contact Us',
-    quoteButton: 'Get a Quote',
+    whatsappButton: 'Book on WhatsApp',
+    whatsappAriaLabel: 'Book or inquire directly on WhatsApp',
+    callButton: 'Call Now',
+    callAriaLabel: 'Call Auto Save workshop at +966 53 713 3080',
     toggleLabel: 'العربية',
   },
 };
@@ -409,7 +430,10 @@ export function renderMobileMenu(lang: Language, toggleHref: string): string {
   const freonHref = getLocalizedPath('/tools/freon-capacity', lang);
   const toolsHref = getLocalizedPath('/tools', lang);
   const contactHref = getLocalizedPath('/contact', lang);
+  const whatsappHref = escapeAttr(getGeneralContactWhatsAppUrl(lang));
+  const phoneHref = `tel:+${WHATSAPP_NUMBER}`;
   const safeToggleHref = escapeAttr(toggleHref);
+  const whatsappIconSvg = `<svg class="size-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="${WHATSAPP_ICON_PATH}" /></svg>`;
 
   const chevronDown = renderIcon(
     'chevronDown',
@@ -443,5 +467,5 @@ export function renderMobileMenu(lang: Language, toggleHref: string): string {
     })
     .join('');
 
-  return `<div class="border-t border-border/80 bg-background/98 backdrop-blur-2xl"><nav class="container mx-auto flex max-h-[calc(100dvh-5rem)] flex-col gap-1.5 overflow-y-auto overscroll-y-contain px-4 py-5"><details class="group rounded-xl border border-border/80 bg-secondary/25 p-3" data-mobile-submenu><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 text-sm font-semibold text-foreground"><span class="flex items-center gap-2">${renderIcon('overhaul', 'size-4 text-primary', '2')}<span>${data.servicesMenu.trigger}</span></span>${chevronDown}</summary><div class="mobile-submenu-panel"><div class="mobile-submenu-panel-inner mt-2 border-t border-border/60 pt-3 space-y-2"><div class="grid gap-1.5">${mobileServiceLinks}</div><div class="pt-2 border-t border-border/40 flex items-center justify-between text-xs"><a href="${riyadhHref}" class="font-medium text-muted-foreground hover:text-primary transition-colors">${data.servicesMenu.riyadhLinkLabel}</a><a href="${pricingHref}" class="font-semibold text-primary hover:underline">${data.servicesMenu.pricingLinkLabel} →</a></div></div></div></details><details class="group rounded-xl border border-border/80 bg-secondary/25 p-3" data-mobile-submenu><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 text-sm font-semibold text-foreground"><span class="flex items-center gap-2">${renderIcon('car', 'size-4 text-primary', '2')}<span>${data.carsMenu.trigger}</span></span>${chevronDown}</summary><div class="mobile-submenu-panel"><div class="mobile-submenu-panel-inner mt-2 border-t border-border/60 pt-3 space-y-2"><div class="grid grid-cols-2 gap-1.5">${mobileBrandLinks}</div><div class="pt-2 border-t border-border/40 text-center"><a href="${freonHref}" class="text-xs font-semibold text-primary hover:underline">${data.carsMenu.viewAllBrandsLabel} →</a></div></div></div></details><details class="group rounded-xl border border-border/80 bg-secondary/25 p-3" data-mobile-submenu><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 text-sm font-semibold text-foreground"><span class="flex items-center gap-2">${renderIcon('tools', 'size-4 text-primary', '2')}<span>${data.toolsMenu.trigger}</span><span class="rounded-full bg-primary/15 px-1.5 py-0.2 text-[9px] font-bold text-primary">${data.toolsMenu.badge}</span></span>${chevronDown}</summary><div class="mobile-submenu-panel"><div class="mobile-submenu-panel-inner mt-2 border-t border-border/60 pt-3 space-y-1.5">${mobileToolLinks}<div class="pt-2 border-t border-border/40 text-center"><a href="${toolsHref}" class="text-xs font-semibold text-primary hover:underline">${data.toolsMenu.viewAllToolsLabel} →</a></div></div></div></details><div class="mt-2 space-y-1">${mobileDirectLinks}<a href="${contactHref}" class="flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground transition-colors">${data.contactLabel}</a></div><div class="mt-4 pt-4 border-t border-border/80 flex flex-col gap-2.5"><a href="${contactHref}" class="inline-flex items-center justify-center rounded-xl gold-gradient gold-shimmer px-4 py-3 text-sm font-semibold text-white shadow-md">${data.quoteButton}</a><a href="${safeToggleHref}" class="inline-flex items-center justify-center gap-2 rounded-xl border border-border/80 bg-card py-2.5 text-xs font-semibold text-foreground/80 hover:bg-secondary transition-colors">${renderIcon('globe', 'size-4 text-muted-foreground', '2')}<span>${data.toggleLabel}</span></a></div></nav></div>`;
+  return `<div class="border-t border-border/80 bg-background/98 backdrop-blur-2xl"><nav class="container mx-auto flex max-h-[calc(100dvh-5rem)] flex-col gap-1.5 overflow-y-auto overscroll-y-contain px-4 py-5"><details class="group rounded-xl border border-border/80 bg-secondary/25 p-3" data-mobile-submenu><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 text-sm font-semibold text-foreground"><span class="flex items-center gap-2">${renderIcon('overhaul', 'size-4 text-primary', '2')}<span>${data.servicesMenu.trigger}</span></span>${chevronDown}</summary><div class="mobile-submenu-panel"><div class="mobile-submenu-panel-inner mt-2 border-t border-border/60 pt-3 space-y-2"><div class="grid gap-1.5">${mobileServiceLinks}</div><div class="pt-2 border-t border-border/40 flex items-center justify-between text-xs"><a href="${riyadhHref}" class="font-medium text-muted-foreground hover:text-primary transition-colors">${data.servicesMenu.riyadhLinkLabel}</a><a href="${pricingHref}" class="font-semibold text-primary hover:underline">${data.servicesMenu.pricingLinkLabel} →</a></div></div></div></details><details class="group rounded-xl border border-border/80 bg-secondary/25 p-3" data-mobile-submenu><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 text-sm font-semibold text-foreground"><span class="flex items-center gap-2">${renderIcon('car', 'size-4 text-primary', '2')}<span>${data.carsMenu.trigger}</span></span>${chevronDown}</summary><div class="mobile-submenu-panel"><div class="mobile-submenu-panel-inner mt-2 border-t border-border/60 pt-3 space-y-2"><div class="grid grid-cols-2 gap-1.5">${mobileBrandLinks}</div><div class="pt-2 border-t border-border/40 text-center"><a href="${freonHref}" class="text-xs font-semibold text-primary hover:underline">${data.carsMenu.viewAllBrandsLabel} →</a></div></div></div></details><details class="group rounded-xl border border-border/80 bg-secondary/25 p-3" data-mobile-submenu><summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 text-sm font-semibold text-foreground"><span class="flex items-center gap-2">${renderIcon('tools', 'size-4 text-primary', '2')}<span>${data.toolsMenu.trigger}</span><span class="rounded-full bg-primary/15 px-1.5 py-0.2 text-[9px] font-bold text-primary">${data.toolsMenu.badge}</span></span>${chevronDown}</summary><div class="mobile-submenu-panel"><div class="mobile-submenu-panel-inner mt-2 border-t border-border/60 pt-3 space-y-1.5">${mobileToolLinks}<div class="pt-2 border-t border-border/40 text-center"><a href="${toolsHref}" class="text-xs font-semibold text-primary hover:underline">${data.toolsMenu.viewAllToolsLabel} →</a></div></div></div></details><div class="mt-2 space-y-1">${mobileDirectLinks}<a href="${contactHref}" class="flex min-h-11 items-center rounded-xl px-4 text-sm font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground transition-colors">${data.contactLabel}</a></div><div class="mt-4 pt-4 border-t border-border/80 flex flex-col gap-2.5"><a href="${whatsappHref}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(data.whatsappAriaLabel)}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] px-4 py-3 text-sm font-semibold text-white shadow-md shadow-[#25D366]/20 transition-colors">${whatsappIconSvg}<span>${data.whatsappButton}</span></a><a href="${phoneHref}" aria-label="${escapeAttr(data.callAriaLabel)}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-primary/40 bg-primary/5 px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-primary/10 transition-colors">${renderIcon('phone', 'size-4 shrink-0 text-primary', '2')}<span>${data.callButton}:</span><span dir="ltr">${WHATSAPP_DISPLAY_NUMBER}</span></a><a href="${safeToggleHref}" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border/80 bg-card py-2.5 text-xs font-semibold text-foreground/80 hover:bg-secondary transition-colors">${renderIcon('globe', 'size-4 text-muted-foreground', '2')}<span>${data.toggleLabel}</span></a></div></nav></div>`;
 }
