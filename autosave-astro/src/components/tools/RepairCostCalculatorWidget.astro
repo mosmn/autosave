@@ -147,7 +147,7 @@ const isAr = lang === 'ar';
 
       <div class="flex items-center gap-2">
         <span id="price-warranty-badge" class="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-3.5 py-1 text-xs font-bold">
-          {isAr ? 'ضمان 6 أشهر' : '6-Month Warranty'}
+          {isAr ? 'ضمان 6 أشهر' : '6 Months Warranty'}
         </span>
       </div>
     </div>
@@ -229,7 +229,8 @@ const isAr = lang === 'ar';
 <script>
   function initCostCalculator() {
     const root = document.getElementById('repair-cost-widget');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';

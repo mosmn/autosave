@@ -2,6 +2,7 @@
 import type { Language } from '../../lib/i18n';
 import ComingSoonLink from '../ComingSoonLink.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
+import { getTabbyUrl, getTamaraUrl } from '../../lib/payments';
 
 interface Props {
   content: {
@@ -26,6 +27,8 @@ const { content, lang } = Astro.props;
 const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
+const tabbyUrl = getTabbyUrl(lang);
+const tamaraUrl = getTamaraUrl(lang);
 
 function getPlanCtaUrl(planName: string): string {
   const name = planName.toLowerCase();
@@ -90,7 +93,7 @@ function getPlanCtaUrl(planName: string): string {
             </p>
             <div class="flex flex-wrap items-center gap-2">
               <a
-                href="https://tabby.ai/ar-AE"
+                href={tabbyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={lang === 'ar' ? 'الدفع عبر تابي' : 'Pay with Tabby'}
@@ -99,7 +102,7 @@ function getPlanCtaUrl(planName: string): string {
                 <img src="/images/tabby.png" alt={lang === 'ar' ? 'شعار تابي' : 'Tabby payment logo'} width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
               </a>
               <a
-                href="https://tamara.co/ar-sa"
+                href={tamaraUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={lang === 'ar' ? 'الدفع عبر تمارا' : 'Pay with Tamara'}
