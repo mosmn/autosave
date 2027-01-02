@@ -26,7 +26,7 @@
   --destructive-foreground: #c0392b;
   --border: #e0d8c8;
   --input: #e0d8c8;
-  --ring: #c9a227;
+  --ring: #8b6914;
   --chart-1: #c9a227;
   --chart-2: #b87333;
   --chart-3: #8b6914;
@@ -120,6 +120,55 @@ html[lang='en'] {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+    --tw-ring-shadow: 0 0 0 2px var(--background);
+    box-shadow: 0 0 0 2px var(--background);
+  }
+  @media (forced-colors: active) {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+      --tw-ring-shadow: 0 0 #0000;
+      box-shadow: none;
+    }
+  }
+}
+
+/* Shared dual-color focus indicator for custom radio cards (WCAG C15, C40, C45, G195) */
+.radio-card-focus:has(input:focus-visible) {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  --tw-ring-shadow: 0 0 0 2px var(--background);
+  box-shadow: 0 0 0 2px var(--background);
+}
+
+@supports not selector(:has(*)) {
+  .radio-card-focus:focus-within {
+    outline: 2px solid var(--foreground);
+    outline-offset: 2px;
+    --tw-ring-shadow: 0 0 0 2px var(--background);
+    box-shadow: 0 0 0 2px var(--background);
+  }
+}
+
+@media (forced-colors: active) {
+  .radio-card-focus:has(input:focus-visible) {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+    --tw-ring-shadow: 0 0 #0000;
+    box-shadow: none;
+  }
+
+  @supports not selector(:has(*)) {
+    .radio-card-focus:focus-within {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+      --tw-ring-shadow: 0 0 #0000;
+      box-shadow: none;
+    }
   }
 }
 
