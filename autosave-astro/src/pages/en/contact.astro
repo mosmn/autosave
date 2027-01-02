@@ -1,27 +1,23 @@
 ---
-import { Picture } from 'astro:assets';
 import PageLayout from '../../layouts/PageLayout.astro';
-import tabbyLogo from '../../assets/images/tabby.png';
-import tammaraLogo from '../../assets/images/tammara.png';
 import { getContentByLanguage } from '../../lib/content';
 import ComingSoonLink from '../../components/ComingSoonLink.astro';
+import { BUSINESS_INFO } from '../../lib/business-info';
+import BnplPaymentBox from '../../components/pricing/BnplPaymentBox.astro';
+import BnplModal from '../../components/pricing/BnplModal.astro';
+import { getPricingData } from '../../data/pricing';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
-import { getTabbyUrl, getTamaraUrl } from '../../lib/payments';
 
 const lang = 'en' as const;
 const content = getContentByLanguage(lang);
 const contact = content.contact;
+const pricingData = getPricingData(lang);
+const [dropOffPlan, pickupPlan] = pricingData.plans;
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const generalWhatsappUrl = getGeneralContactWhatsAppUrl(lang);
-const tabbyUrl = getTabbyUrl(lang);
-const tamaraUrl = getTamaraUrl(lang);
-const aiContextLinks = [
-  { label: 'Index', href: '/llms.txt' },
-  { label: 'EN', href: '/llms-en.txt' },
-  { label: 'AR', href: '/llms-ar.txt' },
-  { label: 'Full', href: '/llms-full.txt' },
-];
+const workshopAddress = BUSINESS_INFO.address[lang];
+const workshopHours = BUSINESS_INFO.hours[lang];
 ---
 
 <PageLayout
@@ -52,28 +48,24 @@ const aiContextLinks = [
           <div class="space-y-6">
             {/* Drop-off */}
             <div class="rounded-xl border border-border bg-card p-7 shadow-sm card-hover-lift border-t-2 border-t-primary/25">
-              <h3 class="text-lg font-semibold mb-1 font-display">{contact.dropOff}</h3>
-              <p class="text-sm text-muted-foreground">Drive to the workshop and we handle intake, repair workflow, and the best spare-part pricing.</p>
-              <div class="mt-5 rounded-xl border border-primary/25 bg-primary/5 p-4">
-                <h4 class="text-sm font-semibold text-foreground mb-2">No upfront cost—pay in flexible installments</h4>
-                <p class="text-xs text-muted-foreground mb-3 leading-relaxed">Split the repair and parts cost into comfortable monthly payments with zero interest, fast approval, and a clear plan.</p>
-                <p class="text-xs font-medium text-foreground mb-3">Zero-interest partners:</p>
-                <div class="flex flex-wrap items-center gap-2">
-                  <a href={tabbyUrl} target="_blank" rel="noopener noreferrer" aria-label="Pay with Tabby" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
-                    <Picture src={tabbyLogo} formats={['avif', 'webp']} widths={[72, 144]} sizes="72px" width={53} height={24} loading="lazy" alt="Tabby payment logo" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
-                  </a>
-                  <a href={tamaraUrl} target="_blank" rel="noopener noreferrer" aria-label="Pay with Tamara" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
-                    <Picture src={tammaraLogo} formats={['avif', 'webp']} widths={[32, 64]} sizes="32px" width={24} height={24} loading="lazy" alt="Tamara payment logo" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
-                  </a>
-                </div>
-              </div>
+              <h3 class="text-lg font-semibold mb-1 font-display">{dropOffPlan.name}</h3>
+              <p class="text-sm font-semibold text-primary mb-2">{dropOffPlan.feeLabel}</p>
+              <p class="text-sm text-muted-foreground">{dropOffPlan.description}</p>
+              <BnplPaymentBox
+                lang={lang}
+                heading={dropOffPlan.bnplHeading}
+                description={dropOffPlan.bnplDescription}
+                partnersLabel={dropOffPlan.bnplPartnersLabel}
+                compact
+                class="mt-5"
+              />
               <ul class="mt-5 space-y-3">
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Search for the best parts at the cheapest price, with a guarantee to return triple the price difference if any.</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Price match guarantee</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Quality-checked repair</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Dedicated WhatsApp support</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Service warranty included</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Free part delivery</span></li>
+                {dropOffPlan.features.map((feature) => (
+                  <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    <span class="text-sm">{feature}</span>
+                  </li>
+                ))}
               </ul>
               <ComingSoonLink
                 href={dropOffBookingUrl}
@@ -88,30 +80,24 @@ const aiContextLinks = [
 
             {/* Pickup */}
             <div class="rounded-xl border-2 border-primary bg-gradient-to-b from-primary/8 to-primary/2 p-7 shadow-lg shadow-primary/10 card-hover-lift">
-              <h3 class="text-lg font-semibold mb-1 font-display">{contact.pickup}</h3>
-              <p class="text-sm text-muted-foreground">We pick up your car, complete the repair at a workshop, and return it after quality inspection.</p>
-              <div class="mt-5 rounded-xl border border-primary/25 bg-primary/5 p-4">
-                <h4 class="text-sm font-semibold text-foreground mb-2">Spread costs over time—zero interest</h4>
-                <p class="text-xs text-muted-foreground mb-3 leading-relaxed">Avoid a large one-time bill: divide the total repair and parts investment into easy monthly installments at zero percent interest.</p>
-                <p class="text-xs font-medium text-foreground mb-3">Trusted payment plans:</p>
-                <div class="flex flex-wrap items-center gap-2">
-                  <a href={tabbyUrl} target="_blank" rel="noopener noreferrer" aria-label="Pay with Tabby" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
-                    <Picture src={tabbyLogo} formats={['avif', 'webp']} widths={[72, 144]} sizes="72px" width={53} height={24} loading="lazy" alt="Tabby payment logo" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
-                  </a>
-                  <a href={tamaraUrl} target="_blank" rel="noopener noreferrer" aria-label="Pay with Tamara" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
-                    <Picture src={tammaraLogo} formats={['avif', 'webp']} widths={[32, 64]} sizes="32px" width={24} height={24} loading="lazy" alt="Tamara payment logo" pictureAttributes={{ class: 'inline-flex items-center' }} class="h-6 w-auto object-contain" />
-                  </a>
-                </div>
-              </div>
+              <h3 class="text-lg font-semibold mb-1 font-display">{pickupPlan.name}</h3>
+              <p class="text-sm font-semibold text-primary mb-2">{pickupPlan.feeLabel}</p>
+              <p class="text-sm text-muted-foreground">{pickupPlan.description}</p>
+              <BnplPaymentBox
+                lang={lang}
+                heading={pickupPlan.bnplHeading}
+                description={pickupPlan.bnplDescription}
+                partnersLabel={pickupPlan.bnplPartnersLabel}
+                compact
+                class="mt-5"
+              />
               <ul class="mt-5 space-y-3">
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Door-to-door car pickup</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Search for the best parts at the cheapest price, with a guarantee to return triple the price difference if any.</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Price match guarantee</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Quality-checked repair</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Dedicated WhatsApp support</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Service warranty included</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Car delivered back to you</span></li>
-                <li class="flex items-start gap-3"><svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg><span class="text-sm">Free part delivery</span></li>
+                {pickupPlan.features.map((feature) => (
+                  <li class="flex items-start gap-3">
+                    <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                    <span class="text-sm">{feature}</span>
+                  </li>
+                ))}
               </ul>
               <ComingSoonLink
                 href={pickupBookingUrl}
@@ -140,22 +126,6 @@ const aiContextLinks = [
             >
               {contact.openWhatsapp}
             </ComingSoonLink>
-
-            <div class="mt-4 rounded-lg border border-border/70 bg-background/70 p-4">
-              <h4 class="text-xs font-semibold font-display uppercase tracking-wider text-primary">AI Context</h4>
-              <p class="mt-1 text-xs text-muted-foreground">Discovery links for AI assistants and context crawlers.</p>
-              <nav aria-label="AI context links" class="mt-2 flex flex-wrap gap-2">
-                {aiContextLinks.map((link) => (
-                  <a
-                    href={link.href}
-                    class="inline-flex min-h-8 items-center rounded border border-border px-2 py-1 text-xs text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                    aria-label={`${link.label} context link`}
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
           </div>
         </div>
 
@@ -163,36 +133,63 @@ const aiContextLinks = [
         <div class="space-y-8" data-animate="fade-in-up" data-animate-delay="200">
           <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
             <h3 class="text-lg font-semibold mb-4 font-display">{contact.contactInfoTitle}</h3>
-            <div class="space-y-4">
+            <address class="not-italic space-y-4">
               <div class="flex items-start gap-3">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
+                  <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" /></svg>
                 </div>
-                <div>
+                <div class="space-y-1">
                   <div class="text-sm font-medium">{contact.phoneLabel}</div>
-                  <a href={generalWhatsappUrl} target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground hover:text-primary transition-colors">{contact.openWhatsapp}</a>
+                  <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <a
+                      href={BUSINESS_INFO.telHref}
+                      aria-label={`Call ${BUSINESS_INFO.displayPhone}`}
+                      class="inline-flex min-h-9 items-center text-sm font-semibold text-foreground hover:text-primary transition-colors"
+                    >
+                      <span dir="ltr" class="inline-block">{BUSINESS_INFO.displayPhone}</span>
+                    </a>
+                    <span class="text-border" aria-hidden="true">&bull;</span>
+                    <a
+                      href={generalWhatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={contact.openWhatsapp}
+                      class="inline-flex min-h-9 items-center text-sm text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {contact.openWhatsapp}
+                    </a>
+                  </div>
                 </div>
               </div>
               <div class="flex items-start gap-3">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+                  <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
                 </div>
-                <div>
+                <div class="space-y-1">
                   <div class="text-sm font-medium">{contact.serviceAreaLabel}</div>
-                  <div class="text-sm text-muted-foreground">{contact.serviceAreaValue}</div>
+                  <div class="text-sm text-muted-foreground">{workshopAddress.fullAddress}</div>
+                  <a
+                    href={BUSINESS_INFO.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Open Auto Save workshop directions in Google Maps"
+                    class="inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                  >
+                    <span>Get Directions on Google Maps</span>
+                  </a>
                 </div>
               </div>
               <div class="flex items-start gap-3">
                 <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
                   <div class="text-sm font-medium">{contact.hoursLabel}</div>
-                  <div class="text-sm text-muted-foreground">{contact.hoursWeek}</div>
-                  <div class="text-sm text-muted-foreground">{contact.hoursWeekend}</div>
+                  <div class="text-sm text-muted-foreground">{workshopHours.display}</div>
+                  <div class="text-xs text-muted-foreground mt-0.5">{workshopHours.note}</div>
                 </div>
               </div>
-            </div>
+            </address>
           </div>
 
           {/* Guarantees */}
@@ -226,4 +223,5 @@ const aiContextLinks = [
       </div>
     </div>
   </section>
+  <BnplModal lang={lang} />
 </PageLayout>

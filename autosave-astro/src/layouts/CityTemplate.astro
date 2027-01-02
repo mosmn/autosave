@@ -10,6 +10,7 @@ import ServiceList from '../components/programmatic/ServiceList.astro';
 import FAQSection from '../components/programmatic/FAQSection.astro';
 import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
+import WorkshopLocationCard from '../components/WorkshopLocationCard.astro';
 import type { City } from '../data/cities';
 import { services } from '../data/services';
 import type { Language } from '../lib/i18n';
@@ -215,6 +216,12 @@ const noindexThinCity = shouldNoindexThinContent({
           </div>
         </div>
       </div>
+
+      {city.slug === 'riyadh' && (
+        <div class="mt-10">
+          <WorkshopLocationCard lang={lang} headingLevel="h3" />
+        </div>
+      )}
     </div>
   </section>
 
