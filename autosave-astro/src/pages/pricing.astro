@@ -1,17 +1,21 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { getContentByLanguage } from '../lib/content';
 import { getLocalizedPath } from '../lib/i18n';
 import ComingSoonLink from '../components/ComingSoonLink.astro';
 import HeroConversionBar from '../components/HeroConversionBar.astro';
 import FAQSchema from '../components/FAQSchema.astro';
+import FeeBreakdownTable from '../components/pricing/FeeBreakdownTable.astro';
+import BnplPaymentBox from '../components/pricing/BnplPaymentBox.astro';
+import BnplModal from '../components/pricing/BnplModal.astro';
+import { getPricingData } from '../data/pricing';
 import { services } from '../data/services';
 import { components as acComponents } from '../data/components';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../lib/whatsapp';
 import { getTabbyUrl, getTamaraUrl } from '../lib/payments';
 
 const lang = 'ar' as const;
-const content = getContentByLanguage(lang);
+const pricingData = getPricingData(lang);
+const [dropOffPlan, pickupPlan] = pricingData.plans;
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
@@ -25,11 +29,11 @@ const pricingFaqs = [
   },
   {
     question: 'هل أسعاركم تشمل القطع وأجرة العمل؟',
-    answer: 'رسوم الخدمة تغطي إدارة سير الخدمة وضبط الجودة. القطع وأجرة الإصلاح يتم توضيحها بشكل منفصل بعد التشخيص.',
+    answer: 'إدارة خدمة التسليم للورشة مجانية مع الضمان، ورسوم الاستلام والإرجاع تُحدد عند الطلب. قطع الغيار تُحتسب بسعر المورد وأجرة الإصلاح يتم توضيحها بشكل منفصل بعد التشخيص.',
   },
   {
-    question: 'كيف تضمنون أفضل سعر لقطع الغيار؟',
-    answer: 'نقارن أسعار قطع الغيار من عدة موردين موثوقين ونختار الأفضل سعراً مع ضمان الجودة. إذا وجدت سعراً أقل، نرد لك الفرق خلال 48 ساعة.',
+    question: pricingData.guarantee.faqQuestion,
+    answer: pricingData.guarantee.faqAnswer,
   },
   {
     question: 'هل يوجد ضمان على الإصلاح؟',
@@ -37,11 +41,11 @@ const pricingFaqs = [
   },
   {
     question: 'ما الفرق بين خدمة التسليم للورشة وخدمة الاستلام والإرجاع؟',
-    answer: 'في خدمة التسليم للورشة تقوم بإيصال سيارتك بنفسك للورشة. في خدمة الاستلام والإرجاع نستلم السيارة من موقعك ونعيدها بعد الانتهاء.',
+    answer: 'في خدمة التسليم للورشة تقوم بإيصال سيارتك بنفسك للورشة وتكون إدارة الخدمة مجانية مع الضمان. في خدمة الاستلام والإرجاع نستلم السيارة من موقعك ونعيدها بعد الانتهاء وتُحدد رسوم اللوجستيات عند الطلب.',
   },
   {
     question: 'هل الأسعار تختلف حسب نوع السيارة؟',
-    answer: 'نعم، تختلف أسعار قطع الغيار حسب ماركة وموديل السيارة. السيارات الفاخرة والأوروبية عادة أغلى من السيارات اليابانية والكورية. رسوم الخدمة ثابتة لبعض السيارات.',
+    answer: 'نعم، تختلف أسعار قطع الغيار حسب ماركة وموديل السيارة. السيارات الفاخرة والأوروبية عادة أغلى من السيارات اليابانية والكورية. إدارة خدمة التسليم للورشة تبقى مجانية مع الضمان.',
   },
 ];
 ---
@@ -84,56 +88,24 @@ const pricingFaqs = [
       <div class="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
         {/* Drop-Off Plan */}
         <div class="rounded-2xl border border-border bg-card p-8 shadow-sm card-hover-lift" data-animate="fade-in-up">
-          <h3 class="text-xl font-bold font-display">خدمة التسليم للورشة</h3>
-          <p class="mt-2 text-sm text-muted-foreground">تُسلم سيارتك للورشة ونحن نتولى الصيانة والخدمات التالية.</p>
-          <p class="mt-6 text-sm font-semibold text-primary">الخدمات التالية مجانية مع الضمان لعملائنا</p>
+          <h3 class="text-xl font-bold font-display">{dropOffPlan.name}</h3>
+          <p class="mt-2 text-sm text-muted-foreground">{dropOffPlan.description}</p>
+          <p class="mt-6 text-sm font-semibold text-primary">{dropOffPlan.feeLabel}</p>
           <ul class="mt-8 space-y-3">
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">بحث عن افضل القطع وارخص سعر مع ضمان ارجاع ثلاث اضعاف الفارق اذا وجد</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">فحص جودة بعد الإصلاح</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">دعم عبر واتساب</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">ضمان على الخدمة</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">توصيل القطع للورشة مجانا</span>
-            </li>
+            {dropOffPlan.features.map((feature) => (
+              <li class="flex items-start gap-3">
+                <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <span class="text-sm">{feature}</span>
+              </li>
+            ))}
           </ul>
-          <div class="mt-7 rounded-xl border border-primary/25 bg-primary/5 p-4">
-            <h4 class="text-sm font-semibold text-foreground mb-2">بدون دفع فوري—قسّط براحتك</h4>
-            <p class="text-xs text-muted-foreground mb-3 leading-relaxed">نظّم ميزانيتك: قسّم كامل تكلفة الإصلاح والقطع على دفعات شهرية بدون فوائد. ادفع فقط ما تحتاج، عندما تحتاج.</p>
-            <p class="text-xs font-medium text-foreground mb-3">شركاء بدون فوائد:</p>
-            <div class="mt-3 flex flex-wrap items-center gap-3">
-              <a
-                href={tabbyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="الدفع عبر تابي"
-                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
-              >
-                <img src="/images/tabby.png" alt="شعار تابي" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-              </a>
-              <a
-                href={tamaraUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="الدفع عبر تمارا"
-                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
-              >
-                <img src="/images/tammara.png" alt="شعار تمارا" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-              </a>
-            </div>
-          </div>
+          <BnplPaymentBox
+            lang={lang}
+            heading={dropOffPlan.bnplHeading}
+            description={dropOffPlan.bnplDescription}
+            partnersLabel={dropOffPlan.bnplPartnersLabel}
+            class="mt-7"
+          />
           <div class="mt-8">
             <ComingSoonLink
               href={dropOffBookingUrl}
@@ -142,72 +114,32 @@ const pricingFaqs = [
               rel="noopener noreferrer"
               class="block w-full rounded-lg border-2 border-primary py-3 text-center text-sm font-semibold text-primary transition hover:bg-primary hover:text-white"
             >
-              احجز التسليم
+              {dropOffPlan.cta}
             </ComingSoonLink>
           </div>
         </div>
 
         {/* Pickup Plan */}
         <div class="relative rounded-2xl border-2 border-primary bg-card p-8 shadow-lg" data-animate="fade-in-up" data-animate-delay="100">
-          <div class="absolute -top-4 start-1/2 -translate-x-1/2 rounded-full gold-gradient px-4 py-1 text-xs font-bold text-white">الأكثر طلبا</div>
-          <h3 class="text-xl font-bold font-display">استلام وإرجاع</h3>
-          <p class="mt-2 text-sm text-muted-foreground">نستلم سيارتك من باب منزلك ونعيدها بعد الإصلاح.</p>
-          <p class="mt-6 text-sm font-semibold text-primary">تفاصيل الرسوم تُحدد عند الطلب</p>
+          <div class="absolute -top-4 inset-x-0 mx-auto w-fit rounded-full gold-gradient px-4 py-1 text-xs font-bold text-white">{pricingData.popular}</div>
+          <h3 class="text-xl font-bold font-display">{pickupPlan.name}</h3>
+          <p class="mt-2 text-sm text-muted-foreground">{pickupPlan.description}</p>
+          <p class="mt-6 text-sm font-semibold text-primary">{pickupPlan.feeLabel}</p>
           <ul class="mt-8 space-y-3">
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">استلام وتسليم من الباب</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">بحث عن افضل القطع وارخص سعر مع ضمان ارجاع ثلاث اضعاف الفارق اذا وجد</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">فحص جودة بعد الإصلاح</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">دعم عبر واتساب</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">ضمان على الخدمة</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">توصيل القطع للورشة مجانا</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">إرجاع السيارة بعد الانتهاء</span>
-            </li>
+            {pickupPlan.features.map((feature) => (
+              <li class="flex items-start gap-3">
+                <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <span class="text-sm">{feature}</span>
+              </li>
+            ))}
           </ul>
-          <div class="mt-7 rounded-xl border border-primary/25 bg-primary/5 p-4">
-            <h4 class="text-sm font-semibold text-foreground mb-2">وزّع التكاليف بدون فوائد</h4>
-            <p class="text-xs text-muted-foreground mb-3 leading-relaxed">لا مفاجآت مالية: قسّم إجمالي استثمار الإصلاح والقطع على دفعات شهرية مريحة بنسبة فائدة صفر. موافقة فورية.</p>
-            <p class="text-xs font-medium text-foreground mb-3">خطط دفع موثوقة:</p>
-            <div class="mt-3 flex flex-wrap items-center gap-3">
-              <a
-                href={tabbyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="الدفع عبر تابي"
-                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
-              >
-                <img src="/images/tabby.png" alt="شعار تابي" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-              </a>
-              <a
-                href={tamaraUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="الدفع عبر تمارا"
-                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
-              >
-                <img src="/images/tammara.png" alt="شعار تمارا" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-              </a>
-            </div>
-          </div>
+          <BnplPaymentBox
+            lang={lang}
+            heading={pickupPlan.bnplHeading}
+            description={pickupPlan.bnplDescription}
+            partnersLabel={pickupPlan.bnplPartnersLabel}
+            class="mt-7"
+          />
           <div class="mt-8">
             <ComingSoonLink
               href={pickupBookingUrl}
@@ -216,17 +148,20 @@ const pricingFaqs = [
               rel="noopener noreferrer"
               class="block w-full rounded-lg gold-gradient gold-shimmer py-3 text-center text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
             >
-              احجز الاستلام
+              {pickupPlan.cta}
             </ComingSoonLink>
           </div>
         </div>
       </div>
-      <p class="mt-8 text-center text-sm text-muted-foreground max-w-2xl mx-auto">* يتم توضيح جميع التفاصيل بعد الفحص الأولي لضمان وضوح نطاق العمل.</p>
+      <p class="mt-8 text-center text-sm text-muted-foreground max-w-2xl mx-auto">{pricingData.note}</p>
     </div>
   </section>
 
+  {/* Parts vs Management Fee Breakdown Table */}
+  <FeeBreakdownTable lang={lang} />
+
   {/* Service Details Table */}
-  <section class="py-20 lg:py-28 bg-secondary/40">
+  <section class="py-20 lg:py-28">
     <div class="container mx-auto px-4">
       <div class="text-center mb-14" data-animate="fade-in-up">
         <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">تفاصيل الخدمات</span>
@@ -326,60 +261,32 @@ const pricingFaqs = [
     <div class="container mx-auto px-4">
       <div class="grid items-center gap-12 lg:grid-cols-2 max-w-5xl mx-auto">
         <div data-animate="fade-in-up">
-          <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">ضمان السعر</span>
-          <h2 class="mt-4 text-3xl font-bold tracking-tight font-display sm:text-4xl">ضمان أفضل سعر لقطع الغيار</h2>
-          <p class="mt-4 text-muted-foreground leading-relaxed">نبحث عن أفضل الأسعار من عدة موردين موثوقين لنفس القطعة. إذا وجدت سعرا أقل لنفس القطعة بنفس الجودة، نرد لك الفرق خلال 48 ساعة.</p>
+          <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">{pricingData.guarantee.eyebrow}</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight font-display sm:text-4xl">{pricingData.guarantee.title}</h2>
+          <p class="mt-4 text-muted-foreground leading-relaxed">{pricingData.guarantee.summary}</p>
           <div class="mt-8 grid grid-cols-2 gap-6">
-            <div class="flex items-center gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-sm font-medium">مقارنة أسعار متعددة</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-sm font-medium">موردون موثوقون</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-sm font-medium">استرداد الفرق</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <svg class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-sm font-medium">شفافية كاملة</span>
-            </div>
+            {pricingData.guarantee.highlights.map((highlight) => (
+              <div class="flex items-center gap-3">
+                <svg class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium">{highlight}</span>
+              </div>
+            ))}
           </div>
         </div>
         <div class="rounded-2xl border border-border bg-card p-8 shadow-sm" data-animate="fade-in-up" data-animate-delay="100">
-          <h3 class="text-lg font-bold font-display mb-6">كيف يعمل ضمان السعر؟</h3>
+          <h3 class="text-lg font-bold font-display mb-6">{pricingData.guarantee.howItWorksTitle}</h3>
           <div class="space-y-6">
-            <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">1</div>
-              <div>
-                <h4 class="font-semibold text-sm">نبحث ونقارن</h4>
-                <p class="mt-1 text-sm text-muted-foreground">نتواصل مع عدة موردين موثوقين لنفس القطعة ونقارن الأسعار.</p>
+            {pricingData.guarantee.steps.map((step) => (
+              <div class="flex gap-4">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">{step.step}</div>
+                <div>
+                  <h4 class="font-semibold text-sm">{step.title}</h4>
+                  <p class="mt-1 text-sm text-muted-foreground">{step.description}</p>
+                </div>
               </div>
-            </div>
-            <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">2</div>
-              <div>
-                <h4 class="font-semibold text-sm">نختار الأفضل</h4>
-                <p class="mt-1 text-sm text-muted-foreground">نختار أفضل سعر مع ضمان جودة القطعة وتوافقها مع سيارتك.</p>
-              </div>
-            </div>
-            <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">3</div>
-              <div>
-                <h4 class="font-semibold text-sm">ضمان الفرق</h4>
-                <p class="mt-1 text-sm text-muted-foreground">إذا وجدت نفس القطعة بسعر أقل، نرد لك الفرق خلال 48 ساعة.</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -434,4 +341,5 @@ const pricingFaqs = [
 
   {/* JSON-LD */}
   <FAQSchema items={pricingFaqs} />
+  <BnplModal lang={lang} />
 </PageLayout>

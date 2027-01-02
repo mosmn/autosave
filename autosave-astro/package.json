@@ -7,6 +7,7 @@
     "build": "astro build && node scripts/move-noindex-to-backup.mjs",
     "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs",
     "deploy:dist": "pnpm build:dist",
+    "check:analytics": "node scripts/verify-analytics.mjs",
     "preview": "astro preview",
     "test:a11y": "playwright test",
     "astro": "astro"
