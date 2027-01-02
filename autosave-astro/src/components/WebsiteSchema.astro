@@ -1,6 +1,6 @@
 ---
 /**
- * WebsiteSchema — JSON-LD structured data for WebSite with SearchAction.
+ * WebsiteSchema — JSON-LD structured data for WebSite.
  * Injected into the <head> of the home page for Google rich snippets.
  */
 
@@ -8,9 +8,7 @@ interface Props {
   lang: 'ar' | 'en';
 }
 
-const { lang } = Astro.props;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
-const blogPath = lang === 'en' ? '/en/blog' : '/blog';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -19,11 +17,6 @@ const schema = {
   'url': site,
   'description':
     'Expert car air conditioning repair and maintenance services with a trusted workshop team and best price guarantee.',
-  'potentialAction': {
-    '@type': 'SearchAction',
-    'target': `${site}${blogPath}?q={search_term_string}`,
-    'query-input': 'required name=search_term_string',
-  },
 };
 ---
 
