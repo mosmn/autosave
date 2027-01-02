@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import type { Language } from '../../lib/i18n';
 import { getPricingData } from '../../data/pricing';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
@@ -74,12 +75,16 @@ const dir = lang === 'ar' ? 'rtl' : 'ltr';
             class="rounded-xl border border-border bg-secondary/30 p-3.5 transition-colors"
           >
             <div class="inline-flex items-center rounded-lg border border-border bg-white px-2.5 py-1.5">
-              <img
+              <Picture
                 src={provider.logoSrc}
-                alt={provider.logoAlt}
-                width="108"
-                height="36"
+                formats={['avif', 'webp']}
+                widths={provider.id === 'tabby' ? [72, 144] : [32, 64]}
+                sizes={provider.id === 'tabby' ? '72px' : '32px'}
+                width={provider.id === 'tabby' ? 53 : 24}
+                height={24}
                 loading="lazy"
+                alt={provider.logoAlt}
+                pictureAttributes={{ class: 'inline-flex items-center' }}
                 class="h-6 w-auto object-contain"
               />
             </div>

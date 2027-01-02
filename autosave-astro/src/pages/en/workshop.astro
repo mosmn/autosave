@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import PageLayout from '../../layouts/PageLayout.astro';
 import WorkshopLocationCard from '../../components/WorkshopLocationCard.astro';
 import CommercialHubBanner from '../../components/CommercialHubBanner.astro';
@@ -16,13 +17,18 @@ const featuredReview = {
   body: 'Professional diagnostics, transparent communication, and reliable service quality.',
   datePublished: '2026-02-14',
 };
-const carImages = Array.from({ length: 21 }, (_, index) => {
-  const order = String(index + 1).padStart(2, '0');
-  return {
-    src: `/images/car-served/car-served-${order}.jpeg`,
+const carImageModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/images/car-served/car-served-*.jpeg',
+  { eager: true }
+);
+const carImages = Object.entries(carImageModules)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, mod], index) => ({
+    src: mod.default,
     alt: `Served car at our workshop number ${index + 1}`,
-  };
-});
+  }));
+const firstCarImage = carImages[0];
+const deferredCarImages = carImages.slice(1);
 ---
 
 <PageLayout
@@ -51,20 +57,46 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
             <h2 class="text-2xl font-bold tracking-tight font-display sm:text-3xl">Live Car Showcase Screen</h2>
             <span class="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">Auto-switches every 2 seconds</span>
           </header>
-          <div id="workshop-slider" class="installment-slider-screen relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary/40">
-            {carImages.map((image, index) => (
-              <figure class:list={['installment-slide', index === 0 && 'is-active']}>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={1600}
-                  height={1000}
+          <div class="installment-slider-screen relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-secondary/40" style={`--slide-count:${carImages.length};`}>
+            {firstCarImage && (
+              <figure class="installment-slide is-active" data-slide-index="0">
+                <Picture
+                  src={firstCarImage.src}
+                  alt={firstCarImage.alt}
+                  formats={['avif', 'webp']}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  width={1200}
+                  height={750}
+                  pictureAttributes={{ class: 'block h-full w-full' }}
                   class="h-full w-full object-cover"
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={index === 0 ? 'high' : 'auto'}
+                  loading="eager"
+                  fetchpriority="high"
                 />
               </figure>
-            ))}
+            )}
+            {deferredCarImages.map((image, idx) => {
+              const slideIndex = idx + 1;
+              return (
+                <template class="installment-slide-template" data-slide-index={slideIndex}>
+                  <figure class="installment-slide" data-slide-index={slideIndex}>
+                    <Picture
+                      src={image.src}
+                      alt={image.alt}
+                      formats={['avif', 'webp']}
+                      widths={[480, 800, 1200]}
+                      sizes="(min-width: 1024px) 60vw, 100vw"
+                      width={1200}
+                      height={750}
+                      pictureAttributes={{ class: 'block h-full w-full' }}
+                      class="h-full w-full object-cover"
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </figure>
+                </template>
+              );
+            })}
           </div>
         </article>
 
@@ -118,14 +150,37 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
           <li class:list={[index >= INITIAL_VISIBLE_GALLERY_COUNT && 'gallery-hidden-item hidden']} data-animate="fade-in-up" data-animate-delay={String(((index % 6) + 1) * 100)}>
             <article class="card-hover-lift overflow-hidden rounded-xl border border-border bg-card shadow-sm">
               <figure>
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={800}
-                  height={600}
-                  class="h-56 w-full object-cover"
-                  loading="lazy"
-                />
+                {index === 0 ? (
+                  <Picture
+                    src={image.src}
+                    alt={image.alt}
+                    formats={['avif', 'webp']}
+                    widths={[320, 480, 800]}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    width={800}
+                    height={600}
+                    pictureAttributes={{ class: 'block' }}
+                    class="h-56 w-full object-cover"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="h-56 w-full bg-secondary/40" data-gallery-slot>
+                    <template>
+                      <Picture
+                        src={image.src}
+                        alt={image.alt}
+                        formats={['avif', 'webp']}
+                        widths={[320, 480, 800]}
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        width={800}
+                        height={600}
+                        pictureAttributes={{ class: 'block' }}
+                        class="h-56 w-full object-cover"
+                        loading="lazy"
+                      />
+                    </template>
+                  </div>
+                )}
                 <figcaption class="border-t border-border px-4 py-3 text-sm font-medium text-foreground">
                   Served car #{index + 1}
                 </figcaption>
@@ -156,12 +211,76 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
   <CoreServiceLinks lang={lang} context="workshop" bgClass="bg-secondary/40" />
 
   <script>
-    const slider = document.getElementById('workshop-slider');
-    const slides = slider ? Array.from(slider.querySelectorAll<HTMLElement>('.installment-slide')) : [];
-    const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let currentIndex = 0;
-    let intervalId: number | undefined;
-    let cleanupTimeoutId: number | undefined;
+    const slider = document.querySelector<HTMLElement>('.installment-slider-screen');
+    if (slider && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const templates = new Map<number, HTMLTemplateElement>();
+      slider.querySelectorAll<HTMLTemplateElement>('template.installment-slide-template').forEach((tpl) => {
+        const idx = Number(tpl.dataset.slideIndex);
+        if (!Number.isNaN(idx)) templates.set(idx, tpl);
+      });
+      const totalSlides = templates.size + 1;
+      let currentIndex = 0;
+
+      const ensureSlideMounted = (index: number): HTMLElement | null => {
+        const existing = slider.querySelector<HTMLElement>(`figure.installment-slide[data-slide-index="${index}"]`);
+        if (existing) return existing;
+        const tpl = templates.get(index);
+        if (!tpl) return null;
+        const fragment = tpl.content.cloneNode(true) as DocumentFragment;
+        const figure = fragment.firstElementChild as HTMLElement | null;
+        if (figure) {
+          slider.appendChild(figure);
+          templates.delete(index);
+        }
+        return figure;
+      };
+
+      if (totalSlides > 1) {
+        window.setInterval(() => {
+          const prevSlide = slider.querySelector<HTMLElement>(`figure.installment-slide[data-slide-index="${currentIndex}"]`);
+          currentIndex = (currentIndex + 1) % totalSlides;
+          const nextSlide = ensureSlideMounted(currentIndex);
+          if (nextSlide) {
+            requestAnimationFrame(() => {
+              prevSlide?.classList.remove('is-active');
+              nextSlide.classList.add('is-active');
+            });
+          }
+        }, 2000);
+      }
+    }
+
+    const hydrateGallerySlot = (slot: Element) => {
+      const tpl = slot.querySelector('template');
+      if (!tpl) return;
+      slot.replaceWith(tpl.content.cloneNode(true));
+    };
+
+    const gallerySlots = document.querySelectorAll('[data-gallery-slot]');
+    if (gallerySlots.length > 0) {
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                hydrateGallerySlot(entry.target);
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { rootMargin: '200px 0px' }
+        );
+        gallerySlots.forEach((slot) => observer.observe(slot));
+      } else {
+        gallerySlots.forEach(hydrateGallerySlot);
+      }
+    }
+
+    const btn = document.getElementById('load-more-btn') as HTMLButtonElement | null;
+    const spinner = document.getElementById('load-more-spinner');
+    const text = document.getElementById('load-more-text');
+    const defaultLabel = 'Load More';
+    const loadingLabel = 'Loading...';
 
     const preloadSlideImage = (index: number) => {
       const img = slides[index]?.querySelector<HTMLImageElement>('img');

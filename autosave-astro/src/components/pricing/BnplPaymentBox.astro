@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import type { Language } from '../../lib/i18n';
 import { getPricingData } from '../../data/pricing';
 
@@ -42,12 +43,16 @@ const { providers, modal } = pricing.bnpl;
           compact ? 'px-2.5 py-1.5' : 'px-3 py-2',
         ]}
       >
-        <img
+        <Picture
           src={provider.logoSrc}
-          alt={provider.logoAlt}
-          width="108"
-          height="36"
+          formats={['avif', 'webp']}
+          widths={provider.id === 'tabby' ? [72, 144] : [32, 64]}
+          sizes={provider.id === 'tabby' ? '72px' : '32px'}
+          width={compact ? (provider.id === 'tabby' ? 53 : 24) : (provider.id === 'tabby' ? 70 : 32)}
+          height={compact ? 24 : 32}
           loading="lazy"
+          alt={provider.logoAlt}
+          pictureAttributes={{ class: 'inline-flex items-center' }}
           class:list={['w-auto object-contain', compact ? 'h-6' : 'h-8']}
         />
       </button>

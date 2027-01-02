@@ -520,6 +520,7 @@ details[data-mobile-submenu][open] .mobile-submenu-panel-inner {
     transition: none;
     will-change: auto;
   }
+  .installment-slide.is-active,
   .installment-slide:first-child {
     opacity: 1;
     visibility: visible;

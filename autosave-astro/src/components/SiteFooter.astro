@@ -1,7 +1,9 @@
 ---
+import { Picture } from 'astro:assets';
 import type { Language } from '../lib/i18n';
 import { getContentByLanguage } from '../lib/content';
 import { getLocalizedPath } from '../lib/i18n';
+import saudiLogo from '../assets/images/saudi-logo.png';
 import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
 import { BUSINESS_INFO } from '../lib/business-info';
 import { getPricingData } from '../data/pricing';
@@ -111,12 +113,16 @@ function resolveFooterHref(href: string): string {
           </div>
         </address>
         <div class="inline-flex w-full max-w-[17rem] flex-col items-center gap-2.5 rounded-xl border border-white/35 bg-white px-4 py-4 shadow-md shadow-black/10">
-          <img
-            src="/images/saudi-logo.png"
-            width="1524"
-            height="1536"
+          <Picture
+            src={saudiLogo}
+            formats={['avif', 'webp']}
+            widths={[80, 160]}
+            sizes="80px"
+            width={80}
+            height={81}
             loading="lazy"
             alt={saudiLogoAlt}
+            pictureAttributes={{ class: 'block' }}
             class="h-auto w-20 rounded-lg border border-border bg-white p-1.5"
           />
           <p class="text-center text-xs font-semibold leading-relaxed text-foreground">
@@ -131,12 +137,16 @@ function resolveFooterHref(href: string): string {
                 aria-label={provider.staticBadgeLabel}
                 class="inline-flex min-h-11 items-center rounded-lg border border-white/20 bg-white px-3 py-2"
               >
-                <img
+                <Picture
                   src={provider.logoSrc}
-                  alt={provider.logoAlt}
-                  width="108"
-                  height="36"
+                  formats={['avif', 'webp']}
+                  widths={provider.id === 'tabby' ? [72, 144] : [32, 64]}
+                  sizes={provider.id === 'tabby' ? '72px' : '32px'}
+                  width={provider.id === 'tabby' ? 70 : 32}
+                  height={32}
                   loading="lazy"
+                  alt={provider.logoAlt}
+                  pictureAttributes={{ class: 'inline-flex items-center' }}
                   class="h-8 w-auto object-contain"
                 />
               </span>
