@@ -12,7 +12,7 @@
     "check:analytics": "node scripts/verify-analytics.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node --test tests/fonts.test.mjs"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",
