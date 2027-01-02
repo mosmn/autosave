@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import BlogCard from '../../../components/blog/BlogCard.astro';
+import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { getContentByLanguage } from '../../../lib/content';
 import { getBlogPosts, getAllCategories, getAllTags } from '../../../lib/blog-data';
 
@@ -89,4 +90,6 @@ const remainingPosts = posts.slice(1);
       </div>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

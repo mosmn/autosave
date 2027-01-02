@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import PageLayout from '../layouts/PageLayout.astro';
 import WorkshopLocationCard from '../components/WorkshopLocationCard.astro';
+import CommercialHubBanner from '../components/CommercialHubBanner.astro';
 import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
 
 const lang = 'ar' as const;
@@ -170,4 +171,6 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
       }, 10000);
     });
   </script>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

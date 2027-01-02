@@ -2,6 +2,7 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import FreonCalculatorWidget from '@/components/tools/FreonCalculatorWidget.astro';
 import FreonSchema from '@/components/tools/FreonSchema.astro';
+import CommercialHubBanner from '@/components/CommercialHubBanner.astro';
 import {
   getAllFreonSpecs,
   getFreonSpecsByBrand,
@@ -44,7 +45,6 @@ const breadcrumbs = [
   { name: 'الرئيسية', url: `${site}/` },
   { name: 'الأدوات', url: `${site}/tools/` },
   { name: 'حاسبة كمية فريون السيارات', url: `${site}/tools/freon-capacity/` },
-  { name: spec.brandNameAr, url: `${site}/car-ac/${spec.brandSlug}/` },
   { name: `${spec.brandNameAr} ${spec.modelNameAr}`, url: `${site}/tools/freon-capacity/${spec.brandSlug}/${spec.modelSlug}/` },
 ];
 
@@ -76,9 +76,7 @@ const whatsappMsg = `السلام عليكم ورحمه الله وبركاته\
         <span>/</span>
         <a href="/tools/freon-capacity/" class="hover:text-primary transition-colors">حاسبة فريون السيارات</a>
         <span>/</span>
-        <a href={`/car-ac/${spec.brandSlug}/`} class="hover:text-primary transition-colors">{spec.brandNameAr}</a>
-        <span>/</span>
-        <span class="text-foreground">{spec.modelNameAr}</span>
+        <span class="text-foreground">{spec.brandNameAr} {spec.modelNameAr}</span>
       </nav>
 
       <div class="grid gap-8 lg:grid-cols-12 items-start">
@@ -302,4 +300,6 @@ const whatsappMsg = `السلام عليكم ورحمه الله وبركاته\
       </div>
     </section>
   )}
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

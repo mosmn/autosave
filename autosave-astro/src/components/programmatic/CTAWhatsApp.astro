@@ -4,7 +4,8 @@
  * Used at the bottom of every programmatic SEO page.
  */
 import type { Language } from '../../lib/i18n';
-import { getGeneralContactWhatsAppUrl, getWhatsAppComposeUrl } from '../../lib/whatsapp';
+import { getLocalizedPath } from '../../lib/i18n';
+import { getWhatsAppComposeUrl } from '../../lib/whatsapp';
 
 interface Props {
   lang: Language;
@@ -33,7 +34,9 @@ const defaultMessage =
   (lang === 'ar' ? 'السلام عليكم، أريد حجز موعد لصيانة مكيف سيارتي' : 'Hi, I would like to book a car AC repair appointment');
 
 const whatsappUrl = getWhatsAppComposeUrl(defaultMessage);
-const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
+const contactHref = getLocalizedPath('/contact', lang);
+const riyadhHref = getLocalizedPath('/services/riyadh', lang);
+const pricingHref = getLocalizedPath('/pricing', lang);
 ---
 
 <section class="relative overflow-hidden hero-gradient text-[#f0ebe0]" data-animate="fade-in-up">
@@ -67,13 +70,26 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
         {lang === 'ar' ? 'احجز عبر واتساب' : 'Book via WhatsApp'}
       </a>
       <a
-        href={contactWhatsAppUrl}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={contactHref}
         data-wa-location="programmatic_cta_secondary"
         class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-[#f0ebe0]/30 px-8 py-3.5 text-sm font-semibold text-[#f0ebe0] transition hover:bg-[#f0ebe0]/10"
       >
         {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
+      </a>
+    </div>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#f0ebe0]/75">
+      <a
+        href={riyadhHref}
+        class="inline-flex min-h-11 items-center gap-1 underline decoration-[#f0ebe0]/35 underline-offset-4 transition hover:text-white hover:decoration-white"
+      >
+        {lang === 'ar' ? 'خدمة صيانة المكيف في الرياض' : 'Car AC Service in Riyadh'}
+      </a>
+      <span class="text-[#f0ebe0]/30" aria-hidden="true">•</span>
+      <a
+        href={pricingHref}
+        class="inline-flex min-h-11 items-center gap-1 underline decoration-[#f0ebe0]/35 underline-offset-4 transition hover:text-white hover:decoration-white"
+      >
+        {lang === 'ar' ? 'أسعار صيانة وتعبئة الفريون' : 'View AC Repair & Recharge Pricing'}
       </a>
     </div>
   </div>

@@ -7,7 +7,7 @@ import { services, getServiceBySlug } from '../data/services';
 import { getCityBySlug, getIndexableCities } from '../data/cities';
 import { components, getComponentBySlug } from '../data/components';
 import { symptoms, getSymptomBySlug } from '../data/symptoms';
-import { carBrands, getBrandBySlug } from '../data/car-brands';
+import { getAllFreonSpecs } from '../data/freon-specs';
 
 export type PageType = 'city' | 'service' | 'symptom' | 'component' | 'brand';
 
@@ -133,20 +133,65 @@ export function getRelatedComponents(
 }
 
 /**
- * Get related brand links.
+ * Get localized links to core commercial hub pages (/services/riyadh/, /pricing/, /contact/).
+ */
+export function getCommercialHubLinks(lang: Language): InternalLink[] {
+  const prefix = langPrefix(lang);
+  return [
+    {
+      title: lang === 'ar' ? 'صيانة مكيف السيارات في الرياض' : 'Car AC Service in Riyadh',
+      href: `${prefix}/services/riyadh/`,
+      description:
+        lang === 'ar'
+          ? 'فحص ليزر وتعبئة فريون بميزان إلكتروني وإصلاح شامل لجميع أحياء الرياض.'
+          : 'Laser leak testing, digital scale recharge, and full AC repair across Riyadh.',
+    },
+    {
+      title: lang === 'ar' ? 'الأسعار وباقات الصيانة' : 'Transparent Pricing & Packages',
+      href: `${prefix}/pricing/`,
+      description:
+        lang === 'ar'
+          ? 'اطلع على تفاصيل التسعير والضمان وخيارات الصيانة المتاحة لسيارتك.'
+          : 'Review clear AC service pricing, warranty coverage, and inspection options.',
+    },
+    {
+      title: lang === 'ar' ? 'تواصل معنا وحجز موعد' : 'Contact Us & Book Inspection',
+      href: `${prefix}/contact/`,
+      description:
+        lang === 'ar'
+          ? 'احجز موعد الفحص في الورشة أو اطلب عرض سعر مباشر لفريق اوتو سيف.'
+          : 'Schedule a workshop inspection or request a direct quote from Auto Save.',
+    },
+  ];
+}
+
+/**
+ * Get related indexable freon-capacity brand guide links (never linking to noindex /car-ac/* routes).
  */
 export function getRelatedBrands(
   currentSlug: string,
   lang: Language,
   limit: number = 5
 ): InternalLink[] {
-  return carBrands
-    .filter((b) => b.slug !== currentSlug)
-    .slice(0, limit)
-    .map((b) => ({
-      title: lang === 'ar' ? b.nameAr : b.nameEn,
-      href: `${langPrefix(lang)}/car-ac/${b.slug}/`,
-    }));
+  const seenBrands = new Set<string>();
+  const links: InternalLink[] = [];
+
+  for (const spec of getAllFreonSpecs()) {
+    if (spec.brandSlug === currentSlug || seenBrands.has(spec.brandSlug)) {
+      continue;
+    }
+    seenBrands.add(spec.brandSlug);
+    links.push({
+      title:
+        lang === 'ar'
+          ? `فريون ${spec.brandNameAr} ${spec.modelNameAr}`
+          : `${spec.brandNameEn} ${spec.modelNameEn} Freon Specs`,
+      href: `${langPrefix(lang)}/tools/freon-capacity/${spec.brandSlug}/${spec.modelSlug}/`,
+    });
+    if (links.length >= limit) break;
+  }
+
+  return links;
 }
 
 /**
@@ -223,13 +268,21 @@ export function getCrossLinks(
     });
   }
 
-  // Top brand
-  if (carBrands[0]) {
-    links.push({
-      title: lang === 'ar' ? `مكيف ${carBrands[0].nameAr}` : `${carBrands[0].nameEn} AC`,
-      href: `${prefix}/car-ac/${carBrands[0].slug}/`,
-    });
-  }
+  // Commercial & reference hub links
+  links.push(
+    {
+      title: lang === 'ar' ? 'أسعار صيانة مكيف السيارة' : 'Car AC Repair Pricing',
+      href: `${prefix}/pricing/`,
+    },
+    {
+      title: lang === 'ar' ? 'جدول كمية فريون السيارات' : 'Car AC Freon Capacity Chart',
+      href: `${prefix}/tools/freon-capacity/`,
+    },
+    {
+      title: lang === 'ar' ? 'تواصل معنا وحجز موعد' : 'Contact & Booking',
+      href: `${prefix}/contact/`,
+    }
+  );
 
   return links.slice(0, limit);
 }

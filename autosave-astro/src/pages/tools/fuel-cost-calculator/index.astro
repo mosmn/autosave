@@ -3,6 +3,7 @@ import PageLayout from '../../../layouts/PageLayout.astro';
 import FuelAcCalculatorWidget from '../../../components/tools/FuelAcCalculatorWidget.astro';
 import ToolWhatsAppBanner from '../../../components/tools/ToolWhatsAppBanner.astro';
 import FreonSchema from '../../../components/tools/FreonSchema.astro';
+import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { SAUDI_FUEL_PRICES } from '../../../data/fuel-ac-calculator';
 
 const lang = 'ar' as const;
@@ -183,4 +184,6 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

@@ -10,6 +10,7 @@ import FAQSection from '../components/programmatic/FAQSection.astro';
 import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
 import PriceTable from '../components/programmatic/PriceTable.astro';
+import CommercialHubBanner from '../components/CommercialHubBanner.astro';
 import type { ACComponent } from '../data/components';
 import { getLocalizedPath, type Language } from '../lib/i18n';
 import { components, getComponentBySlug } from '../data/components';
@@ -292,6 +293,9 @@ const noindexThinComponent = shouldNoindexThinContent({
       title={isAr ? `روابط مرتبطة بـ ${compName}` : `${compName} Related Pages`}
     />
   )}
+
+  {/* Commercial Hub Banner */}
+  <CommercialHubBanner lang={lang} compact={true} />
 
   {/* CTA */}
   <CTAWhatsApp lang={lang} message={whatsappMessage} />

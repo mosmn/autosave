@@ -2,6 +2,7 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import FreonCalculatorWidget from '@/components/tools/FreonCalculatorWidget.astro';
 import FreonSchema from '@/components/tools/FreonSchema.astro';
+import CommercialHubBanner from '@/components/CommercialHubBanner.astro';
 import {
   getAllFreonSpecs,
   getFreonSpecsByBrand,
@@ -42,7 +43,6 @@ const breadcrumbs = [
   { name: 'Home', url: `${site}/en/` },
   { name: 'Tools', url: `${site}/en/tools/` },
   { name: 'Freon Capacity Lookup', url: `${site}/en/tools/freon-capacity/` },
-  { name: spec.brandNameEn, url: `${site}/en/car-ac/${spec.brandSlug}/` },
   { name: `${spec.brandNameEn} ${spec.modelNameEn}`, url: `${site}/en/tools/freon-capacity/${spec.brandSlug}/${spec.modelSlug}/` },
 ];
 
@@ -74,9 +74,7 @@ const whatsappMsg = `Hello Auto Save KSA, I would like to book a precision digit
         <span>/</span>
         <a href="/en/tools/freon-capacity/" class="hover:text-primary transition-colors">Freon Capacity Lookup</a>
         <span>/</span>
-        <a href={`/en/car-ac/${spec.brandSlug}/`} class="hover:text-primary transition-colors">{spec.brandNameEn}</a>
-        <span>/</span>
-        <span class="text-foreground">{spec.modelNameEn}</span>
+        <span class="text-foreground">{spec.brandNameEn} {spec.modelNameEn}</span>
       </nav>
 
       <div class="grid gap-8 lg:grid-cols-12 items-start">
@@ -300,4 +298,6 @@ const whatsappMsg = `Hello Auto Save KSA, I would like to book a precision digit
       </div>
     </section>
   )}
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

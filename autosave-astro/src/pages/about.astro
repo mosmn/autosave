@@ -2,6 +2,7 @@
 import PageLayout from '../layouts/PageLayout.astro';
 import { getContentByLanguage } from '../lib/content';
 import ComingSoonLink from '../components/ComingSoonLink.astro';
+import CommercialHubBanner from '../components/CommercialHubBanner.astro';
 import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
 
 const lang = 'ar' as const;
@@ -140,4 +141,6 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
       </ComingSoonLink>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

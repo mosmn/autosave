@@ -91,20 +91,62 @@ const featuredServices = [
   },
 ];
 
-// Top 12 popular car makes in Saudi Arabia
-const featuredBrands = [
-  { slug: 'toyota', nameAr: 'تويوتا', nameEn: 'Toyota' },
-  { slug: 'hyundai', nameAr: 'هيونداي', nameEn: 'Hyundai' },
-  { slug: 'nissan', nameAr: 'نيسان', nameEn: 'Nissan' },
-  { slug: 'ford', nameAr: 'فورد', nameEn: 'Ford' },
-  { slug: 'lexus', nameAr: 'لكزس', nameEn: 'Lexus' },
-  { slug: 'chevrolet', nameAr: 'شيفروليه', nameEn: 'Chevrolet' },
-  { slug: 'gmc', nameAr: 'جمس', nameEn: 'GMC' },
-  { slug: 'kia', nameAr: 'كيا', nameEn: 'Kia' },
-  { slug: 'mercedes', nameAr: 'مرسيدس', nameEn: 'Mercedes-Benz' },
-  { slug: 'bmw', nameAr: 'بي إم دبليو', nameEn: 'BMW' },
-  { slug: 'changan', nameAr: 'شانجان', nameEn: 'Changan' },
-  { slug: 'geely', nameAr: 'جيلي', nameEn: 'Geely' },
+// Indexable vehicle guides, diagnostic tools, and commercial hubs
+const vehicleHubLinks = [
+  {
+    href: '/tools/freon-capacity',
+    nameAr: 'جدول كمية الفريون والزيت',
+    nameEn: 'Freon Capacity Chart',
+    descAr: 'سعات الفريون بالجرام ونوع الغاز لكل سيارة',
+    descEn: 'Exact refrigerant grams & oil specs by model',
+    badgeAr: 'الأكثر طلباً',
+    badgeEn: 'Popular',
+  },
+  {
+    href: '/services/riyadh',
+    nameAr: 'صيانة مكيف السيارات بالرياض',
+    nameEn: 'Riyadh Car AC Service',
+    descAr: 'فحص بالليزر وتعبئة بميزان إلكتروني في الرياض',
+    descEn: 'Laser leak check & precision recharge in Riyadh',
+    badgeAr: 'الرياض',
+    badgeEn: 'Riyadh',
+  },
+  {
+    href: '/pricing',
+    nameAr: 'الأسعار وباقات الصيانة',
+    nameEn: 'Pricing & Packages',
+    descAr: 'أسعار شفافة لتعبئة الفريون وإصلاح المكيف',
+    descEn: 'Clear AC recharge, repair & inspection pricing',
+    badgeAr: 'ضمان السعر',
+    badgeEn: 'Price Match',
+  },
+  {
+    href: '/tools/ac-diagnostic',
+    nameAr: 'التشخيص الذكي للأعطال',
+    nameEn: 'AC Diagnostic Wizard',
+    descAr: 'حدد سبب ضعف التبريد أو الصوت خلال دقائق',
+    descEn: 'Pinpoint cooling faults and compressor issues',
+    badgeAr: 'مجاني',
+    badgeEn: 'Free',
+  },
+  {
+    href: '/tools/obd2',
+    nameAr: 'أكواد أعطال التكييف OBD-II',
+    nameEn: 'OBD-II Climate Codes',
+    descAr: 'شرح أكواد كمبيوتر المكيف وحساسات الضغط',
+    descEn: 'Decode HVAC and AC sensor trouble codes',
+    badgeAr: 'أكواد',
+    badgeEn: 'OBD-II',
+  },
+  {
+    href: '/contact',
+    nameAr: 'تواصل وحجز موعد فحص',
+    nameEn: 'Contact & Book Inspection',
+    descAr: 'احجز موعد الفحص أو اطلب عرض سعر مباشر',
+    descEn: 'Schedule a workshop visit or request a quote',
+    badgeAr: 'حجز فوري',
+    badgeEn: 'Book Now',
+  },
 ];
 
 const isCurrentRoute = (href: string) => {
@@ -326,23 +368,23 @@ const isCurrentRoute = (href: string) => {
             </a>
           </div>
 
-          <div class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2">
-            {featuredBrands.map((brand) => (
+          <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {vehicleHubLinks.map((item) => (
               <a
-                href={getLocalizedPath(`/car-ac/${brand.slug}`, lang)}
-                class="group flex items-center justify-between p-2.5 rounded-xl border border-border/60 bg-background/50 hover:border-primary/40 hover:bg-secondary/40 transition-all"
+                href={resolveHeaderHref(item.href)}
+                class="group flex flex-col p-3 rounded-xl border border-border/60 bg-background/50 hover:border-primary/40 hover:bg-secondary/40 transition-all"
               >
-                <div class="flex items-center gap-2">
-                  <span class="size-6 rounded-md bg-secondary flex items-center justify-center text-[10px] font-bold text-muted-foreground group-hover:bg-primary group-hover:text-white transition-colors uppercase">
-                    {brand.slug.slice(0, 2)}
-                  </span>
+                <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-semibold text-foreground group-hover:text-primary transition-colors">
-                    {lang === 'ar' ? brand.nameAr : brand.nameEn}
+                    {lang === 'ar' ? item.nameAr : item.nameEn}
+                  </span>
+                  <span class="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary border border-primary/20 shrink-0">
+                    {lang === 'ar' ? item.badgeAr : item.badgeEn}
                   </span>
                 </div>
-                <svg class="size-3.5 text-muted-foreground/50 group-hover:text-primary group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-all" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-                </svg>
+                <p class="mt-1 text-[11px] text-muted-foreground leading-relaxed">
+                  {lang === 'ar' ? item.descAr : item.descEn}
+                </p>
               </a>
             ))}
           </div>
@@ -602,13 +644,16 @@ const isCurrentRoute = (href: string) => {
 
           <div class="mobile-submenu-panel">
             <div class="mobile-submenu-panel-inner mt-2 border-t border-border/60 pt-3 space-y-2">
-              <div class="grid grid-cols-2 gap-1.5">
-                {featuredBrands.map((brand) => (
+              <div class="grid gap-1.5">
+                {vehicleHubLinks.map((item) => (
                   <a
-                    href={getLocalizedPath(`/car-ac/${brand.slug}`, lang)}
-                    class="rounded-lg border border-border/60 bg-card/60 p-2 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors text-center"
+                    href={resolveHeaderHref(item.href)}
+                    class="flex items-center justify-between rounded-lg border border-border/60 bg-card/60 p-2.5 text-xs font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
                   >
-                    {lang === 'ar' ? brand.nameAr : brand.nameEn}
+                    <span>{lang === 'ar' ? item.nameAr : item.nameEn}</span>
+                    <span class="rounded bg-primary/10 px-1.5 py-0.5 text-[9px] font-semibold text-primary">
+                      {lang === 'ar' ? item.badgeAr : item.badgeEn}
+                    </span>
                   </a>
                 ))}
               </div>
