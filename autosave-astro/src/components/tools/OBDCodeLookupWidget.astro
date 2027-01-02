@@ -1,5 +1,9 @@
 ---
 import { getAllOBDCodes } from '../../data/obd-codes';
+import {
+  getObdCodeInquiryUrl,
+  getObdEmptyStateWhatsAppUrl,
+} from '../../lib/whatsapp';
 
 interface Props {
   lang?: 'ar' | 'en';
@@ -9,6 +13,7 @@ const { lang = 'ar' } = Astro.props;
 const isAr = lang === 'ar';
 const allCodes = getAllOBDCodes();
 const prefix = isAr ? '' : '/en';
+const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
 ---
 
 <div class="w-full max-w-5xl mx-auto" id="obd-lookup-widget" data-lang={lang}>
@@ -113,12 +118,7 @@ const prefix = isAr ? '' : '/en';
   <div class="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" id="obd-cards-container">
     {allCodes.map((item) => {
       const codeHref = `${prefix}/tools/obd2/${item.code.toLowerCase()}/`;
-      const waMsg = encodeURIComponent(
-        isAr
-          ? `السلام عليكم ورحمه الله وبركاته، قمت بفحص سيارتي وظهر لي كود العطل [${item.code}] (${item.titleAr}). أود حجز موعد لفحص وتصليح مكيف السيارة في فرعكم بالرياض.`
-          : `Hello, my car scanned trouble code [${item.code}] (${item.titleEn}). I would like to book an AC inspection and repair appointment at your Riyadh branch.`
-      );
-      const waUrl = `https://wa.me/966537133080?text=${waMsg}`;
+      const waUrl = getObdCodeInquiryUrl(lang, item.code, isAr ? item.titleAr : item.titleEn);
 
       const severityColor =
         item.severity === 'critical'
@@ -243,7 +243,8 @@ const prefix = isAr ? '' : '/en';
         : 'Did you get a different code? Send a screenshot of your scanner to Auto Save technicians on WhatsApp for a free interpretation.'}
     </p>
     <a
-      href="https://wa.me/966537133080?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%81%D8%AD%D8%B5%D8%AA%20%D8%B3%D9%8A%D8%A7%D8%B1%D8%AA%D9%8A%20%D9%88%D8%B8%D9%87%D8%B1%20%D9%84%D9%8A%20%D9%83%D9%88%D8%AF%20%D8%BA%D9%8A%D8%B1%20%D9%85%D9%88%D8%AC%D9%88%D8%AF%20%D8%A8%D8%A7%D9%84%D9%82%D8%A7%D8%A6%D9%85%D8%A9"
+      id="obd-empty-wa-btn"
+      href={initialEmptyWaUrl}
       target="_blank"
       rel="noopener noreferrer"
       class="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors"
@@ -255,25 +256,31 @@ const prefix = isAr ? '' : '/en';
 
 <script>
   import { announceStatus } from '../../lib/live-announcer';
+  import { getObdEmptyStateWhatsAppUrl } from '../../lib/whatsapp';
 
   function initOBDLookup() {
-    const root = document.getElementById('obd-lookup-widget');
-    if (!root || root.dataset.initialized === 'true') return;
-    root.dataset.initialized = 'true';
+    const widget = document.getElementById('obd-lookup-widget');
+    if (!widget || widget.dataset.initialized === 'true') return;
 
     const input = document.getElementById('obd-search-input') as HTMLInputElement | null;
     const clearBtn = document.getElementById('obd-search-clear');
-    const filterBtns = document.querySelectorAll<HTMLButtonElement>('.obd-filter-btn');
-    const cards = document.querySelectorAll<HTMLElement>('.obd-code-card');
+    const filterBtns = widget.querySelectorAll<HTMLButtonElement>('.obd-filter-btn');
+    const cards = widget.querySelectorAll<HTMLElement>('.obd-code-card');
     const emptyState = document.getElementById('obd-empty-state');
+    const emptyWaBtn = document.getElementById('obd-empty-wa-btn') as HTMLAnchorElement | null;
     const countText = document.getElementById('results-count-text');
 
     if (!input || !cards.length) return;
 
+    widget.dataset.initialized = 'true';
+    const lang = widget.dataset.lang === 'en' ? 'en' : 'ar';
+    const isArabic = lang === 'ar';
+
     let activeFilter = 'all';
 
     function filterCards(options: { announce?: boolean; debounceMs?: number } = {}) {
-      const query = input?.value.trim().toLowerCase() || '';
+      const rawQuery = input?.value || '';
+      const query = rawQuery.trim().toLowerCase();
       let visibleCount = 0;
 
       if (clearBtn) {
@@ -282,6 +289,10 @@ const prefix = isAr ? '' : '/en';
         } else {
           clearBtn.classList.add('hidden');
         }
+      }
+
+      if (emptyWaBtn) {
+        emptyWaBtn.href = getObdEmptyStateWhatsAppUrl(lang, rawQuery);
       }
 
       cards.forEach((card) => {
@@ -320,10 +331,6 @@ const prefix = isAr ? '' : '/en';
           emptyState.classList.add('hidden');
         }
       }
-
-      const isArabic = root?.dataset.lang
-        ? root.dataset.lang === 'ar'
-        : document.documentElement.lang !== 'en';
 
       if (countText) {
         countText.textContent = isArabic
@@ -370,6 +377,10 @@ const prefix = isAr ? '' : '/en';
         filterCards({ announce: true, debounceMs: 0 });
       });
     });
+
+    if (input.value.trim().length > 0) {
+      filterCards();
+    }
   }
 
   // Initialize on load & page navigation
