@@ -26,23 +26,34 @@ const { component, lang } = Astro.props;
 const isAr = lang === 'ar';
 
 const compName = isAr ? component.nameAr : component.nameEn;
+const displayName = isAr
+  ? /مكيف/.test(compName)
+    ? compName
+    : `${compName} لمكيف السيارة`
+  : /\bac\b/i.test(compName)
+    ? compName
+    : `Car AC ${compName}`;
 
-const enCompName = /^Car AC\b|^AC\b/i.test(compName) ? compName : `Car AC ${compName}`;
 const pageTitle = isAr
-  ? `${compName} — الأعراض والاستبدال | اوتو سيف`
-  : `${enCompName}: Signs & Replacement | Auto Save`;
+  ? `${displayName} - فحص واستبدال | اوتو سيف`
+  : `${displayName} - Signs & Replacement | Auto Save`;
 
 const pageDescription = isAr ? component.descriptionAr : component.descriptionEn;
 
-const defaultKeywordsAr = [`${compName}`, `${compName} مكيف السيارة`, `صيانة تكييف السيارات`, `سعر ${compName}`];
+const displayNameLower = displayName.toLowerCase();
+const defaultKeywordsAr = [displayName, 'صيانة تكييف السيارات', `سعر ${displayName}`];
 const defaultKeywordsEn = [
-  `car ac ${compName.toLowerCase()}`,
-  `${compName.toLowerCase()} replacement`,
-  `${compName.toLowerCase()} price`,
+  displayNameLower,
+  `${displayNameLower} replacement`,
+  `${displayNameLower} price`,
 ];
-const pageKeywords = isAr
-  ? [...defaultKeywordsAr, ...(component.keywordsAr ?? [])]
-  : [...defaultKeywordsEn, ...(component.keywordsEn ?? [])];
+const pageKeywords = Array.from(
+  new Set(
+    isAr
+      ? [...defaultKeywordsAr, ...(component.keywordsAr ?? [])]
+      : [...defaultKeywordsEn, ...(component.keywordsEn ?? [])]
+  )
+);
 
 const breadcrumbs = [
   { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en/' },
@@ -51,8 +62,8 @@ const breadcrumbs = [
 ];
 
 const whatsappMessage = isAr
-  ? `السلام عليكم، أحتاج ${compName} لمكيف سيارتي`
-  : `Hi, I need a ${compName} for my car AC`;
+  ? `السلام عليكم، أحتاج ${displayName}`
+  : `Hi, I need help with ${displayName}`;
 
 // Price rows
 const priceRows = [
@@ -162,7 +173,7 @@ const noindexThinComponent = shouldNoindexThinContent({
 >
   <ProgrammaticHero
     eyebrow={isAr ? 'قطع الغيار' : 'Parts'}
-    title={isAr ? `${compName} مكيف السيارة` : `Car AC ${compName}`}
+    title={displayName}
     description={pageDescription}
     lang={lang}
     breadcrumbs={breadcrumbs}
