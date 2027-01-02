@@ -1,0 +1,178 @@
+---
+import type { Language } from '../lib/i18n';
+import { BUSINESS_INFO } from '../lib/business-info';
+import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
+
+interface Props {
+  lang: Language;
+  showWhatsApp?: boolean;
+  whatsappHref?: string;
+  headingLevel?: 'h2' | 'h3';
+  class?: string;
+}
+
+const {
+  lang,
+  showWhatsApp = true,
+  whatsappHref,
+  headingLevel = 'h2',
+  class: className = '',
+} = Astro.props;
+
+const isAr = lang === 'ar';
+const address = BUSINESS_INFO.address[lang];
+const hours = BUSINESS_INFO.hours[lang];
+const resolvedWhatsAppHref = whatsappHref ?? getGeneralContactWhatsAppUrl(lang);
+const HeadingTag = headingLevel;
+
+const copy = isAr
+  ? {
+      eyebrow: 'موقع الورشة في الرياض',
+      title: 'زورنا في ورشة اوتو سيف',
+      subtitle: 'موقع واضح وسهل الوصول في حي الصناعية القديمة بالرياض لاستقبال سيارتك وفحص مكيف السيارة مباشرة.',
+      addressLabel: 'العنوان',
+      hoursLabel: 'ساعات العمل',
+      phoneLabel: 'الهاتف المباشر',
+      mapsCta: 'اتجاهات خرائط جوجل',
+      mapsAria: 'فتح موقع ورشة اوتو سيف في خرائط جوجل',
+      callCta: 'اتصل الآن',
+      callAria: `الاتصال بورشة اوتو سيف على الرقم ${BUSINESS_INFO.displayPhone}`,
+      whatsappCta: 'تواصل عبر واتساب',
+      whatsappAria: 'التواصل مع ورشة اوتو سيف عبر واتساب',
+    }
+  : {
+      eyebrow: 'Riyadh Workshop Location',
+      title: 'Visit Auto Save Workshop',
+      subtitle: 'Easy-to-reach workshop in Riyadh Old Industrial District for direct drop-off, AC inspection, and repair.',
+      addressLabel: 'Address',
+      hoursLabel: 'Working Hours',
+      phoneLabel: 'Direct Phone',
+      mapsCta: 'Get Directions on Google Maps',
+      mapsAria: 'Open Auto Save workshop directions in Google Maps',
+      callCta: 'Call Now',
+      callAria: `Call Auto Save workshop at ${BUSINESS_INFO.displayPhone}`,
+      whatsappCta: 'Chat on WhatsApp',
+      whatsappAria: 'Chat with Auto Save workshop on WhatsApp',
+    };
+---
+
+<aside
+  aria-label={copy.eyebrow}
+  class:list={[
+    'rounded-2xl border border-border bg-card p-6 shadow-sm border-t-2 border-t-primary/30 sm:p-8',
+    className,
+  ]}
+>
+  <header class="max-w-2xl">
+    <span class="text-xs font-semibold uppercase tracking-widest text-primary">
+      {copy.eyebrow}
+    </span>
+    <HeadingTag class="mt-2 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+      {copy.title}
+    </HeadingTag>
+    <p class="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+      {copy.subtitle}
+    </p>
+  </header>
+
+  <address class="mt-6 grid gap-4 not-italic sm:grid-cols-3">
+    {/* Address */}
+    <div class="flex items-start gap-3 rounded-xl border border-border/80 bg-secondary/40 p-4">
+      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+        <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+        </svg>
+      </div>
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          {copy.addressLabel}
+        </div>
+        <p class="mt-1 text-sm font-medium leading-relaxed text-foreground">
+          {address.fullAddress}
+        </p>
+      </div>
+    </div>
+
+    {/* Working hours */}
+    <div class="flex items-start gap-3 rounded-xl border border-border/80 bg-secondary/40 p-4">
+      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+        <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          {copy.hoursLabel}
+        </div>
+        <p class="mt-1 text-sm font-medium leading-relaxed text-foreground">
+          {hours.display}
+        </p>
+        <p class="mt-0.5 text-xs text-muted-foreground">
+          {hours.note}
+        </p>
+      </div>
+    </div>
+
+    {/* Phone */}
+    <div class="flex items-start gap-3 rounded-xl border border-border/80 bg-secondary/40 p-4">
+      <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+        <svg class="h-4 w-4 text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+      </div>
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          {copy.phoneLabel}
+        </div>
+        <a
+          href={BUSINESS_INFO.telHref}
+          aria-label={copy.callAria}
+          class="mt-1 inline-flex min-h-8 items-center text-sm font-semibold text-foreground transition-colors hover:text-primary"
+        >
+          <span dir="ltr" class="inline-block">{BUSINESS_INFO.displayPhone}</span>
+        </a>
+      </div>
+    </div>
+  </address>
+
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    <a
+      href={BUSINESS_INFO.mapsUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={copy.mapsAria}
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg gold-gradient gold-shimmer px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:shadow-md hover:shadow-primary/20"
+    >
+      <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+      </svg>
+      <span>{copy.mapsCta}</span>
+    </a>
+
+    <a
+      href={BUSINESS_INFO.telHref}
+      aria-label={copy.callAria}
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary/40 bg-primary/5 px-5 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary/10"
+    >
+      <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+      </svg>
+      <span>{copy.callCta}:</span>
+      <span dir="ltr" class="inline-block">{BUSINESS_INFO.displayPhone}</span>
+    </a>
+
+    {showWhatsApp && (
+      <a
+        href={resolvedWhatsAppHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={copy.whatsappAria}
+        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-[#25D366]/20 transition hover:bg-[#1ebe5d] hover:shadow-md"
+      >
+        <span>{copy.whatsappCta}</span>
+      </a>
+    )}
+  </div>
+</aside>
