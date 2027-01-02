@@ -201,10 +201,11 @@ function handleDocumentClickCapture(event: Event): void {
       trackedWhatsAppClicks.add(event);
       const language = resolveAnalyticsLanguage();
       const targetUrl =
-        language === 'ar'
+        floatBtn.getAttribute('data-whatsapp-url') ||
+        (language === 'ar'
           ? floatBtn.getAttribute('data-whatsapp-ar') ||
             floatBtn.getAttribute('data-whatsapp-fallback')
-          : floatBtn.getAttribute('data-whatsapp-fallback');
+          : floatBtn.getAttribute('data-whatsapp-fallback'));
       const toolName = floatBtn.getAttribute('data-wa-tool')?.trim() || undefined;
 
       const params: WhatsAppClickParams = {
