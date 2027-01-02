@@ -177,6 +177,8 @@ const isAr = lang === 'ar';
           href="#"
           target="_blank"
           rel="noopener noreferrer"
+          data-wa-location="tool_cta"
+          data-wa-tool="ac_diagnostic"
           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95"
         >
           <svg class="size-4 fill-current" viewBox="0 0 24 24">
@@ -190,9 +192,12 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
+
   function initACWizard() {
     const root = document.getElementById('ac-diagnostic-wizard');
-    if (!root) return;
+    if (!root || root.dataset.wizardInitialized === 'true') return;
+    root.dataset.wizardInitialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
@@ -217,6 +222,19 @@ const isAr = lang === 'ar';
     const restartBtn = document.getElementById('btn-restart-diag');
 
     let currentSymptom: any = null;
+    let lastResultCategory = 'diagnostic_report';
+
+    const waReportBtn = document.getElementById('btn-whatsapp-diag-report');
+    if (waReportBtn) {
+      waReportBtn.addEventListener('click', (event) => {
+        trackToolBookingClick(event, {
+          toolName: 'ac_diagnostic',
+          language: lang,
+          resultCategory: lastResultCategory,
+          ctaLocation: 'tool_cta',
+        });
+      });
+    }
 
     function setStep(stepNumber: number) {
       if (!step1El || !step2El || !step3El) return;
@@ -303,6 +321,13 @@ const isAr = lang === 'ar';
           : `Hello Auto Save KSA,\nI completed the online AC diagnostic test:\n- Symptom: ${currentSymptom?.titleEn}\n- Probable Fault: ${cause}\n- Cost Estimate: ${cost}\nI would like to book an inspection appointment at your Riyadh workshop.`;
         waBtn.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`;
       }
+
+      lastResultCategory = result.id || currentSymptom?.id || 'diagnostic_report';
+      trackToolResultGenerated({
+        toolName: 'ac_diagnostic',
+        language: lang,
+        resultCategory: lastResultCategory,
+      });
 
       setStep(3);
     }

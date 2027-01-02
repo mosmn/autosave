@@ -137,6 +137,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       })();
     </script>
 
+    {/* Unified client-side dataLayer & GA4 WhatsApp conversion tracker */}
+    <script>
+      import { initWhatsAppTracker } from '../lib/analytics';
+      initWhatsAppTracker();
+    </script>
+
         {/* WhatsApp force-send interception + Arabic greeting — Arabic pages only. */}
     {lang === 'ar' && (
       <script is:inline>
