@@ -4,6 +4,7 @@ import BlogPostContent from '../../../components/blog/BlogPostContent.astro';
 import BlogPostSchema from '../../../components/blog/BlogPostSchema.astro';
 import BlogSidebar from '../../../components/blog/BlogSidebar.astro';
 import BlogCard from '../../../components/blog/BlogCard.astro';
+import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { getContentByLanguage } from '../../../lib/content';
 import { getLocalizedPath } from '../../../lib/i18n';
 import { blogPosts, getBlogPost, getRelatedPosts } from '../../../lib/blog-data';
@@ -100,7 +101,7 @@ const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
         <div class="grid gap-12 lg:grid-cols-[1fr_280px]">
           {/* Main content */}
           <div class="prose prose-lg max-w-none">
-            <BlogPostContent content={post.content} />
+            <BlogPostContent content={post.content} lang={lang} />
 
             {/* Tags */}
             <footer class="mt-16 border-t border-border pt-8">
@@ -119,6 +120,9 @@ const formattedDate = new Date(post.date).toLocaleDateString('en-US', {
       </div>
     </section>
   </article>
+
+  {/* Commercial Hub Banner */}
+  <CommercialHubBanner lang={lang} />
 
   {/* Continue Reading */}
   {relatedPosts.length > 0 && (

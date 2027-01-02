@@ -34,6 +34,46 @@ const blogPosts = getBlogPosts(lang).slice(0, 3);
 >
   <HeroSection content={content.home.hero} lang={lang} />
   <TrustBadges items={content.home.trustBadges} />
+  <section class="bg-secondary/40 py-12 lg:py-16" data-animate="fade-in-up">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold tracking-tight font-display sm:text-3xl">Most Searched Car AC Services</h2>
+      <p class="mt-3 max-w-3xl text-muted-foreground">
+        Specialized car AC workshop solutions covering air conditioning repair, Freon recharge, and precision laser leak detection.
+      </p>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <li>
+          <a href="/en/services/ac-recharge" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="Car AC Freon Recharge & Gas Refill">
+            Car AC Freon Recharge & Gas Refill
+          </a>
+        </li>
+        <li>
+          <a href="/en/services/leak-detection" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="Laser AC Leak Detection & Testing">
+            Laser AC Leak Detection & Testing
+          </a>
+        </li>
+        <li>
+          <a href="/en/services/ac-diagnostic" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="Car AC Diagnostics & Repair">
+            Car AC Diagnostics & Repair
+          </a>
+        </li>
+        <li>
+          <a href="/en/services/ac-cleaning" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="AC System Cleaning & Maintenance">
+            AC System Cleaning & Maintenance
+          </a>
+        </li>
+        <li>
+          <a href="/en/services/compressor-replacement" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="AC Compressor Repair & Replacement">
+            AC Compressor Repair & Replacement
+          </a>
+        </li>
+        <li>
+          <a href="/en/contact" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="Book a Car AC Workshop Appointment">
+            Book a Car AC Workshop Appointment
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
   <BenefitsSection content={content.home.benefits} />
   <HowItWorks content={content.home.howItWorks} />
   <PricingSection content={content.home.pricing} lang={lang} />

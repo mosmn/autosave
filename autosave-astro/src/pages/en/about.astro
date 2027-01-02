@@ -2,7 +2,12 @@
 import PageLayout from '../../layouts/PageLayout.astro';
 import { getContentByLanguage } from '../../lib/content';
 import ComingSoonLink from '../../components/ComingSoonLink.astro';
+import CommercialHubBanner from '../../components/CommercialHubBanner.astro';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
+import WorkshopDiagnosticWorkflow from '../../components/authority/WorkshopDiagnosticWorkflow.astro';
+import TechnicalGuidanceSection from '../../components/authority/TechnicalGuidanceSection.astro';
+import GuaranteePolicyCard from '../../components/authority/GuaranteePolicyCard.astro';
+import CoreServiceLinks from '../../components/authority/CoreServiceLinks.astro';
 
 const lang = 'en' as const;
 const content = getContentByLanguage(lang);
@@ -11,8 +16,8 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
 ---
 
 <PageLayout
-  title="About Our Car AC Repair Service"
-  description="Learn about AUTO SAVE — how we connect car owners with certified service centers, guarantee best prices on AC spare parts, and ensure quality auto air conditioning repair."
+  title="About Our Car AC Repair Workshop in Riyadh | Auto Save"
+  description="Learn about Auto Save in Riyadh: certified car AC repair, OEM and aftermarket spare parts, transparent pricing, and dependable cooling diagnostics."
   lang={lang}
 >
   {/* Hero */}
@@ -120,6 +125,12 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
     </div>
   </section>
 
+  {/* Diagnostic Standards, Riyadh Heat-Load Guidance & Unified Warranty */}
+  <WorkshopDiagnosticWorkflow lang={lang} variant="full" bgClass="bg-secondary/40" />
+  <TechnicalGuidanceSection lang={lang} topic="heat-load" bgClass="bg-background" />
+  <GuaranteePolicyCard lang={lang} variant="full" bgClass="bg-secondary/40" />
+  <CoreServiceLinks lang={lang} context="about" bgClass="bg-background" />
+
   {/* CTA */}
   <section class="relative py-20 lg:py-28 overflow-hidden hero-gradient text-[#f0ebe0]">
     <div class="hero-pattern"></div>
@@ -140,4 +151,6 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
       </ComingSoonLink>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

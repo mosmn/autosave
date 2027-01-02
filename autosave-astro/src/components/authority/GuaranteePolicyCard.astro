@@ -1,0 +1,79 @@
+---
+import type { Language } from '../../lib/i18n';
+import { getWorkshopAuthority } from '../../data/workshop-authority';
+
+interface Props {
+  lang: Language;
+  variant?: 'full' | 'compact';
+  bgClass?: string;
+}
+
+const { lang, variant = 'full', bgClass = 'bg-background' } = Astro.props;
+const { guarantee } = getWorkshopAuthority(lang);
+const isAr = lang === 'ar';
+---
+
+<section class={`py-16 lg:py-24 border-t border-border ${bgClass}`}>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="rounded-2xl border border-primary/25 bg-card p-6 sm:p-8 lg:p-10 shadow-sm">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center rounded-full bg-primary/10 px-3.5 py-1 text-xs font-bold text-primary">
+          {guarantee.badge}
+        </span>
+        <h2 class="mt-4 text-2xl font-bold tracking-tight font-display text-foreground sm:text-3xl">
+          {guarantee.title}
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
+          {guarantee.summary}
+        </p>
+      </div>
+
+      {variant === 'full' ? (
+        <div class="mt-8 grid gap-8 lg:grid-cols-2">
+          <div class="rounded-xl border border-border bg-secondary/30 p-6">
+            <h3 class="text-base font-bold font-display text-foreground mb-4">
+              {isAr ? 'بنود الالتزام ومطابقة السعر' : 'Price-Match & Transparency Commitments'}
+            </h3>
+            <ul class="space-y-3">
+              {guarantee.highlights.map((item) => (
+                <li class="flex items-start gap-2.5 text-sm text-muted-foreground">
+                  <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-border bg-secondary/30 p-6">
+            <h3 class="text-base font-bold font-display text-foreground mb-4">
+              {isAr ? 'تغطية الضمان المكتوب حسب نوع العمل' : 'Written Warranty Coverage by Service'}
+            </h3>
+            <dl class="space-y-4">
+              {guarantee.warrantyCoverage.map((coverage) => (
+                <div class="border-b border-border/70 pb-3 last:border-b-0 last:pb-0">
+                  <dt class="text-sm font-semibold text-foreground">{coverage.label}</dt>
+                  <dd class="mt-1 text-xs sm:text-sm text-muted-foreground leading-relaxed">{coverage.detail}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      ) : (
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          {guarantee.warrantyCoverage.map((coverage) => (
+            <div class="rounded-xl border border-border bg-secondary/30 p-5">
+              <h3 class="text-sm font-bold font-display text-foreground">{coverage.label}</h3>
+              <p class="mt-2 text-xs text-muted-foreground leading-relaxed">{coverage.detail}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <p class="mt-6 text-xs text-muted-foreground border-t border-border pt-4">
+        {guarantee.verificationNote}
+      </p>
+    </div>
+  </div>
+</section>

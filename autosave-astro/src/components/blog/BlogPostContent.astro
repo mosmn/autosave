@@ -4,16 +4,17 @@
  * semantic HTML, supporting headings, lists, tables, links, and bold text.
  */
 
+import type { Language } from '../../lib/i18n';
+
 interface Props {
   content: string;
+  lang?: Language;
 }
 
-const { content } = Astro.props;
+const { content, lang = 'ar' } = Astro.props;
 
 const sanitizeMoney = (text: string) =>
-  text
-    .replace(/\$\s*\d[\d,]*(?:\s*-\s*\$?\d[\d,]*)?/g, 'on request')
-    .replace(/\d[\d,]*(?:\s*-\s*\d[\d,]*)?\s*(?:\+)?\s*(?:SAR|ريال(?:\s+سعودي)?|ر\.س)/gi, 'after inspection');
+  text.replace(/\$\s*\d[\d,]*(?:\s*-\s*\$?\d[\d,]*)?/g, lang === 'ar' ? 'حسب الفحص' : 'on request');
 
 const safeContent = sanitizeMoney(content || '');
 

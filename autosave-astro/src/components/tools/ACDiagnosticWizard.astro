@@ -5,7 +5,10 @@
  */
 import { diagnosticTree } from '../../data/diagnostic-tree';
 import type { Language } from '../../lib/i18n';
-import { WHATSAPP_NUMBER } from '../../lib/whatsapp';
+import {
+  WHATSAPP_NUMBER,
+  getDiagnosticFallbackWhatsAppUrl,
+} from '../../lib/whatsapp';
 
 interface Props {
   lang: Language;
@@ -13,13 +16,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const isAr = lang === 'ar';
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const endpoint = `${base}/data/diagnostic-tree-${lang}.json`;
+const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
 ---
 
 <div
   class="w-full rounded-2xl border border-primary/20 bg-card p-5 sm:p-8 shadow-xl"
   id="ac-diagnostic-wizard"
   data-lang={lang}
-  data-tree={JSON.stringify(diagnosticTree)}
+  data-endpoint={endpoint}
   data-whatsapp={WHATSAPP_NUMBER}
 >
   {/* Step Indicator Header */}
@@ -54,6 +60,37 @@ const isAr = lang === 'ar';
     </div>
   </div>
 
+  {/* Loading Indicator */}
+  <div
+    id="diag-loading"
+    role="status"
+    aria-live="polite"
+    class="hidden mb-4 flex items-center gap-2 rounded-xl border border-border bg-secondary/40 px-4 py-3 text-xs font-medium text-muted-foreground"
+  >
+    <span class="size-3.5 rounded-full border-2 border-primary border-t-transparent animate-spin shrink-0"></span>
+    <span>{isAr ? 'جاري تحميل بيانات التشخيص الذكي...' : 'Loading diagnostic decision tree...'}</span>
+  </div>
+
+  {/* Error & Retry State */}
+  <div
+    id="diag-error"
+    role="alert"
+    class="hidden mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-900 dark:text-rose-200"
+  >
+    <span>
+      {isAr
+        ? 'تعذر تحميل بيانات التشخيص. يرجى التحقق من الاتصال والمحاولة مرة أخرى.'
+        : 'Unable to load diagnostic data. Please check your connection and try again.'}
+    </span>
+    <button
+      type="button"
+      id="diag-retry-btn"
+      class="inline-flex items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-rose-700 active:scale-95"
+    >
+      {isAr ? 'إعادة المحاولة' : 'Retry'}
+    </button>
+  </div>
+
   {/* STEP 1: Select Primary Symptom */}
   <div id="diag-step-1" class="space-y-4">
     <h4 class="text-sm font-bold text-foreground uppercase tracking-wider">
@@ -80,6 +117,27 @@ const isAr = lang === 'ar';
         </button>
       ))}
     </div>
+
+    {/* Quick WhatsApp Fallback Bar (Step 1) */}
+    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
+      <p class="text-xs text-muted-foreground">
+        {isAr
+          ? 'تفضل التحدث مباشرة مع فني تكييف قبل إكمال الأسئلة؟'
+          : 'Prefer direct help from an AC technician before completing the steps?'}
+      </p>
+      <a
+        id="btn-whatsapp-diag-step1"
+        href={step1FallbackWaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 whitespace-nowrap"
+      >
+        <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+        </svg>
+        <span>{isAr ? 'تواصل سريع عبر واتساب' : 'Quick WhatsApp Help'}</span>
+      </a>
+    </div>
   </div>
 
   {/* STEP 2: Sub-Question */}
@@ -104,6 +162,27 @@ const isAr = lang === 'ar';
 
     <div id="diag-options-container" class="grid gap-3 sm:grid-cols-2">
       {/* Populated dynamically */}
+    </div>
+
+    {/* Quick WhatsApp Fallback Bar (Step 2 - pre-filled with selected symptom) */}
+    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
+      <p class="text-xs text-muted-foreground">
+        {isAr
+          ? 'غير متأكد من الإجابة؟ أرسل هذا العرض مباشرة لفني أوتو سيف عبر واتساب.'
+          : 'Not sure which option fits? Send this symptom directly to an Auto Save technician on WhatsApp.'}
+      </p>
+      <a
+        id="btn-whatsapp-diag-step2"
+        href={step1FallbackWaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 whitespace-nowrap"
+      >
+        <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+        </svg>
+        <span>{isAr ? 'استشر فني حول هذا العطل' : 'Ask a Technician About This'}</span>
+      </a>
     </div>
   </div>
 
@@ -177,6 +256,8 @@ const isAr = lang === 'ar';
           href="#"
           target="_blank"
           rel="noopener noreferrer"
+          data-wa-location="tool_cta"
+          data-wa-tool="ac_diagnostic"
           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-95"
         >
           <svg class="size-4 fill-current" viewBox="0 0 24 24">
@@ -190,17 +271,26 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import type {
+    LocalizedDiagnosticResult,
+    LocalizedPrimarySymptomNode,
+  } from '../../data/diagnostic-tree';
+  import { fetchWidgetData, hasCachedWidgetData } from '../../lib/widget-data-loader';
+  import { getDiagnosticFallbackWhatsAppUrl } from '../../lib/whatsapp';
+  import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
+
   function initACWizard() {
     const root = document.getElementById('ac-diagnostic-wizard');
-    if (!root) return;
+    if (!root || root.dataset.wizardInitialized === 'true') return;
+    root.dataset.wizardInitialized = 'true';
 
-    const lang = root.dataset.lang || 'ar';
+    const lang = root.dataset.lang === 'en' ? 'en' : 'ar';
     const isAr = lang === 'ar';
-    const rawTree = root.dataset.tree;
+    const endpoint = root.dataset.endpoint;
     const whatsapp = root.dataset.whatsapp || '966537133080';
-    if (!rawTree) return;
+    if (!endpoint) return;
 
-    const tree = JSON.parse(rawTree);
+    root.dataset.initialized = 'true';
 
     const step1El = document.getElementById('diag-step-1');
     const step2El = document.getElementById('diag-step-2');
@@ -212,11 +302,30 @@ const isAr = lang === 'ar';
 
     const questionTextEl = document.getElementById('diag-question-text');
     const optionsContainer = document.getElementById('diag-options-container');
+    const loadingEl = document.getElementById('diag-loading');
+    const errorEl = document.getElementById('diag-error');
+    const retryBtn = document.getElementById('diag-retry-btn');
+    const step2WaBtn = document.getElementById('btn-whatsapp-diag-step2') as HTMLAnchorElement | null;
 
     const backStep1Btn = document.getElementById('btn-back-step-1');
     const restartBtn = document.getElementById('btn-restart-diag');
 
-    let currentSymptom: any = null;
+    let tree: LocalizedPrimarySymptomNode[] | null = null;
+    let currentSymptom: LocalizedPrimarySymptomNode | null = null;
+    let pendingSymptomId: string | null = null;
+    let lastResultCategory = 'diagnostic_report';
+
+    const waReportBtn = document.getElementById('btn-whatsapp-diag-report');
+    if (waReportBtn) {
+      waReportBtn.addEventListener('click', (event) => {
+        trackToolBookingClick(event, {
+          toolName: 'ac_diagnostic',
+          language: lang,
+          resultCategory: lastResultCategory,
+          ctaLocation: 'tool_cta',
+        });
+      });
+    }
 
     function setStep(stepNumber: number) {
       if (!step1El || !step2El || !step3El) return;
@@ -232,39 +341,79 @@ const isAr = lang === 'ar';
       }
     }
 
+    function openSymptom(symId: string) {
+      if (!tree) return;
+      currentSymptom = tree.find((t) => t.id === symId) ?? null;
+      if (!currentSymptom) return;
+
+      // Populate Step 2
+      if (questionTextEl && optionsContainer) {
+        questionTextEl.textContent = currentSymptom.subQuestion.question;
+        optionsContainer.innerHTML = '';
+
+        currentSymptom.subQuestion.options.forEach((opt) => {
+          const optBtn = document.createElement('button');
+          optBtn.type = 'button';
+          optBtn.className =
+            'flex flex-col items-start rounded-xl border border-border bg-card p-4 text-start transition hover:border-primary hover:bg-primary/5 active:scale-[0.98] group';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'text-sm font-bold text-foreground group-hover:text-primary transition-colors';
+          labelSpan.textContent = opt.label;
+          optBtn.appendChild(labelSpan);
+
+          optBtn.onclick = () => renderResult(opt.result);
+          optionsContainer.appendChild(optBtn);
+        });
+      }
+
+      if (step2WaBtn) {
+        step2WaBtn.href = getDiagnosticFallbackWhatsAppUrl(lang, currentSymptom.title);
+      }
+
+      setStep(2);
+    }
+
+    async function loadTree() {
+      if (!endpoint) return;
+      errorEl?.classList.add('hidden');
+      if (!hasCachedWidgetData(endpoint)) {
+        loadingEl?.classList.remove('hidden');
+      }
+
+      try {
+        tree = await fetchWidgetData<LocalizedPrimarySymptomNode[]>(endpoint);
+        loadingEl?.classList.add('hidden');
+        errorEl?.classList.add('hidden');
+
+        if (pendingSymptomId) {
+          const symId = pendingSymptomId;
+          pendingSymptomId = null;
+          openSymptom(symId);
+        }
+      } catch {
+        loadingEl?.classList.add('hidden');
+        errorEl?.classList.remove('hidden');
+      }
+    }
+
     // Bind Step 1 Buttons
     const symptomButtons = root.querySelectorAll('.diag-symptom-btn');
     symptomButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const symId = btn.getAttribute('data-symptom-id');
-        currentSymptom = tree.find((t: any) => t.id === symId);
-        if (!currentSymptom) return;
+        if (!symId) return;
 
-        // Populate Step 2
-        if (questionTextEl && optionsContainer) {
-          questionTextEl.textContent = isAr ? currentSymptom.subQuestion.questionAr : currentSymptom.subQuestion.questionEn;
-          optionsContainer.innerHTML = '';
-
-          currentSymptom.subQuestion.options.forEach((opt: any) => {
-            const optBtn = document.createElement('button');
-            optBtn.type = 'button';
-            optBtn.className =
-              'flex flex-col items-start rounded-xl border border-border bg-card p-4 text-start transition hover:border-primary hover:bg-primary/5 active:scale-[0.98] group';
-            optBtn.innerHTML = `
-              <span class="text-sm font-bold text-foreground group-hover:text-primary transition-colors">
-                ${isAr ? opt.labelAr : opt.labelEn}
-              </span>
-            `;
-            optBtn.onclick = () => renderResult(opt.result);
-            optionsContainer.appendChild(optBtn);
-          });
+        if (tree) {
+          openSymptom(symId);
+        } else {
+          pendingSymptomId = symId;
+          void loadTree();
         }
-
-        setStep(2);
       });
     });
 
-    function renderResult(result: any) {
+    function renderResult(result: LocalizedDiagnosticResult) {
       const causeEl = document.getElementById('res-primary-cause');
       const confBadge = document.getElementById('res-confidence-badge');
       const sevBadge = document.getElementById('res-severity-badge');
@@ -273,13 +422,13 @@ const isAr = lang === 'ar';
       const explEl = document.getElementById('res-explanation');
       const warnBox = document.getElementById('res-warning-box');
       const warnText = document.getElementById('res-warning-text');
-      const waBtn = document.getElementById('btn-whatsapp-diag-report') as HTMLAnchorElement;
+      const waBtn = document.getElementById('btn-whatsapp-diag-report') as HTMLAnchorElement | null;
 
-      const cause = isAr ? result.primaryCauseAr : result.primaryCauseEn;
-      const cost = isAr ? result.costEstimateAr : result.costEstimateEn;
-      const diy = isAr ? result.diyCheckAr : result.diyCheckEn;
-      const expl = isAr ? result.explanationAr : result.explanationEn;
-      const warn = isAr ? result.warningAr : result.warningEn;
+      const cause = result.primaryCause;
+      const cost = result.costEstimate;
+      const diy = result.diyCheck;
+      const expl = result.explanation;
+      const warn = result.warning;
 
       if (causeEl) causeEl.textContent = cause;
       if (confBadge) confBadge.textContent = `${result.confidencePercent}% ${isAr ? 'احتمال العطل' : 'Confidence'}`;
@@ -299,10 +448,17 @@ const isAr = lang === 'ar';
 
       if (waBtn) {
         const msg = isAr
-          ? `السلام عليكم ورحمه الله وبركاته\nقمت بإجراء فحص مكيف السيارة عبر موقع أوتو سيف وهذه النتيجة:\n- العرض: ${currentSymptom?.titleAr}\n- التشخيص المحتمل: ${cause}\n- التكلفة التقديرية: ${cost}\nأرغب بحجز موعد فحص وتأكيد الإصلاح في ورشة الرياض.`
-          : `Hello Auto Save KSA,\nI completed the online AC diagnostic test:\n- Symptom: ${currentSymptom?.titleEn}\n- Probable Fault: ${cause}\n- Cost Estimate: ${cost}\nI would like to book an inspection appointment at your Riyadh workshop.`;
+          ? `السلام عليكم ورحمه الله وبركاته\nقمت بإجراء فحص مكيف السيارة عبر موقع أوتو سيف وهذه النتيجة:\n- العرض: ${currentSymptom?.title}\n- التشخيص المحتمل: ${cause}\n- التكلفة التقديرية: ${cost}\nأرغب بحجز موعد فحص وتأكيد الإصلاح في ورشة الرياض.`
+          : `Hello Auto Save KSA,\nI completed the online AC diagnostic test:\n- Symptom: ${currentSymptom?.title}\n- Probable Fault: ${cause}\n- Cost Estimate: ${cost}\nI would like to book an inspection appointment at your Riyadh workshop.`;
         waBtn.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`;
       }
+
+      lastResultCategory = result.id || currentSymptom?.id || 'diagnostic_report';
+      trackToolResultGenerated({
+        toolName: 'ac_diagnostic',
+        language: lang,
+        resultCategory: lastResultCategory,
+      });
 
       setStep(3);
     }
@@ -314,6 +470,12 @@ const isAr = lang === 'ar';
     if (restartBtn) {
       restartBtn.onclick = () => setStep(1);
     }
+
+    retryBtn?.addEventListener('click', () => {
+      void loadTree();
+    });
+
+    void loadTree();
   }
 
   document.addEventListener('DOMContentLoaded', initACWizard);

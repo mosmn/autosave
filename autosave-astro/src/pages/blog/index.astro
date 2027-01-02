@@ -1,6 +1,7 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
 import BlogCard from '../../components/blog/BlogCard.astro';
+import CommercialHubBanner from '../../components/CommercialHubBanner.astro';
 import { getContentByLanguage } from '../../lib/content';
 import { getBlogPosts, getAllCategories, getAllTags } from '../../lib/blog-data';
 
@@ -15,8 +16,8 @@ const remainingPosts = posts.slice(1);
 ---
 
 <PageLayout
-  title="مدونة صيانة تكييف السيارات ومكيف السيارة | نصائح قطع الغيار"
-  description="مقالات SEO عن صيانة تكييف السيارات وإصلاح مكيف السيارة وقطع الغيار: كمبروسر، فريون، فلتر المقصورة، وأفضل ورشة في الرياض."
+  title="مدونة صيانة تكييف السيارات ونصائح قطع الغيار | اوتو سيف"
+  description="أدلة عملية ومقالات متخصصة في صيانة مكيفات السيارات بالرياض: أسباب ضعف التبريد، فحص تسريب الفريون، صيانة الكمبروسر، ونصائح فلتر المقصورة."
   lang={lang}
   keywords={['مدونة صيانة تكييف السيارات', 'إصلاح مكيف السيارة', 'قطع غيار تكييف السيارات', 'كمبروسر المكيف', 'أفضل ورشة في الرياض']}
 >
@@ -89,4 +90,6 @@ const remainingPosts = posts.slice(1);
       </div>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>
