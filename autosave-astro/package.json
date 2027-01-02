@@ -4,8 +4,9 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/move-noindex-to-backup.mjs && node scripts/verify-widget-payloads.mjs",
+    "build": "astro build && node scripts/move-noindex-to-backup.mjs && node scripts/verify-widget-payloads.mjs && node scripts/check-header-budget.mjs",
     "verify:payloads": "node scripts/verify-widget-payloads.mjs",
+    "check:header": "node scripts/check-header-budget.mjs",
     "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs",
     "deploy:dist": "pnpm build:dist",
     "audit:trailing-slash": "node scripts/check-trailing-slash-links.mjs",
