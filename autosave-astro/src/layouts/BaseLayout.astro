@@ -2,6 +2,7 @@
 import SEO from '../components/SEO.astro';
 import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
 import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import LiveAnnouncer from '../components/LiveAnnouncer.astro';
 import type { Language } from '../lib/i18n';
 import { getContentByLanguage } from '../lib/content';
 import { normalizeSeoMeta } from '../lib/seo-meta-normalization';
@@ -149,6 +150,7 @@ const localeFontPreloads =
       <slot />
     </main>
     <slot name="footer" />
+    <LiveAnnouncer />
 
     {/* Consolidated shared UI module (scroll-reveal + WhatsApp delegation) */}
     <script>

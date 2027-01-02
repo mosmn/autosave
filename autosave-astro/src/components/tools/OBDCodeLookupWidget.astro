@@ -273,6 +273,7 @@ const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
 </div>
 
 <script>
+  import { announceStatus } from '../../lib/live-announcer';
   import { getObdEmptyStateWhatsAppUrl } from '../../lib/whatsapp';
   import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
 
@@ -430,6 +431,7 @@ const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
   }
 
   // Initialize on load & page navigation
-  initOBDLookup();
+  document.addEventListener('DOMContentLoaded', initOBDLookup);
   document.addEventListener('astro:page-load', initOBDLookup);
+  initOBDLookup();
 </script>

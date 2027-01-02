@@ -251,6 +251,7 @@ const riyadhPresets = [
       <button
         type="button"
         id="btn-copy-specs"
+        aria-label={isAr ? 'نسخ بيانات الشحن' : 'Copy Specifications'}
         class="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground transition hover:bg-secondary active:scale-95"
       >
         <svg class="size-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -523,6 +524,9 @@ const riyadhPresets = [
           const textToCopy = `${brandName} ${modelName} (${gen.years})\n${isAr ? 'نوع الفريون' : 'Refrigerant'}: ${gen.refrigerantType}\n${isAr ? 'كمية الفريون' : 'Capacity'}: ${gen.capacityGrams}g (±${gen.toleranceGrams}g)${gen.capacityGramsDualAc ? ` [Dual AC: ${gen.capacityGramsDualAc}g]` : ''}\n${isAr ? 'زيت الكمبروسر' : 'Oil'}: ${gen.oilType} (${gen.oilCapacityMl} ml)\n${isAr ? 'المصدر: أوتو سيف الرياض' : 'Source: Auto Save KSA'} https://autosaveks.com`;
           navigator.clipboard.writeText(textToCopy).then(() => {
             copyText.textContent = isAr ? 'تم النسخ بنجاح!' : 'Copied to Clipboard!';
+            announceStatus(
+              isAr ? 'تم نسخ بيانات الفريون بنجاح.' : 'Specifications copied to clipboard.'
+            );
             setTimeout(() => {
               copyText.textContent = isAr ? 'نسخ بيانات الشحن' : 'Copy Specifications';
             }, 2500);

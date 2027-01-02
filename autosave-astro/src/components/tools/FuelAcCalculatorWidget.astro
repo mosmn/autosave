@@ -294,6 +294,7 @@ const initialWaUrl = getFuelCalculatorWhatsAppUrl(lang, {
 
 <script>
   import { calculateAcFuelCost } from '../../data/fuel-ac-calculator';
+  import { announceStatus } from '../../lib/live-announcer';
   import { getFuelCalculatorWhatsAppUrl } from '../../lib/whatsapp';
   import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
 
@@ -416,9 +417,10 @@ const initialWaUrl = getFuelCalculatorWhatsAppUrl(lang, {
     dailyKmInput.addEventListener('input', () => recalculate(true, true));
     trafficInput.addEventListener('input', () => recalculate(true, true));
 
-    recalculate();
+    recalculate(false);
   }
 
-  initFuelCalculator();
+  document.addEventListener('DOMContentLoaded', initFuelCalculator);
   document.addEventListener('astro:page-load', initFuelCalculator);
+  initFuelCalculator();
 </script>
