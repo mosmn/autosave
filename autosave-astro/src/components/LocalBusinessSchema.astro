@@ -4,6 +4,8 @@
  * Injected into the <head> of every page for Google rich snippets & local map packs.
  */
 
+import { BUSINESS_INFO } from '../lib/business-info';
+
 interface Props {
   lang: 'ar' | 'en';
 }
@@ -11,6 +13,7 @@ interface Props {
 const { lang } = Astro.props;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
 const businessName = lang === 'ar' ? 'اوتو سيف - صيانة مكيف السيارة' : 'Auto Save - Car AC Service';
+const localizedAddress = BUSINESS_INFO.address[lang];
 
 const schema = {
   '@context': 'https://schema.org',
@@ -20,31 +23,29 @@ const schema = {
   'name': businessName,
   'image': `${site}/og-image.jpg`,
   'url': site,
-  'telephone': '+966537133080',
+  'telephone': BUSINESS_INFO.telephone,
   'currenciesAccepted': 'SAR',
   'availableLanguage': ['ar', 'en'],
   'address': {
     '@type': 'PostalAddress',
-    'streetAddress': lang === 'ar' ? 'حي الصناعية القديمة' : 'Old Industrial District',
-    'addressLocality': lang === 'ar' ? 'الرياض' : 'Riyadh',
-    'addressRegion': lang === 'ar' ? 'الرياض' : 'Riyadh',
-    'addressCountry': 'SA',
+    'streetAddress': localizedAddress.streetAddress,
+    'addressLocality': localizedAddress.addressLocality,
+    'addressRegion': localizedAddress.addressRegion,
+    'addressCountry': BUSINESS_INFO.address.countryCode,
   },
   'geo': {
     '@type': 'GeoCoordinates',
-    'latitude': 24.7136,
-    'longitude': 46.6753,
+    'latitude': BUSINESS_INFO.geo.latitude,
+    'longitude': BUSINESS_INFO.geo.longitude,
   },
   'priceRange': lang === 'ar' ? 'حسب الفحص' : 'On request',
-  'openingHours': 'Sa-Th 08:00-20:00',
-  'openingHoursSpecification': [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-      opens: '08:00',
-      closes: '20:00',
-    },
-  ],
+  'openingHours': BUSINESS_INFO.hours.schemaOpeningHours,
+  'openingHoursSpecification': BUSINESS_INFO.hours.specification.map((spec) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: [...spec.dayOfWeek],
+    opens: spec.opens,
+    closes: spec.closes,
+  })),
   'description':
     lang === 'ar'
       ? 'ورشة متخصصة في مكيف السيارة في حي الصناعية القديمة بالرياض، مع فريق فني محترف وأسعار مناسبة وخدمات فحص وصيانة وإصلاح شاملة.'

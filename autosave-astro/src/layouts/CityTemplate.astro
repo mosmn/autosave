@@ -10,6 +10,7 @@ import ServiceList from '../components/programmatic/ServiceList.astro';
 import FAQSection from '../components/programmatic/FAQSection.astro';
 import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
+import WorkshopLocationCard from '../components/WorkshopLocationCard.astro';
 import type { City } from '../data/cities';
 import { services } from '../data/services';
 import type { Language } from '../lib/i18n';
@@ -36,7 +37,7 @@ const pageTitle = isAr
   : `Car AC Repair in ${cityName} | Auto Save`;
 
 const pageDescription = isAr
-  ? `ورشة سيارات في ${cityName} لخدمات مكيفات سيارات وتكييف سيارات تشمل تصليح مكيفات، فحص ليزر، وتعبئة فريون السيارة مع ضمان أفضل سعر.`
+  ? `ورشة اوتو سيف في ${cityName} لصيانة وإصلاح مكيفات السيارات: فحص تسريب الفريون بالليزر، شحن الفريون، وإصلاح الكمبروسر بقطع أصلية وضمان معتمد.`
   : `Car AC repair and maintenance services in ${cityName}, ${regionName}. Freon recharge, compressor replacement, leak detection and more. Best price guarantee.`;
 
 const leakLaserKeywordsAr = [
@@ -61,8 +62,7 @@ const heroTitle = isAr
   : `Car AC Repair in ${cityName}`;
 
 const breadcrumbs = [
-  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en' },
-  { label: isAr ? 'الخدمات' : 'Services', href: isAr ? '/services' : '/en/services' },
+  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en/' },
   { label: cityName },
 ];
 
@@ -98,30 +98,6 @@ const cityNeighborhoodIntentParagraph = isAr
   : city.neighborhoods.length > 0
     ? `In ${cityName}, we cover multiple service zones such as ${neighborhoodSampleEn}, with the same inspection and quality standards for every AC request.`
     : `In ${cityName}, we provide AC inspection and repair services with post-service performance checks to ensure stable cooling in local conditions.`;
-
-const citySchema = {
-  '@context': 'https://schema.org',
-  '@type': 'AutoRepair',
-  name: isAr ? `اوتو سيف - ${cityName}` : `Auto Save - ${cityName}`,
-  description: pageDescription,
-  url: Astro.url.href,
-  areaServed: {
-    '@type': 'City',
-    name: cityName,
-  },
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: isAr ? `خدمات مكيف السيارة في ${cityName}` : `Car AC Services in ${cityName}`,
-    itemListElement: cityServiceLinks.slice(0, 4).map((link) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        name: link.title,
-        url: link.href,
-      },
-    })),
-  },
-};
 
 const cityPrimaryTextLength =
   pageDescription.length +
@@ -215,6 +191,12 @@ const noindexThinCity = shouldNoindexThinContent({
           </div>
         </div>
       </div>
+
+      {city.slug === 'riyadh' && (
+        <div class="mt-10">
+          <WorkshopLocationCard lang={lang} headingLevel="h3" />
+        </div>
+      )}
     </div>
   </section>
 
@@ -302,6 +284,4 @@ const noindexThinCity = shouldNoindexThinContent({
 
   {/* CTA */}
   <CTAWhatsApp lang={lang} message={whatsappMessage} />
-
-  <script type="application/ld+json" set:html={JSON.stringify(citySchema)} />
 </PageLayout>

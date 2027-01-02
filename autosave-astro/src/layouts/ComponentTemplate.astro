@@ -27,13 +27,12 @@ const isAr = lang === 'ar';
 
 const compName = isAr ? component.nameAr : component.nameEn;
 
+const enCompName = /^Car AC\b|^AC\b/i.test(compName) ? compName : `Car AC ${compName}`;
 const pageTitle = isAr
-  ? `${compName} لمكيف السيارة وتكييف السيارات | اوتو سيف`
-  : `Car AC ${compName} | Auto Save`;
+  ? `${compName} — الأعراض والاستبدال | اوتو سيف`
+  : `${enCompName}: Signs & Replacement | Auto Save`;
 
-const pageDescription = isAr
-  ? `${component.descriptionAr} هذه الصفحة مخصصة لصيانة تكييف السيارات وإصلاح مكيف السيارة لجميع السيارات في الرياض.`
-  : component.descriptionEn;
+const pageDescription = isAr ? component.descriptionAr : component.descriptionEn;
 
 const defaultKeywordsAr = [`${compName}`, `${compName} مكيف السيارة`, `صيانة تكييف السيارات`, `سعر ${compName}`];
 const defaultKeywordsEn = [
@@ -46,8 +45,8 @@ const pageKeywords = isAr
   : [...defaultKeywordsEn, ...(component.keywordsEn ?? [])];
 
 const breadcrumbs = [
-  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en' },
-  { label: isAr ? 'قطع الغيار' : 'Parts', href: isAr ? '/parts' : '/en/parts' },
+  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en/' },
+  { label: isAr ? 'قطع الغيار' : 'Parts', href: isAr ? '/services/riyadh/' : '/en/services/riyadh/' },
   { label: compName },
 ];
 
