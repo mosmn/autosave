@@ -121,6 +121,12 @@ const fontUrl =
       })();
     </script>
 
+    {/* Unified client-side dataLayer & GA4 WhatsApp conversion tracker */}
+    <script>
+      import { initWhatsAppTracker } from '../lib/analytics';
+      initWhatsAppTracker();
+    </script>
+
         {/* WhatsApp force-send interception + Arabic greeting — Arabic pages only. */}
     {lang === 'ar' && (
       <script is:inline>
@@ -159,7 +165,8 @@ const fontUrl =
             try {
               var url = new URL(href, window.location.origin);
               var phone = url.pathname.replace(/^\//, '');
-              return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(ARABIC_GREETING);
+              var existingText = extractMessageFromHref(href);
+              return 'https://wa.me/' + phone + '?text=' + encodeURIComponent(prependGreeting(existingText));
             } catch (e) { return href; }
           }
 
@@ -169,7 +176,7 @@ const fontUrl =
           }
 
           // Intercept WhatsApp <a> links on Arabic pages:
-          // Redirect with the Arabic greeting as the message, no confirm dialog.
+          // Prepend the Arabic greeting while preserving any prefilled booking context.
           document.addEventListener('click', function(e) {
             var el = e.target;
             while (el && el !== document) {
@@ -177,7 +184,8 @@ const fontUrl =
               if (el.tagName === 'A' && isWhatsAppLink(el)) {
                 e.preventDefault(); e.stopPropagation();
                 var orig = el.getAttribute('href') || '';
-                saveChatIntent(ARABIC_GREETING);
+                var composedText = prependGreeting(extractMessageFromHref(orig));
+                saveChatIntent(composedText);
                 var nu = buildWhatsAppUrlWithGreeting(orig);
                 window.open(nu, '_blank', 'noopener,noreferrer');
                 return;
