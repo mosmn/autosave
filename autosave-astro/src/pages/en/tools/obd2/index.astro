@@ -1,10 +1,10 @@
 ---
 import PageLayout from '../../../../layouts/PageLayout.astro';
 import OBDCodeLookupWidget from '../../../../components/tools/OBDCodeLookupWidget.astro';
+import ToolWhatsAppBanner from '../../../../components/tools/ToolWhatsAppBanner.astro';
 import FreonSchema from '../../../../components/tools/FreonSchema.astro';
 import CommercialHubBanner from '../../../../components/CommercialHubBanner.astro';
 import { getAllOBDCodes } from '../../../../data/obd-codes';
-import { WHATSAPP_NUMBER } from '../../../../lib/whatsapp';
 
 const lang = 'en' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
@@ -170,6 +170,15 @@ const faqs = [
           </details>
         ))}
       </div>
+      <ToolWhatsAppBanner
+        lang={lang}
+        class="mt-10"
+        badge="OBD-II AC Diagnostics in Riyadh"
+        heading="Need an Expert to Verify Your AC Trouble Codes?"
+        description="Avoid unnecessary sensor replacements. Book a live OEM-level HVAC diagnostic scan with Auto Save specialists in Riyadh and get a clear technical report."
+        buttonLabel="Book Diagnostic Scan on WhatsApp"
+        whatsappMessage="Hello Auto Save team, I would like to book an OBD-II car AC diagnostic scan at your Riyadh workshop."
+      />
     </div>
   </section>
 

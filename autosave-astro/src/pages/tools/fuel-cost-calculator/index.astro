@@ -1,10 +1,10 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import FuelAcCalculatorWidget from '../../../components/tools/FuelAcCalculatorWidget.astro';
+import ToolWhatsAppBanner from '../../../components/tools/ToolWhatsAppBanner.astro';
 import FreonSchema from '../../../components/tools/FreonSchema.astro';
 import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { SAUDI_FUEL_PRICES } from '../../../data/fuel-ac-calculator';
-import { WHATSAPP_NUMBER } from '../../../lib/whatsapp';
 
 const lang = 'ar' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
@@ -141,30 +141,15 @@ const faqs = [
       </div>
 
       {/* Workshop Inspection Banner */}
-      <div class="mt-12 rounded-3xl bg-gradient-to-r from-primary/15 via-background to-background border border-primary/30 p-6 sm:p-8">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div>
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 text-xs font-bold text-primary">
-              خدمة فحص كفاءة المكيف بالرياض
-            </span>
-            <h3 class="mt-2 text-xl sm:text-2xl font-bold text-foreground">
-              هل تشعر بضعف عزم السيارة وزيادة ملحوظة في صرفية الوقود؟
-            </h3>
-            <p class="mt-2 text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-              تراكم الأوساخ على رديتر المكيف أو انسداد فلتر الفريون يرفع الضغط الهيدروليكي للكمبروسر إلى مستويات خطيرة تثقل المحرك. تفضل بزيارة فرعنا بالرياض لفحص ضغط الفريون وتنظيف الدورة بأحدث الأجهزة الإلكترونية.
-            </p>
-          </div>
-
-          <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%2C%20%D8%A3%D8%B4%D8%B9%D8%B1%20%D8%A8%D8%AB%D9%82%D9%84%20%D9%81%D9%8A%20%D8%B9%D8%B2%D9%85%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D9%8A%D9%81%20%D9%88%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D8%AD%D8%B5%20%D9%81%D9%8A%20%D8%A3%D9%88%D8%AA%D9%88%20%D8%B3%D9%8A%D9%81.`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="shrink-0 inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-6 py-3.5 text-sm font-bold text-white shadow-md hover:bg-emerald-700 transition-colors"
-          >
-            حجز موعد فحص دورة التكييف
-          </a>
-        </div>
-      </div>
+      <ToolWhatsAppBanner
+        lang={lang}
+        class="mt-12"
+        badge="خدمة فحص كفاءة المكيف بالرياض"
+        heading="هل تشعر بضعف عزم السيارة وزيادة ملحوظة في صرفية الوقود؟"
+        description="تراكم الأوساخ على رديتر المكيف أو انسداد فلتر الفريون يرفع الضغط الهيدروليكي للكمبروسر إلى مستويات خطيرة تثقل المحرك. تفضل بزيارة فرعنا بالرياض لفحص ضغط الفريون وتنظيف الدورة بأحدث الأجهزة الإلكترونية."
+        buttonLabel="حجز موعد فحص دورة التكييف"
+        whatsappMessage="أشعر بثقل في عزم السيارة مع تشغيل المكيف وأرغب بحجز موعد فحص كفاءة دورة التكييف في أوتو سيف بالرياض."
+      />
     </div>
   </section>
 

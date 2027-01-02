@@ -1,10 +1,10 @@
 ---
 import PageLayout from '../../../../layouts/PageLayout.astro';
 import ACDiagnosticWizard from '../../../../components/tools/ACDiagnosticWizard.astro';
+import ToolWhatsAppBanner from '../../../../components/tools/ToolWhatsAppBanner.astro';
 import FreonSchema from '../../../../components/tools/FreonSchema.astro';
 import CommercialHubBanner from '../../../../components/CommercialHubBanner.astro';
 import { diagnosticTree } from '../../../../data/diagnostic-tree';
-import { WHATSAPP_NUMBER } from '../../../../lib/whatsapp';
 
 const lang = 'en' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
@@ -120,6 +120,15 @@ const faqs = [
           </div>
         ))}
       </div>
+      <ToolWhatsAppBanner
+        lang={lang}
+        class="mt-10"
+        badge="Comprehensive Laser Inspection in Riyadh"
+        heading="Need a Precise Mechanical AC Inspection in Riyadh?"
+        description="Visit Auto Save for a full laser leak test and pressure diagnostic report with transparent pricing and written warranty."
+        buttonLabel="Book Your Inspection Now"
+        whatsappMessage="Hello Auto Save team, I would like to book a comprehensive car AC inspection at your Riyadh workshop."
+      />
     </div>
   </section>
 
