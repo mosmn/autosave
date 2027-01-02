@@ -66,7 +66,6 @@ const isCurrentRoute = (href: string) => {
           type="button"
           class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium text-muted-foreground transition-all hover:bg-secondary/70 hover:text-foreground"
           aria-label={content.header.servicesMenu.trigger}
-          aria-haspopup="true"
           aria-expanded="false"
           aria-controls="desktop-menu-services"
           data-menu-trigger="services"
@@ -98,7 +97,6 @@ const isCurrentRoute = (href: string) => {
           type="button"
           class="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 font-medium text-muted-foreground transition-all hover:bg-secondary/70 hover:text-foreground"
           aria-label={content.header.carsMenu.trigger}
-          aria-haspopup="true"
           aria-expanded="false"
           aria-controls="desktop-menu-cars"
           data-menu-trigger="cars"
@@ -164,6 +162,7 @@ const isCurrentRoute = (href: string) => {
         return (
           <a
             href={resolveHeaderHref(item.href)}
+            aria-current={isActive ? 'page' : undefined}
             class:list={[
               "nav-link-hover px-3 py-2 font-medium rounded-lg transition-colors",
               isActive ? "text-primary font-semibold" : "text-muted-foreground hover:text-foreground hover:bg-secondary/60"
@@ -225,7 +224,7 @@ const isCurrentRoute = (href: string) => {
   </div>
 
   {/* Mobile Navigation Drawer (lazily populated on first click) */}
-  <div id="mobile-menu" class="mobile-menu-enter lg:hidden"></div>
+  <div id="mobile-menu" class="mobile-menu-enter lg:hidden" inert aria-hidden="true"></div>
 </header>
 
 <script>

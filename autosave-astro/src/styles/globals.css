@@ -407,11 +407,14 @@ details .faq-answer-inner {
 .mobile-menu-enter {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  visibility: hidden;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.35s;
 }
 
 .mobile-menu-enter.is-open {
   grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
 }
 
 .mobile-menu-enter > div {
@@ -572,6 +575,11 @@ details[data-mobile-submenu][open] .mobile-submenu-panel-inner {
   .installment-slide,
   .installment-slide.is-active,
   .installment-slide.is-leaving {
+  .mobile-menu-enter,
+  .mobile-menu-enter.is-open {
+    transition: none;
+  }
+  .installment-slide {
     animation: none;
     transition: none;
     will-change: auto;
