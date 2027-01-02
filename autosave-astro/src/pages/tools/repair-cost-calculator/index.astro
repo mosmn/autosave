@@ -1,16 +1,16 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
 import RepairCostCalculatorWidget from '../../../components/tools/RepairCostCalculatorWidget.astro';
+import ToolWhatsAppBanner from '../../../components/tools/ToolWhatsAppBanner.astro';
 import FreonSchema from '../../../components/tools/FreonSchema.astro';
 import { serviceJobs, vehicleTiers } from '../../../data/repair-pricing';
-import { WHATSAPP_NUMBER } from '../../../lib/whatsapp';
 
 const lang = 'ar' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
 
 const title = 'حاسبة تكلفة إصلاح مكيف السيارة والتقسيط (تمارا وتابي) | اوتو سيف';
 const description =
-  'احسب التكلفة التقديرية لإصلاح مكيف سيارتك في الرياض: أسعار تغيير الكمبروسر، الثلاجة، والرديتر وتعبئة الفريون، مع خطة تقسيط الفاتورة على 4 دفعات بدون فوائد عبر تابي وتمارا.';
+  'احسب تكلفة إصلاح مكيف سيارتك في الرياض لتغيير الكمبروسر والثلاجة والرديتر وتعبئة الفريون، مع خيار تقسيط الفاتورة على 4 دفعات عبر تابي وتمارا.';
 const keywords = [
   'كم سعر تغيير كمبروسر المكيف',
   'تكلفة تصليح مكيف السيارة الرياض',
@@ -145,6 +145,15 @@ const faqs = [
           </div>
         ))}
       </div>
+      <ToolWhatsAppBanner
+        lang={lang}
+        class="mt-8"
+        badge="تسعيرة معتمدة وتقسيط بدون فوائد"
+        heading="جاهز للحصول على تسعيرة دقيقة وتقسيط عبر تمارا وتابي؟"
+        description="تواصل مع فريق أوتو سيف بالرياض لتأكيد التكلفة النهائية لسيارتك وحجز موعد الصيانة مع ضمان القطع الأصلية والتقسيط على 4 دفعات."
+        buttonLabel="اطلب التسعيرة عبر واتساب"
+        whatsappMessage="أرغب بالحصول على تسعيرة رسمية لصيانة مكيف سيارتي وحجز موعد مع خيار تقسيط تمارا أو تابي في أوتو سيف بالرياض."
+      />
     </div>
   </section>
 </PageLayout>

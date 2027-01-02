@@ -42,8 +42,8 @@ const metaDescription = serviceSeo.description;
 const siteOrigin = Astro.site?.origin ?? 'https://autosaveks.com';
 
 const breadcrumbs = [
-  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en' },
-  { label: isAr ? 'الخدمات' : 'Services', href: isAr ? '/services' : '/en/services' },
+  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en/' },
+  { label: isAr ? 'الخدمات' : 'Services', href: isAr ? '/services/riyadh/' : '/en/services/riyadh/' },
   { label: serviceName },
 ];
 
@@ -272,9 +272,7 @@ const serviceSchema = {
   url: Astro.url.href,
   serviceType: serviceName,
   provider: {
-    '@type': 'AutoRepair',
-    name: isAr ? 'اوتو سيف' : 'Auto Save',
-    url: Astro.site?.origin ?? 'https://autosaveks.com',
+    '@id': `${siteOrigin}/#auto-save-riyadh`,
   },
   areaServed: {
     '@type': 'City',

@@ -38,9 +38,7 @@ const pageTitle = isAr
   ? `${displayName} - فحص واستبدال | اوتو سيف`
   : `${displayName} - Signs & Replacement | Auto Save`;
 
-const pageDescription = isAr
-  ? `${component.descriptionAr} هذه الصفحة مخصصة لصيانة تكييف السيارات وإصلاح مكيف السيارة لجميع السيارات في الرياض.`
-  : component.descriptionEn;
+const pageDescription = isAr ? component.descriptionAr : component.descriptionEn;
 
 const displayNameLower = displayName.toLowerCase();
 const defaultKeywordsAr = [displayName, 'صيانة تكييف السيارات', `سعر ${displayName}`];
@@ -58,8 +56,8 @@ const pageKeywords = Array.from(
 );
 
 const breadcrumbs = [
-  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en' },
-  { label: isAr ? 'قطع الغيار' : 'Parts', href: isAr ? '/parts' : '/en/parts' },
+  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en/' },
+  { label: isAr ? 'قطع الغيار' : 'Parts', href: isAr ? '/services/riyadh/' : '/en/services/riyadh/' },
   { label: compName },
 ];
 
