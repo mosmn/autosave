@@ -3,7 +3,7 @@
  * ServiceList — displays a grid of AC services with links.
  * Used on city pages and brand pages to list available services.
  */
-import type { Language } from '../../lib/i18n';
+import { getLocalizedPath, type Language } from '../../lib/i18n';
 import { services } from '../../data/services';
 
 interface Props {
@@ -37,9 +37,10 @@ const sectionTitle =
 
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {displayServices.map((service, index) => {
-        const href = basePath
-          ? `${basePath}/${service.slug}`
-          : (lang === 'ar' ? `/services/${service.slug}` : `/en/services/${service.slug}`);
+        const rawPath = basePath
+          ? `${basePath.replace(/\/+$/, '')}/${service.slug}`
+          : `/services/${service.slug}`;
+        const href = getLocalizedPath(rawPath, lang);
 
         return (
           <a

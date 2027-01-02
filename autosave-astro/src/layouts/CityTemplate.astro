@@ -12,7 +12,7 @@ import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
 import type { City } from '../data/cities';
 import { services } from '../data/services';
-import type { Language } from '../lib/i18n';
+import { getLocalizedPath, type Language } from '../lib/i18n';
 import { shouldNoindexThinContent } from '../lib/seo-hardening';
 
 interface Props {
@@ -61,7 +61,7 @@ const heroTitle = isAr
   : `Car AC Repair in ${cityName}`;
 
 const breadcrumbs = [
-  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en' },
+  { label: isAr ? 'الرئيسية' : 'Home', href: getLocalizedPath('/', lang) },
   { label: isAr ? 'الخدمات' : 'Services', href: isAr ? '/services' : '/en/services' },
   { label: cityName },
 ];

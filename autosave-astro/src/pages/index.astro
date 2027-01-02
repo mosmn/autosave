@@ -10,6 +10,7 @@ import CtaSection from '../components/home/CtaSection.astro';
 import BlogPreview from '../components/home/BlogPreview.astro';
 import { getContentByLanguage } from '../lib/content';
 import { getBlogPosts } from '../lib/blog-data';
+import { getLocalizedPath } from '../lib/i18n';
 import WebsiteSchema from '../components/WebsiteSchema.astro';
 import FAQSchema from '../components/FAQSchema.astro';
 
@@ -34,32 +35,32 @@ const blogPosts = getBlogPosts(lang).slice(0, 3);
       </p>
       <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <li>
-          <a href="/services/ac-recharge" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="تعبئة فريون السيارة وفريون مكيف">
+          <a href={getLocalizedPath('/services/ac-recharge', lang)} class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="تعبئة فريون السيارة وفريون مكيف">
             تعبئة فريون السيارة وفريون مكيف
           </a>
         </li>
         <li>
-          <a href="/services/leak-detection" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="فحص ليزر وكشف تسريب فريون">
+          <a href={getLocalizedPath('/services/leak-detection', lang)} class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="فحص ليزر وكشف تسريب فريون">
             فحص ليزر وكشف تسريب فريون
           </a>
         </li>
         <li>
-          <a href="/services/ac-diagnostic" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="تصليح مكيفات سيارات بعد التشخيص">
+          <a href={getLocalizedPath('/services/ac-diagnostic', lang)} class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="تصليح مكيفات سيارات بعد التشخيص">
             تصليح مكيفات سيارات بعد التشخيص
           </a>
         </li>
         <li>
-          <a href="/services/ac-cleaning" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="صيانة مكيفات وتكييف سيارات">
+          <a href={getLocalizedPath('/services/ac-cleaning', lang)} class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="صيانة مكيفات وتكييف سيارات">
             صيانة مكيفات وتكييف سيارات
           </a>
         </li>
         <li>
-          <a href="/services/compressor-replacement" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="إصلاح مكيف السيارة وتغيير الكمبروسر">
+          <a href={getLocalizedPath('/services/compressor-replacement', lang)} class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="إصلاح مكيف السيارة وتغيير الكمبروسر">
             إصلاح مكيف السيارة وتغيير الكمبروسر
           </a>
         </li>
         <li>
-          <a href="/contact" class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="حجز ورشة سيارات لصيانة المكيف">
+          <a href={getLocalizedPath('/contact', lang)} class="block rounded-lg border border-border bg-card p-4 text-sm font-semibold text-foreground shadow-sm transition hover:border-primary/40 hover:text-primary" aria-label="حجز ورشة سيارات لصيانة المكيف">
             حجز ورشة سيارات لصيانة المكيف
           </a>
         </li>

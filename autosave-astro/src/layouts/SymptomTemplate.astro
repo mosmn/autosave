@@ -11,7 +11,7 @@ import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
 import PriceTable from '../components/programmatic/PriceTable.astro';
 import type { Symptom } from '../data/symptoms';
-import type { Language } from '../lib/i18n';
+import { getLocalizedPath, type Language } from '../lib/i18n';
 import { symptoms, getSymptomBySlug } from '../data/symptoms';
 import { getComponentBySlug } from '../data/components';
 import { getSymptomSeoByFamily, shouldNoindexThinContent } from '../lib/seo-hardening';
@@ -33,7 +33,7 @@ const pageTitle = symptomSeo.title;
 const metaDescription = symptomSeo.description;
 
 const breadcrumbs = [
-  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en' },
+  { label: isAr ? 'الرئيسية' : 'Home', href: getLocalizedPath('/', lang) },
   { label: isAr ? 'الأعراض' : 'Symptoms', href: isAr ? '/symptoms' : '/en/symptoms' },
   { label: symptomTitle },
 ];
@@ -64,7 +64,7 @@ const relatedSymptomLinks = symptom.relatedSymptomSlugs
   .filter(Boolean)
   .map((s) => ({
     title: isAr ? s!.titleAr : s!.titleEn,
-    href: isAr ? `/symptoms/${s!.slug}` : `/en/symptoms/${s!.slug}`,
+    href: getLocalizedPath(`/symptoms/${s!.slug}`, lang),
     description: isAr ? s!.descriptionAr : s!.descriptionEn,
   }));
 
@@ -74,7 +74,7 @@ const relatedComponentLinks = symptom.relatedComponentSlugs
   .filter(Boolean)
   .map((c) => ({
     title: isAr ? c!.nameAr : c!.nameEn,
-    href: isAr ? `/parts/${c!.slug}` : `/en/parts/${c!.slug}`,
+    href: getLocalizedPath(`/parts/${c!.slug}`, lang),
     description: isAr ? c!.descriptionAr : c!.descriptionEn,
   }));
 
@@ -82,14 +82,14 @@ const allRelatedLinks = [...relatedSymptomLinks, ...relatedComponentLinks];
 const intentHubLinks = [
   {
     title: isAr ? 'تشخيص أعطال المكيف' : 'AC Diagnostic Service',
-    href: isAr ? '/services/ac-diagnostic' : '/en/services/ac-diagnostic',
+    href: getLocalizedPath('/services/ac-diagnostic', lang),
     description: isAr
       ? 'ابدأ بالتشخيص الفني عند تكرار العرض أو تعدد الاحتمالات.'
       : 'Start with professional diagnosis when recurrence or overlap appears.',
   },
   {
     title: isAr ? 'إصلاح تسريب المكيف' : 'AC Leak Repair',
-    href: isAr ? '/services/leak-detection' : '/en/services/leak-detection',
+    href: getLocalizedPath('/services/leak-detection', lang),
     description: isAr
       ? 'مسار مرتبط بالأعراض التي تشير لفقدان كفاءة التبريد أو تغير الضغط.'
       : 'Relevant when symptoms indicate pressure/cooling efficiency loss.',

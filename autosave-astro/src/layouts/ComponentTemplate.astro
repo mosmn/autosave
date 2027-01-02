@@ -11,7 +11,7 @@ import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
 import PriceTable from '../components/programmatic/PriceTable.astro';
 import type { ACComponent } from '../data/components';
-import type { Language } from '../lib/i18n';
+import { getLocalizedPath, type Language } from '../lib/i18n';
 import { components, getComponentBySlug } from '../data/components';
 import { getSymptomBySlug } from '../data/symptoms';
 import { services } from '../data/services';
@@ -46,7 +46,7 @@ const pageKeywords = isAr
   : [...defaultKeywordsEn, ...(component.keywordsEn ?? [])];
 
 const breadcrumbs = [
-  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en' },
+  { label: isAr ? 'الرئيسية' : 'Home', href: getLocalizedPath('/', lang) },
   { label: isAr ? 'قطع الغيار' : 'Parts', href: isAr ? '/parts' : '/en/parts' },
   { label: compName },
 ];
@@ -75,7 +75,7 @@ const relatedSymptomLinks = component.relatedSymptomSlugs
   .filter(Boolean)
   .map((s) => ({
     title: isAr ? s!.titleAr : s!.titleEn,
-    href: isAr ? `/symptoms/${s!.slug}` : `/en/symptoms/${s!.slug}`,
+    href: getLocalizedPath(`/symptoms/${s!.slug}`, lang),
     description: isAr ? s!.descriptionAr : s!.descriptionEn,
   }));
 
@@ -85,7 +85,7 @@ const relatedComponents = components
   .slice(0, 3)
   .map((c) => ({
     title: isAr ? c.nameAr : c.nameEn,
-    href: isAr ? `/parts/${c.slug}` : `/en/parts/${c.slug}`,
+    href: getLocalizedPath(`/parts/${c.slug}`, lang),
     description: isAr ? c.descriptionAr : c.descriptionEn,
   }));
 
@@ -95,7 +95,7 @@ const servicesUsingComponent = services
   .slice(0, 6)
   .map((service) => ({
     title: isAr ? service.nameAr : service.nameEn,
-    href: isAr ? `/services/${service.slug}` : `/en/services/${service.slug}`,
+    href: getLocalizedPath(`/services/${service.slug}`, lang),
     description: isAr ? service.descriptionAr : service.descriptionEn,
   }));
 
