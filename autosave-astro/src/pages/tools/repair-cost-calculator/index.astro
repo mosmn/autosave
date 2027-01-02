@@ -5,6 +5,9 @@ import ToolWhatsAppBanner from '../../../components/tools/ToolWhatsAppBanner.ast
 import FreonSchema from '../../../components/tools/FreonSchema.astro';
 import CommercialHubBanner from '../../../components/CommercialHubBanner.astro';
 import { serviceJobs, vehicleTiers } from '../../../data/repair-pricing';
+import TechnicalGuidanceSection from '../../../components/authority/TechnicalGuidanceSection.astro';
+import GuaranteePolicyCard from '../../../components/authority/GuaranteePolicyCard.astro';
+import CoreServiceLinks from '../../../components/authority/CoreServiceLinks.astro';
 
 const lang = 'ar' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
@@ -126,6 +129,10 @@ const faqs = [
     </div>
   </section>
 
+  <TechnicalGuidanceSection lang={lang} topic="cost-duration-guide" bgClass="bg-background" />
+  <TechnicalGuidanceSection lang={lang} topic="turnaround" bgClass="bg-secondary/30" />
+  <GuaranteePolicyCard lang={lang} variant="compact" bgClass="bg-background" />
+
   {/* FAQs */}
   <section class="py-14 border-t border-border">
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-6">
@@ -159,4 +166,5 @@ const faqs = [
   </section>
 
   <CommercialHubBanner lang={lang} />
+  <CoreServiceLinks lang={lang} context="calculator" bgClass="bg-secondary/30" />
 </PageLayout>

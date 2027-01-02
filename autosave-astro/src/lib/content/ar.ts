@@ -1,6 +1,9 @@
 import { getPricingData } from '../../data/pricing';
 
 const arPricing = getPricingData('ar');
+import { WORKSHOP_AUTHORITY } from '../../data/workshop-authority';
+
+const arGuarantee = WORKSHOP_AUTHORITY.ar.guarantee;
 
 export const arContent = {
   header: {

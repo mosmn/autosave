@@ -4,6 +4,9 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import WorkshopLocationCard from '../../components/WorkshopLocationCard.astro';
 import CommercialHubBanner from '../../components/CommercialHubBanner.astro';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
+import TechnicalGuidanceSection from '../../components/authority/TechnicalGuidanceSection.astro';
+import GuaranteePolicyCard from '../../components/authority/GuaranteePolicyCard.astro';
+import CoreServiceLinks from '../../components/authority/CoreServiceLinks.astro';
 
 const lang = 'en' as const;
 const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
@@ -147,6 +150,11 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
       </div>
     </div>
   </section>
+
+  <TechnicalGuidanceSection lang={lang} topic="equipment" bgClass="bg-background" />
+  <TechnicalGuidanceSection lang={lang} topic="turnaround" bgClass="bg-secondary/40" />
+  <GuaranteePolicyCard lang={lang} variant="compact" bgClass="bg-background" />
+  <CoreServiceLinks lang={lang} context="workshop" bgClass="bg-secondary/40" />
 
   <script>
     const btn = document.getElementById('load-more-btn') as HTMLButtonElement | null;

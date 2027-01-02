@@ -7,6 +7,12 @@ import BnplPaymentBox from '../../components/pricing/BnplPaymentBox.astro';
 import BnplModal from '../../components/pricing/BnplModal.astro';
 import { getPricingData } from '../../data/pricing';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
+import { getLocalizedPath } from '../../lib/i18n';
+import { getWorkshopAuthority } from '../../data/workshop-authority';
+import WorkshopDiagnosticWorkflow from '../../components/authority/WorkshopDiagnosticWorkflow.astro';
+import TechnicalGuidanceSection from '../../components/authority/TechnicalGuidanceSection.astro';
+import GuaranteePolicyCard from '../../components/authority/GuaranteePolicyCard.astro';
+import CoreServiceLinks from '../../components/authority/CoreServiceLinks.astro';
 import { getTabbyUrl, getTamaraUrl } from '../../lib/payments';
 
 const lang = 'en' as const;
@@ -14,6 +20,8 @@ const content = getContentByLanguage(lang);
 const contact = content.contact;
 const pricingData = getPricingData(lang);
 const [dropOffPlan, pickupPlan] = pricingData.plans;
+const guarantee = getWorkshopAuthority(lang).guarantee;
+const pricingHref = getLocalizedPath('/pricing', lang);
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const generalWhatsappUrl = getGeneralContactWhatsAppUrl(lang);
@@ -114,7 +122,11 @@ const workshopHours = BUSINESS_INFO.hours[lang];
             </div>
           </div>
 
-          <p class="mt-5 text-xs text-muted-foreground">{contact.pricingNote}</p>
+          <p class="mt-5 text-xs text-muted-foreground leading-relaxed">
+            For current Drop-Off and Pickup &amp; Return service fee details, please visit our{' '}
+            <a href={pricingHref} class="font-semibold text-primary underline hover:no-underline">pricing page</a>.
+            Parts and labor are quoted transparently after technical inspection.
+          </p>
 
           {/* WhatsApp direct */}
           <div class="mt-8 rounded-xl border border-border bg-secondary/40 p-7">
@@ -227,4 +239,9 @@ const workshopHours = BUSINESS_INFO.hours[lang];
     </div>
   </section>
   <BnplModal lang={lang} />
+
+  <WorkshopDiagnosticWorkflow lang={lang} variant="compact" bgClass="bg-secondary/30" />
+  <TechnicalGuidanceSection lang={lang} topic="turnaround" bgClass="bg-background" />
+  <GuaranteePolicyCard lang={lang} variant="compact" bgClass="bg-secondary/30" />
+  <CoreServiceLinks lang={lang} context="contact" bgClass="bg-background" />
 </PageLayout>

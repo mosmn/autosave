@@ -1,6 +1,9 @@
 import { getPricingData } from '../../data/pricing';
 
 const enPricing = getPricingData('en');
+import { WORKSHOP_AUTHORITY } from '../../data/workshop-authority';
+
+const enGuarantee = WORKSHOP_AUTHORITY.en.guarantee;
 
 export const enContent = {
   header: {
@@ -358,7 +361,7 @@ export const enContent = {
       {
         title: "Workshop team",
         description:
-          "In the workshop we provide sloutions based on your car make, model, and issue type.",
+          "In the workshop we provide solutions based on your car make, model, and issue type.",
       },
       {
         title: "Quality Verification",
