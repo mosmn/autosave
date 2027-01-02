@@ -1,4 +1,7 @@
+import type { ImageMetadata } from 'astro';
 import type { Language } from '../lib/i18n';
+import tabbyLogo from '../assets/images/tabby.png';
+import tammaraLogo from '../assets/images/tammara.png';
 
 export type PricingPlanId = 'drop-off' | 'pickup';
 export type BnplProviderId = 'tabby' | 'tamara';
@@ -60,7 +63,7 @@ export interface PriceGuaranteeContent {
 export interface BnplProvider {
   id: BnplProviderId;
   name: string;
-  logoSrc: string;
+  logoSrc: ImageMetadata;
   logoAlt: string;
   buttonAriaLabel: string;
   staticBadgeLabel: string;
@@ -254,7 +257,7 @@ export const PRICING_DATA: Record<Language, PricingLocaleContent> = {
         {
           id: 'tabby',
           name: 'تابي',
-          logoSrc: '/images/tabby.png',
+          logoSrc: tabbyLogo,
           logoAlt: 'شعار تابي للتقسيط بدون فوائد',
           buttonAriaLabel: 'عرض تفاصيل التقسيط على 4 دفعات عبر تابي',
           staticBadgeLabel: 'متاح التقسيط عبر تابي في السعودية',
@@ -263,7 +266,7 @@ export const PRICING_DATA: Record<Language, PricingLocaleContent> = {
         {
           id: 'tamara',
           name: 'تمارا',
-          logoSrc: '/images/tammara.png',
+          logoSrc: tammaraLogo,
           logoAlt: 'شعار تمارا للتقسيط بدون فوائد',
           buttonAriaLabel: 'عرض تفاصيل التقسيط على 4 دفعات عبر تمارا',
           staticBadgeLabel: 'متاح التقسيط عبر تمارا في السعودية',
@@ -454,7 +457,7 @@ export const PRICING_DATA: Record<Language, PricingLocaleContent> = {
         {
           id: 'tabby',
           name: 'Tabby',
-          logoSrc: '/images/tabby.png',
+          logoSrc: tabbyLogo,
           logoAlt: 'Tabby interest-free installments logo',
           buttonAriaLabel: 'View 4 interest-free payments details with Tabby',
           staticBadgeLabel: 'Split payments available with Tabby in Saudi Arabia',
@@ -463,7 +466,7 @@ export const PRICING_DATA: Record<Language, PricingLocaleContent> = {
         {
           id: 'tamara',
           name: 'Tamara',
-          logoSrc: '/images/tammara.png',
+          logoSrc: tammaraLogo,
           logoAlt: 'Tamara interest-free installments logo',
           buttonAriaLabel: 'View 4 interest-free payments details with Tamara',
           staticBadgeLabel: 'Split payments available with Tamara in Saudi Arabia',

@@ -1,11 +1,23 @@
+import type { ImageMetadata } from "astro"
 import type { Language } from "./i18n"
 import { arabicBlogTranslations } from "./blog-data-ar"
+import carAcNotCoolingImg from "../assets/images/blog/car-ac-not-cooling.jpeg"
+import howCarAcSystemWorksImg from "../assets/images/blog/how-car-ac-system-works.jpeg"
+import acCompressorGuideImg from "../assets/images/blog/ac-compressor-guide.jpeg"
+import freonRefillImg from "../assets/images/blog/freon-refill.jpeg"
+import acMaintenanceTipsImg from "../assets/images/blog/ac-maintenance-tips.jpeg"
+import acStrangeNoisesImg from "../assets/images/blog/ac-strange-noises.jpeg"
+import summerCarCareImg from "../assets/images/blog/summer-car-care.jpeg"
+import acLeakDetectionImg from "../assets/images/blog/ac-leak-detection.jpeg"
+import cabinAirFilterImg from "../assets/images/blog/cabin-air-filter.jpeg"
+import electricCarAcImg from "../assets/images/blog/electric-car-ac.jpeg"
+import diyVsProfessionalImg from "../assets/images/blog/diy-vs-professional.jpeg"
 
 export interface BlogPost {
   slug: string
   title: string
   excerpt: string
-  image: string
+  image: ImageMetadata
   imageAlt: string
   date: string
   updatedDate?: string
@@ -22,7 +34,7 @@ export const blogPosts: BlogPost[] = [
     title: "Car AC Not Cooling? 10 Common Causes & How to Fix Them",
     excerpt:
       "Car AC blowing warm air? Discover the top 10 causes of AC cooling loss and follow step-by-step checks to fix the issue before Riyadh summer heat.",
-    image: "/images/blog/car-ac-not-cooling.jpeg",
+    image: carAcNotCoolingImg,
     imageAlt: "Person in car touching AC vent that is not blowing cold air",
     date: "2026-02-10",
     readTime: "8 min read",
@@ -134,7 +146,7 @@ If your car AC is not cooling, start with the basics (cabin filter, visual inspe
     title: "Complete Guide: How Your Car AC System Works",
     excerpt:
       "Understand how a car AC system works from compressor to evaporator. Learn the cooling cycle and what each component does before diagnosing faults.",
-    image: "/images/blog/how-car-ac-system-works.jpeg",
+    image: howCarAcSystemWorksImg,
     imageAlt: "Diagram-style view of car AC components including compressor, condenser, evaporator and expansion valve",
     date: "2026-02-08",
     readTime: "9 min read",
@@ -272,7 +284,7 @@ When you understand what each part does, you can make better service decisions, 
     title: "Car AC Compressor Guide: Signs, Costs & Fixes",
     excerpt:
       "Complete guide to your car AC compressor: how it works, key failure warning signs, and when repair or full replacement makes sense in Riyadh.",
-    image: "/images/blog/ac-compressor-guide.jpeg",
+    image: acCompressorGuideImg,
     imageAlt: "Car AC compressor unit on a professional workbench with tools",
     date: "2026-02-05",
     readTime: "10 min read",
@@ -355,7 +367,7 @@ In most cases, a failing compressor should be replaced rather than rebuilt. The 
     title: "Car AC Freon Refill: Cost, Process & How Often You Need It",
     excerpt:
       "Car AC losing its chill? Learn when you need a freon refill, why leak checks come first, DIY risks, and how professional recharge restores cooling.",
-    image: "/images/blog/freon-refill.jpeg",
+    image: freonRefillImg,
     imageAlt: "Automotive technician using professional AC gauges to refill freon in a car",
     date: "2026-01-28",
     readTime: "7 min read",
@@ -448,7 +460,7 @@ Annual AC service (which includes checking refrigerant levels, testing performan
     title: "7 Reasons Your Car AC Smells Bad (And How to Fix It)",
     excerpt:
       "Bad smell from your car AC vents? Learn the top causes of musty, sour, and burning odors plus practical fixes that restore fresh cabin airflow.",
-    image: "/images/blog/car-ac-bad-smell-causes.jpeg",
+    image: cabinAirFilterImg,
     imageAlt: "Driver noticing unpleasant smell while car AC is running",
     date: "2026-01-24",
     readTime: "8 min read",
@@ -557,7 +569,7 @@ Most bad AC smells are fixable and often preventable. The fastest route is targe
     title: "15 Car AC Maintenance Tips for Peak Performance",
     excerpt:
       "Prevent costly car AC repairs with proven maintenance habits. Learn seasonal inspection steps that keep your vehicle cooling strong in Saudi heat.",
-    image: "/images/blog/ac-maintenance-tips.jpeg",
+    image: acMaintenanceTipsImg,
     imageAlt: "Hand adjusting car AC controls on a modern dashboard",
     date: "2026-01-20",
     readTime: "9 min read",
@@ -655,7 +667,7 @@ Regular maintenance is the key to a long-lasting, efficient car AC system. The s
     title: "Car AC Making Strange Noises? Here's What Every Sound Means",
     excerpt:
       "Clicking, grinding, hissing, or squealing from your car AC? Decode each sound and learn whether it signals a quick belt fix or compressor wear.",
-    image: "/images/blog/ac-strange-noises.jpeg",
+    image: acStrangeNoisesImg,
     imageAlt: "Close-up of car AC belt and compressor pulley system in engine bay",
     date: "2026-01-15",
     readTime: "7 min read",
@@ -788,7 +800,7 @@ Most car AC sounds are diagnostic clues. Normal sounds include a single click wh
     title: "Prepare Your Car AC for Extreme Summer Heat",
     excerpt:
       "Prepare your car AC for extreme Saudi summer heat with this practical pre-summer checklist covering refrigerant pressure, filters, and fan cooling.",
-    image: "/images/blog/summer-car-care.jpeg",
+    image: summerCarCareImg,
     imageAlt: "Car parked on a sunny desert road with heat haze visible",
     date: "2026-01-08",
     readTime: "8 min read",
@@ -891,7 +903,7 @@ A pre-summer AC service costs $50-$150. A mid-summer emergency compressor replac
     title: "Detect Car AC Refrigerant Leaks: Pro Methods",
     excerpt:
       "Refrigerant leaks quietly drain car AC performance. Learn 5 workshop detection methods, common leak spots, and how to prevent repeat freon loss.",
-    image: "/images/blog/ac-leak-detection.jpeg",
+    image: acLeakDetectionImg,
     imageAlt: "Technician using UV leak detection tool to find AC refrigerant leaks",
     date: "2025-12-28",
     readTime: "7 min read",
@@ -1002,7 +1014,7 @@ Early leak detection and repair saves thousands of dollars in prevented compress
     title: "Cabin Air Filter: Why It Matters for Your Car AC",
     excerpt:
       "Learn why a clogged cabin air filter weakens AC airflow and cooling, how to inspect your filter in minutes, and when to replace it in dusty weather.",
-    image: "/images/blog/cabin-air-filter.jpeg",
+    image: cabinAirFilterImg,
     imageAlt: "Comparison of a dirty clogged cabin air filter next to a new clean one",
     date: "2025-12-18",
     readTime: "6 min read",
@@ -1098,7 +1110,7 @@ The cabin air filter is cheap insurance for your AC system. Regular replacement 
     title: "How Electric Vehicle AC Systems Differ from Traditional Cars",
     excerpt:
       "Electric vehicles use heat pumps and high-voltage electric compressors. Learn how EV AC works, how cooling affects range, and key maintenance steps.",
-    image: "/images/blog/electric-car-ac.jpeg",
+    image: electricCarAcImg,
     imageAlt: "Modern electric vehicle with front trunk open showing electric AC compressor system",
     date: "2025-12-10",
     readTime: "8 min read",
@@ -1207,7 +1219,7 @@ Electric vehicle AC systems represent a significant leap forward in automotive c
     title: "DIY vs Professional Car AC Repair: A Guide",
     excerpt:
       "Compare DIY car AC maintenance against professional workshop repair. Learn which simple checks you can do safely and when certified tools are essential.",
-    image: "/images/blog/diy-vs-professional.jpeg",
+    image: diyVsProfessionalImg,
     imageAlt: "Comparison of basic home tools versus professional auto mechanic diagnostic equipment",
     date: "2025-12-01",
     readTime: "9 min read",

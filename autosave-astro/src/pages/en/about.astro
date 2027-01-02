@@ -1,5 +1,7 @@
 ---
+import { Picture } from 'astro:assets';
 import PageLayout from '../../layouts/PageLayout.astro';
+import heroCar from '../../assets/images/hero-car.jpeg';
 import { getContentByLanguage } from '../../lib/content';
 import ComingSoonLink from '../../components/ComingSoonLink.astro';
 import CommercialHubBanner from '../../components/CommercialHubBanner.astro';
@@ -57,12 +59,16 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
           </div>
         </div>
         <div class="relative aspect-square overflow-hidden rounded-2xl lg:aspect-[4/3]">
-          <img
-            src="/images/hero-car.jpeg"
+          <Picture
+            src={heroCar}
+            formats={['avif', 'webp']}
+            widths={[400, 600, 900]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
             alt="Certified auto AC technician inspecting a car air conditioning system"
+            pictureAttributes={{ class: 'block h-full w-full' }}
             class="h-full w-full object-cover"
-            width="600"
-            height="450"
+            width={600}
+            height={450}
             loading="lazy"
           />
         </div>

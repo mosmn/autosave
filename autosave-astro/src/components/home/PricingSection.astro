@@ -5,7 +5,6 @@ import ComingSoonLink from '../ComingSoonLink.astro';
 import BnplPaymentBox from '../pricing/BnplPaymentBox.astro';
 import BnplModal from '../pricing/BnplModal.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
-import { getTabbyUrl, getTamaraUrl } from '../../lib/payments';
 
 interface Props {
   content: {
@@ -23,8 +22,6 @@ const { content, lang } = Astro.props;
 const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
-const tabbyUrl = getTabbyUrl(lang);
-const tamaraUrl = getTamaraUrl(lang);
 
 function getPlanCtaUrl(plan: PricingPlan): string {
   if (plan.id === 'drop-off') {
