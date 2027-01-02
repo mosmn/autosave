@@ -4,6 +4,7 @@
  * Uses the Desert Luxury hero-gradient with pattern overlay and animated entrance.
  */
 import type { Language } from '../../lib/i18n';
+import HeroConversionBar from '../HeroConversionBar.astro';
 import BreadcrumbNav from './BreadcrumbNav.astro';
 
 interface BreadcrumbItem {
@@ -17,27 +18,54 @@ interface Props {
   description: string;
   lang: Language;
   breadcrumbs: BreadcrumbItem[];
+  whatsappMessage?: string;
+  primaryCtaLabel?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+  showConversionBar?: boolean;
 }
 
-const { eyebrow, title, description, lang, breadcrumbs } = Astro.props;
+const {
+  eyebrow,
+  title,
+  description,
+  lang,
+  breadcrumbs,
+  whatsappMessage,
+  primaryCtaLabel,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+  showConversionBar = true,
+} = Astro.props;
 ---
 
 <section class="relative overflow-hidden hero-gradient text-[#f0ebe0]">
   <div class="hero-pattern" aria-hidden="true"></div>
-  <div class="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-20">
+  <div class="relative z-10 mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
     <BreadcrumbNav items={breadcrumbs} lang={lang} variant="dark" />
 
     <span class="hero-animate eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-primary">
       {eyebrow}
     </span>
 
-    <h1 class="hero-animate hero-animate-delay-1 mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+    <h1 class="hero-animate hero-animate-delay-1 mt-3 font-display text-2xl font-bold tracking-tight sm:mt-4 sm:text-4xl lg:text-5xl">
       {title}
     </h1>
 
-    <p class="hero-animate hero-animate-delay-2 mt-4 max-w-2xl text-base text-[#f0ebe0]/65 sm:text-lg lg:mt-6">
+    <p class="hero-animate hero-animate-delay-2 mt-3 max-w-2xl text-sm leading-relaxed text-[#f0ebe0]/75 sm:mt-4 sm:text-lg">
       {description}
     </p>
+
+    {showConversionBar && (
+      <HeroConversionBar
+        lang={lang}
+        whatsappMessage={whatsappMessage}
+        primaryCtaLabel={primaryCtaLabel}
+        secondaryCtaLabel={secondaryCtaLabel}
+        secondaryCtaHref={secondaryCtaHref}
+        class="mt-5 sm:mt-6"
+      />
+    )}
 
     <slot name="hero-extra" />
   </div>
