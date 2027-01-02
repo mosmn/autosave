@@ -8,7 +8,7 @@
     "verify:payloads": "node scripts/verify-widget-payloads.mjs",
     "check:header": "node scripts/check-header-budget.mjs",
     "verify:images": "node scripts/verify-images.mjs",
-    "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs",
+    "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs --use-cleanup-report",
     "deploy:dist": "pnpm build:dist",
     "audit:trailing-slash": "node scripts/check-trailing-slash-links.mjs",
     "check:analytics": "node scripts/verify-analytics.mjs",
