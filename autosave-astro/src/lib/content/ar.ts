@@ -77,11 +77,27 @@ export const arContent = {
       ],
     },
     quoteButton: "اطلب عرض سعر",
+    whatsappButton: "احجز عبر واتساب",
+    whatsappButtonShort: "واتساب",
+    whatsappAriaLabel: "احجز أو استفسر مباشرة عبر واتساب",
+    callButton: "اتصل الآن",
+    callAriaLabel: "اتصل بورشة اوتو سيف على الرقم +966 53 713 3080",
     menuToggle: "تبديل القائمة",
   },
   footer: {
     description:
       "خدمات متخصصة في صيانة وإصلاح مكيف السيارة. نقدم لك افضل خدمة صيانة ونضمن أفضل أسعار لقطع غيار المكيف.",
+    contact: {
+      title: "تواصل مع الورشة",
+      whatsappCta: "احجز عبر واتساب",
+      whatsappAriaLabel: "تواصل واحجز مباشرة عبر واتساب",
+      phoneLabel: "الهاتف",
+      phoneAriaLabel: "اتصل على +966 53 713 3080",
+      addressLabel: "العنوان",
+      addressValue: "حي الصناعية القديمة، الرياض، السعودية",
+      hoursLabel: "ساعات العمل",
+      hoursValue: "السبت - الخميس: 8 ص - 8 م",
+    },
     groups: {
       services: {
         title: "الخدمات",
@@ -137,8 +153,8 @@ export const arContent = {
       accent: "باحترافية",
       description:
         "نقدم حلول مكيفات سيارات تشمل تصليح مكيفات، فحص ليزر، تعبئة فريون السيارة، وصيانة مكيفات عبر ورش خدمة موثوقة.",
-      primaryCta: "اطلب الخدمة",
-      secondaryCta: "تواصل عبر واتساب",
+      primaryCta: "احجز فحص المكيف عبر واتساب",
+      secondaryCta: "تصفح الباقات والأسعار",
       stats: [
         { value: "250+", label: "سيارة تم خدمتها" },
         { value: "100%", label: "ضمان أفضل سعر" },
