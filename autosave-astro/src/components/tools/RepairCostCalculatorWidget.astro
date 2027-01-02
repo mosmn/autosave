@@ -245,6 +245,8 @@ const endpoint = `${base}/data/repair-pricing-${lang}.json`;
         href="#"
         target="_blank"
         rel="noopener noreferrer"
+        data-wa-location="tool_cta"
+        data-wa-tool="repair_cost_calculator"
         class="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-xs sm:text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/90 active:scale-95"
       >
         <svg class="size-4 fill-current" viewBox="0 0 24 24">
@@ -264,11 +266,12 @@ const endpoint = `${base}/data/repair-pricing-${lang}.json`;
     VehicleTierId,
   } from '../../data/repair-pricing';
   import { fetchWidgetData, hasCachedWidgetData } from '../../lib/widget-data-loader';
+  import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
 
   function initCostCalculator() {
     const root = document.getElementById('repair-cost-widget');
-    if (!root || root.dataset.initialized === 'true') return;
-    root.dataset.initialized = 'true';
+    if (!root || root.dataset.costInitialized === 'true') return;
+    root.dataset.costInitialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
@@ -299,7 +302,20 @@ const endpoint = `${base}/data/repair-pricing-${lang}.json`;
     let tiers: LocalizedVehicleTier[] = [];
     let services: LocalizedServiceJob[] = [];
 
-    function recalculate() {
+    let lastResultCategory = 'repair_estimate';
+
+    if (waBtn) {
+      waBtn.addEventListener('click', (event) => {
+        trackToolBookingClick(event, {
+          toolName: 'repair_cost_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+          ctaLocation: 'tool_cta',
+        });
+      });
+    }
+
+    function recalculate(isUserTriggered = false) {
       if (!vehSelect || !jobSelect || !partsSelect) return;
       if (tiers.length === 0 || services.length === 0) return;
 
@@ -372,11 +388,20 @@ const endpoint = `${base}/data/repair-pricing-${lang}.json`;
 
         waBtn.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msg)}`;
       }
+
+      lastResultCategory = `${vId}_${jId}_${pId}`;
+      if (isUserTriggered) {
+        trackToolResultGenerated({
+          toolName: 'repair_cost_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+        });
+      }
     }
 
-    vehSelect.addEventListener('change', recalculate);
-    jobSelect.addEventListener('change', recalculate);
-    partsSelect.addEventListener('change', recalculate);
+    vehSelect.addEventListener('change', () => recalculate(true));
+    jobSelect.addEventListener('change', () => recalculate(true));
+    partsSelect.addEventListener('change', () => recalculate(true));
 
     async function loadPricing() {
       if (!endpoint) return;
@@ -391,7 +416,7 @@ const endpoint = `${base}/data/repair-pricing-${lang}.json`;
         services = data.serviceJobs;
         loadingEl?.classList.add('hidden');
         errorEl?.classList.add('hidden');
-        recalculate();
+        recalculate(false);
       } catch {
         loadingEl?.classList.add('hidden');
         errorEl?.classList.remove('hidden');

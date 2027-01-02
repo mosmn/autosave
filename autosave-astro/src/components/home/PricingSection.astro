@@ -1,6 +1,9 @@
 ---
 import type { Language } from '../../lib/i18n';
+import type { PricingPlan } from '../../data/pricing';
 import ComingSoonLink from '../ComingSoonLink.astro';
+import BnplPaymentBox from '../pricing/BnplPaymentBox.astro';
+import BnplModal from '../pricing/BnplModal.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
 import { getTabbyUrl, getTamaraUrl } from '../../lib/payments';
 
@@ -10,14 +13,7 @@ interface Props {
     title: string;
     description: string;
     popular: string;
-    plans: {
-      name: string;
-      price?: string;
-      currency?: string;
-      description: string;
-      cta: string;
-      features: string[];
-    }[];
+    plans: PricingPlan[];
     note: string;
   };
   lang: Language;
@@ -30,13 +26,12 @@ const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const tabbyUrl = getTabbyUrl(lang);
 const tamaraUrl = getTamaraUrl(lang);
 
-function getPlanCtaUrl(planName: string): string {
-  const name = planName.toLowerCase();
-  if (name.includes('drop') || planName.includes('التسليم')) {
+function getPlanCtaUrl(plan: PricingPlan): string {
+  if (plan.id === 'drop-off') {
     return dropOffBookingUrl;
   }
 
-  if (name.includes('pickup') || planName.includes('استلام') || planName.includes('إرجاع')) {
+  if (plan.id === 'pickup') {
     return pickupBookingUrl;
   }
 
@@ -56,70 +51,45 @@ function getPlanCtaUrl(planName: string): string {
         <div
           class:list={[
             'rounded-xl border p-8 relative card-hover-lift',
-            i === 1 ? 'border-2 border-primary bg-gradient-to-b from-primary/8 to-primary/2 shadow-lg shadow-primary/10' : 'border-border bg-card shadow-sm',
+            plan.featured ? 'border-2 border-primary bg-gradient-to-b from-primary/8 to-primary/2 shadow-lg shadow-primary/10' : 'border-border bg-card shadow-sm',
           ]}
           data-animate="scale-in"
           data-animate-delay={String((i + 1) * 200)}
         >
-          {i === 1 && (
-            <span class="absolute -top-3.5 start-1/2 -translate-x-1/2 rounded-full gold-gradient px-5 py-1 text-xs font-bold text-white shadow-md">
+          {plan.featured && (
+            <span class="absolute -top-3.5 inset-x-0 mx-auto w-fit rounded-full gold-gradient px-5 py-1 text-xs font-bold text-white shadow-md">
               {content.popular}
             </span>
           )}
           <h3 class="text-xl font-bold font-display mb-3">{plan.name}</h3>
-          <p class="text-sm font-semibold text-primary mb-5">{lang === 'ar' ? 'تفاصيل الرسوم عند الطلب' : 'Service fee details on request'}</p>
+          <p class="text-sm font-semibold text-primary mb-5">{plan.feeLabel}</p>
           <p class="text-sm text-muted-foreground mb-7">{plan.description}</p>
           <ul class="space-y-3.5 mb-8">
             {plan.features.map((feature) => (
               <li class="flex items-start gap-2.5 text-sm">
-                <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                 </svg>
                 <span>{feature}</span>
               </li>
             ))}
           </ul>
-          <div class="mt-7 rounded-xl border border-primary/25 bg-primary/5 p-4 mb-8">
-            <h4 class="text-sm font-semibold text-foreground mb-2">
-              {lang === 'ar' ? 'بدون دفع فوري—قسّط براحتك' : 'No upfront cost—pay in flexible installments'}
-            </h4>
-            <p class="text-xs text-muted-foreground mb-3 leading-relaxed">
-              {lang === 'ar' 
-                ? 'نظّم ميزانيتك: قسّم كامل تكلفة الإصلاح والقطع على دفعات شهرية بدون فوائد. ادفع فقط ما تحتاج، عندما تحتاج.'
-                : 'Manage your budget: split the full repair and parts cost into interest-free monthly payments. Pay only what you need, when you need it.'}
-            </p>
-            <p class="text-xs font-medium text-foreground mb-3">
-              {lang === 'ar' ? 'شركاء بدون فوائد:' : 'Zero-interest partners:'}
-            </p>
-            <div class="flex flex-wrap items-center gap-2">
-              <a
-                href={tabbyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={lang === 'ar' ? 'الدفع عبر تابي' : 'Pay with Tabby'}
-                class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50"
-              >
-                <img src="/images/tabby.png" alt={lang === 'ar' ? 'شعار تابي' : 'Tabby payment logo'} width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
-              </a>
-              <a
-                href={tamaraUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={lang === 'ar' ? 'الدفع عبر تمارا' : 'Pay with Tamara'}
-                class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50"
-              >
-                <img src="/images/tammara.png" alt={lang === 'ar' ? 'شعار تمارا' : 'Tamara payment logo'} width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
-              </a>
-            </div>
-          </div>
+          <BnplPaymentBox
+            lang={lang}
+            heading={plan.bnplHeading}
+            description={plan.bnplDescription}
+            partnersLabel={plan.bnplPartnersLabel}
+            compact
+            class="mt-7 mb-8"
+          />
           <ComingSoonLink
-            href={getPlanCtaUrl(plan.name)}
+            href={getPlanCtaUrl(plan)}
             lang={lang}
             target="_blank"
             rel="noopener noreferrer"
             class:list={[
               'block w-full rounded-lg py-3.5 text-center text-sm font-semibold transition-all',
-              i === 1
+              plan.featured
                 ? 'gold-gradient gold-shimmer text-white shadow-md hover:shadow-lg hover:shadow-primary/20'
                 : 'border border-primary/30 text-primary hover:bg-primary/5',
             ]}
@@ -131,4 +101,5 @@ function getPlanCtaUrl(planName: string): string {
     </div>
     <p class="text-center text-xs text-muted-foreground mt-8">{content.note}</p>
   </div>
+  <BnplModal lang={lang} />
 </section>

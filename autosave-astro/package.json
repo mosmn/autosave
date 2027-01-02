@@ -8,6 +8,7 @@
     "verify:payloads": "node scripts/verify-widget-payloads.mjs",
     "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs",
     "deploy:dist": "pnpm build:dist",
+    "check:analytics": "node scripts/verify-analytics.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

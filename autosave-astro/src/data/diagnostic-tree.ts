@@ -368,6 +368,7 @@ export const diagnosticTree: PrimarySymptomNode[] = [
 ];
 
 export interface LocalizedDiagnosticResult {
+  id: string;
   primaryCause: string;
   confidencePercent: number;
   severity: 'critical' | 'high' | 'medium' | 'low';
@@ -404,6 +405,7 @@ export function getLocalizedDiagnosticTree(lang: 'ar' | 'en'): LocalizedPrimaryS
       options: node.subQuestion.options.map((opt) => {
         const warning = isAr ? opt.result.warningAr : opt.result.warningEn;
         const result: LocalizedDiagnosticResult = {
+          id: opt.result.id,
           primaryCause: isAr ? opt.result.primaryCauseAr : opt.result.primaryCauseEn,
           confidencePercent: opt.result.confidencePercent,
           severity: opt.result.severity,

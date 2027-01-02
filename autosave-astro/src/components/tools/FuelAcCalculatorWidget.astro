@@ -227,6 +227,8 @@ const initialWaUrl = getFuelCalculatorWhatsAppUrl(lang, {
             href={initialWaUrl}
             target="_blank"
             rel="noopener noreferrer"
+            data-wa-location="tool_cta"
+            data-wa-tool="fuel_ac_calculator"
             class="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-3 px-4 text-xs font-bold text-white shadow-md hover:bg-emerald-700 transition-colors text-center"
           >
             <svg class="size-4" fill="currentColor" viewBox="0 0 24 24">
@@ -291,10 +293,12 @@ const initialWaUrl = getFuelCalculatorWhatsAppUrl(lang, {
 <script>
   import { calculateAcFuelCost } from '../../data/fuel-ac-calculator';
   import { getFuelCalculatorWhatsAppUrl } from '../../lib/whatsapp';
+  import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
 
   function initFuelCalculator() {
     const widget = document.getElementById('fuel-ac-calculator-widget');
-    if (!widget || widget.dataset.initialized === 'true') return;
+    if (!widget || widget.dataset.fuelInitialized === 'true') return;
+    widget.dataset.fuelInitialized = 'true';
 
     const engineRadios = widget.querySelectorAll<HTMLInputElement>('input[name="calc-engine"]');
     const fuelRadios = widget.querySelectorAll<HTMLInputElement>('input[name="calc-fuel"]');
@@ -314,11 +318,23 @@ const initialWaUrl = getFuelCalculatorWhatsAppUrl(lang, {
 
     if (!dailyKmInput || !trafficInput) return;
 
-    widget.dataset.initialized = 'true';
     const lang = widget.dataset.lang === 'en' ? 'en' : 'ar';
     const isAr = lang === 'ar';
+    let lastResultCategory = '4cyl_91';
+    let sliderTrackTimer: ReturnType<typeof setTimeout> | null = null;
 
-    function recalculate() {
+    if (fuelWaBtn) {
+      fuelWaBtn.addEventListener('click', (event) => {
+        trackToolBookingClick(event, {
+          toolName: 'fuel_ac_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+          ctaLocation: 'tool_cta',
+        });
+      });
+    }
+
+    function recalculate(shouldTrack = false, debounceTrack = false) {
       let engineId: '4cyl' | '6cyl' | '8cyl' = '4cyl';
       engineRadios.forEach((r) => {
         if (r.checked) engineId = r.value as '4cyl' | '6cyl' | '8cyl';
@@ -358,12 +374,36 @@ const initialWaUrl = getFuelCalculatorWhatsAppUrl(lang, {
           monthlyCostSAR: result.acExtraMonthlyCostSAR,
         });
       }
+
+      lastResultCategory = `${engineId}_${fuelId}`;
+      if (shouldTrack) {
+        if (sliderTrackTimer) {
+          clearTimeout(sliderTrackTimer);
+          sliderTrackTimer = null;
+        }
+        const category = lastResultCategory;
+        if (debounceTrack) {
+          sliderTrackTimer = setTimeout(() => {
+            trackToolResultGenerated({
+              toolName: 'fuel_ac_calculator',
+              language: lang,
+              resultCategory: category,
+            });
+          }, 250);
+        } else {
+          trackToolResultGenerated({
+            toolName: 'fuel_ac_calculator',
+            language: lang,
+            resultCategory: category,
+          });
+        }
+      }
     }
 
-    engineRadios.forEach((r) => r.addEventListener('change', recalculate));
-    fuelRadios.forEach((r) => r.addEventListener('change', recalculate));
-    dailyKmInput.addEventListener('input', recalculate);
-    trafficInput.addEventListener('input', recalculate);
+    engineRadios.forEach((r) => r.addEventListener('change', () => recalculate(true, false)));
+    fuelRadios.forEach((r) => r.addEventListener('change', () => recalculate(true, false)));
+    dailyKmInput.addEventListener('input', () => recalculate(true, true));
+    trafficInput.addEventListener('input', () => recalculate(true, true));
 
     recalculate();
   }

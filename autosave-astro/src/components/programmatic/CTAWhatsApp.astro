@@ -50,6 +50,7 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        data-wa-location="programmatic_cta_primary"
         class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg bg-[#25D366] px-8 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-[#20bd5a] hover:shadow-lg"
         aria-label={lang === 'ar' ? 'تواصل عبر واتساب' : 'Contact via WhatsApp'}
       >
@@ -69,6 +70,7 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
         href={contactWhatsAppUrl}
         target="_blank"
         rel="noopener noreferrer"
+        data-wa-location="programmatic_cta_secondary"
         class="inline-flex min-h-11 min-w-11 items-center gap-2 rounded-lg border border-[#f0ebe0]/30 px-8 py-3.5 text-sm font-semibold text-[#f0ebe0] transition hover:bg-[#f0ebe0]/10"
       >
         {lang === 'ar' ? 'تواصل معنا' : 'Contact Us'}
