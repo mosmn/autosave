@@ -11,7 +11,7 @@ import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
 import PriceTable from '../components/programmatic/PriceTable.astro';
 import type { ACService } from '../data/services';
-import type { Language } from '../lib/i18n';
+import { getLocalizedPath, type Language } from '../lib/i18n';
 import { services } from '../data/services';
 import { getComponentBySlug } from '../data/components';
 import { getCityBySlug } from '../data/cities';
@@ -42,8 +42,8 @@ const metaDescription = serviceSeo.description;
 const siteOrigin = Astro.site?.origin ?? 'https://autosaveks.com';
 
 const breadcrumbs = [
-  { label: isAr ? 'الرئيسية' : 'Home', href: isAr ? '/' : '/en/' },
-  { label: isAr ? 'الخدمات' : 'Services', href: isAr ? '/services/riyadh/' : '/en/services/riyadh/' },
+  { label: isAr ? 'الرئيسية' : 'Home', href: getLocalizedPath('/', lang) },
+  { label: isAr ? 'الخدمات' : 'Services', href: getLocalizedPath('/services/riyadh/', lang) },
   { label: serviceName },
 ];
 
@@ -71,7 +71,7 @@ const relatedParts = service.partsInvolved
   .filter(Boolean)
   .map((c) => ({
     title: isAr ? c!.nameAr : c!.nameEn,
-    href: isAr ? `/parts/${c!.slug}` : `/en/parts/${c!.slug}`,
+    href: getLocalizedPath(`/parts/${c!.slug}`, lang),
     description: isAr ? c!.descriptionAr : c!.descriptionEn,
   }));
 
@@ -81,7 +81,7 @@ const relatedServices = services
   .slice(0, 3)
   .map((s) => ({
     title: isAr ? s.nameAr : s.nameEn,
-    href: isAr ? `/services/${s.slug}` : `/en/services/${s.slug}`,
+    href: getLocalizedPath(`/services/${s.slug}`, lang),
     description: isAr ? s.descriptionAr : s.descriptionEn,
   }));
 
@@ -92,9 +92,7 @@ const topCities = riyadh
       title: isAr
         ? `${serviceName} في ${riyadh.nameAr}`
         : `${serviceName} in ${riyadh.nameEn}`,
-      href: isAr
-        ? `/services/${riyadh.slug}`
-        : `/en/services/${riyadh.slug}`,
+      href: getLocalizedPath(`/services/${riyadh.slug}`, lang),
       description: isAr
         ? `صفحة محلية لخدمة ${serviceName} في ${riyadh.nameAr}`
         : `Local landing page for ${serviceName} in ${riyadh.nameEn}`,
@@ -115,7 +113,7 @@ const relatedBlogLinks = (blogMap[service.slug] || []).map((slug) => {
   const ar = (arabicBlogTranslations as any)[slug];
   return {
     title: isAr ? (ar?.title ?? post?.title ?? slug) : post?.title ?? slug,
-    href: isAr ? `/blog/${slug}` : `/en/blog/${slug}`,
+    href: getLocalizedPath(`/blog/${slug}`, lang),
     description: isAr ? (ar?.excerpt ?? post?.excerpt ?? '') : post?.excerpt ?? '',
   };
 });
@@ -133,7 +131,7 @@ const intentHubLinks = [
   ...topCities,
   {
     title: isAr ? 'تشخيص أعطال المكيف' : 'AC Diagnostic Service',
-    href: isAr ? '/services/ac-diagnostic' : '/en/services/ac-diagnostic',
+    href: getLocalizedPath('/services/ac-diagnostic', lang),
     description: isAr
       ? 'نقطة الدخول الأساسية قبل تنفيذ الإصلاح أو التبديل.'
       : 'Primary entry point before repair or replacement decisions.',
