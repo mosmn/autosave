@@ -55,7 +55,7 @@ const endpoint = `${base}/data/repair-pricing-${lang}.json`;
   {/* Selectors Form */}
   <div class="grid gap-4 sm:grid-cols-3">
     {/* 1. Vehicle Tier */}
-    <div>
+    <div class="min-w-0">
       <label for="calc-veh-tier" class="block text-xs font-bold text-foreground mb-1.5 uppercase tracking-wider">
         {isAr ? '1. فئة ونوع السيارة' : '1. Vehicle Category'}
       </label>
@@ -77,11 +77,11 @@ const endpoint = `${base}/data/repair-pricing-${lang}.json`;
           </svg>
         </div>
       </div>
-      <span id="calc-veh-examples" class="text-[11px] text-muted-foreground block mt-1 truncate"></span>
+      <span id="calc-veh-examples" class="text-[11px] text-muted-foreground block mt-1 whitespace-normal break-words leading-relaxed"></span>
     </div>
 
     {/* 2. Service Job */}
-    <div>
+    <div class="min-w-0">
       <label for="calc-job" class="block text-xs font-bold text-foreground mb-1.5 uppercase tracking-wider">
         {isAr ? '2. خدمة الصيانة أو القطعة' : '2. Repair Service'}
       </label>
@@ -103,11 +103,11 @@ const endpoint = `${base}/data/repair-pricing-${lang}.json`;
           </svg>
         </div>
       </div>
-      <span id="calc-job-duration" class="text-[11px] text-muted-foreground block mt-1 truncate"></span>
+      <span id="calc-job-duration" class="text-[11px] text-muted-foreground block mt-1 whitespace-normal break-words leading-relaxed"></span>
     </div>
 
     {/* 3. Parts Tier */}
-    <div>
+    <div class="min-w-0">
       <label for="calc-parts-tier" class="block text-xs font-bold text-foreground mb-1.5 uppercase tracking-wider">
         {isAr ? '3. نوع قطع الغيار' : '3. Parts Preference'}
       </label>
