@@ -21,7 +21,7 @@ const commercialRegistrationNumber = '1009058433';
 const commercialRegistrationLabel = lang === 'ar' ? 'رقم السجل التجاري' : 'Commercial Registration Number';
 const saudiLogoAlt = lang === 'ar' ? 'شعار السجل التجاري السعودي' : 'Saudi commercial registration logo';
 const aiContextTitle = lang === 'ar' ? 'سياق الذكاء الاصطناعي' : 'AI Context';
-const aiContextAriaLabel = lang === 'ar' ? 'روابط سياق الذكاء الاصطناعي' : 'AI context links';
+const aiContextAriaLabel = footer.aiContextNavLabel;
 const whatsappUrl = getGeneralContactWhatsAppUrl(lang);
 const workshopAddress = BUSINESS_INFO.address[lang].shortAddress;
 const workshopHours = BUSINESS_INFO.hours[lang].display;
@@ -49,7 +49,7 @@ function resolveFooterHref(href: string): string {
 
   <div class="container mx-auto px-4 py-14 lg:py-20">
     {/* Top section */}
-    <section aria-label={lang === 'ar' ? 'معلومات التذييل' : 'Footer information'} class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label={footer.infoRegionLabel} class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
       {/* Brand */}
       <div class="space-y-5">
         <a href={getLocalizedPath('/', lang)} class="inline-flex min-h-11 items-center">
@@ -161,9 +161,9 @@ function resolveFooterHref(href: string): string {
 
       {/* Services */}
       <nav aria-label={footer.groups.services.title}>
-        <h3 class="text-sm font-semibold text-primary mb-4 font-display uppercase tracking-wider">
+        <h2 class="text-sm font-semibold text-primary mb-4 font-display uppercase tracking-wider">
           {footer.groups.services.title}
-        </h3>
+        </h2>
         <ul class="space-y-2.5">
           {footer.groups.services.links.map((link) => (
             <li>
@@ -181,9 +181,9 @@ function resolveFooterHref(href: string): string {
 
       {/* Resources */}
       <nav aria-label={footer.groups.resources.title}>
-        <h3 class="text-sm font-semibold text-primary mb-4 font-display uppercase tracking-wider">
+        <h2 class="text-sm font-semibold text-primary mb-4 font-display uppercase tracking-wider">
           {footer.groups.resources.title}
-        </h3>
+        </h2>
         <ul class="space-y-2.5">
           {footer.groups.resources.links.map((link) => (
             <li>
@@ -201,9 +201,9 @@ function resolveFooterHref(href: string): string {
 
       {/* Company */}
       <nav aria-label={footer.groups.company.title}>
-        <h3 class="text-sm font-semibold text-primary mb-4 font-display uppercase tracking-wider">
+        <h2 class="text-sm font-semibold text-primary mb-4 font-display uppercase tracking-wider">
           {footer.groups.company.title}
-        </h3>
+        </h2>
         <ul class="space-y-2.5">
           {footer.groups.company.links.map((link) => (
             <li>
@@ -226,7 +226,7 @@ function resolveFooterHref(href: string): string {
         &copy; {year} {footer.copyright}
       </p>
       <div class="flex w-full flex-col items-start gap-3 sm:w-auto sm:items-end">
-        <nav aria-label={lang === 'ar' ? 'روابط قانونية' : 'Legal links'} class="flex flex-wrap items-center gap-5">
+        <nav aria-label={footer.legalNavLabel} class="flex flex-wrap items-center gap-5">
           {footer.bottomLinks.map((link) => (
             <a
               href={resolveFooterHref(link.href)}
@@ -245,7 +245,7 @@ function resolveFooterHref(href: string): string {
               class="inline-flex min-h-8 items-center rounded border border-[#f0ebe0]/30 px-2 py-1 text-[#f0ebe0]/70 transition-colors hover:border-primary/50 hover:text-primary"
               aria-label={lang === 'ar' ? `رابط ${link.label}` : `${link.label} context link`}
             >
-              {link.label}
+              <span lang={lang === 'ar' ? 'en' : undefined}>{link.label}</span>
             </a>
           ))}
         </nav>

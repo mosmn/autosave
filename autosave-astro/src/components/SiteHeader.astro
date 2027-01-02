@@ -4,6 +4,7 @@ import { getContentByLanguage } from '../lib/content';
 import { getLocalizedPath, getAlternateLang } from '../lib/i18n';
 import { HEADER_ICON_PATHS } from '../lib/header-menus';
 import { getGeneralContactWhatsAppUrl } from '../lib/whatsapp';
+import ActionButton from './ui/ActionButton.astro';
 
 interface Props {
   lang: Language;
@@ -59,7 +60,7 @@ const isCurrentRoute = (href: string) => {
     </a>
 
     {/* Desktop Navigation */}
-    <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-[14px]" aria-label="Main Navigation">
+    <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-[14px]" aria-label={content.header.mainNavLabel}>
       {/* Services Dropdown */}
       <div class="relative group/menu" data-menu-key="services">
         <button
@@ -78,6 +79,7 @@ const isCurrentRoute = (href: string) => {
             stroke="currentColor"
             stroke-width="1.75"
             aria-hidden="true"
+            focusable="false"
             data-menu-chevron="services"
           >
             <path stroke-linecap="round" stroke-linejoin="round" d={HEADER_ICON_PATHS.chevronDown[0]} />
@@ -109,6 +111,7 @@ const isCurrentRoute = (href: string) => {
             stroke="currentColor"
             stroke-width="1.75"
             aria-hidden="true"
+            focusable="false"
             data-menu-chevron="cars"
           >
             <path stroke-linecap="round" stroke-linejoin="round" d={HEADER_ICON_PATHS.chevronDown[0]} />
@@ -143,6 +146,7 @@ const isCurrentRoute = (href: string) => {
             stroke="currentColor"
             stroke-width="1.75"
             aria-hidden="true"
+            focusable="false"
             data-menu-chevron="tools"
           >
             <path stroke-linecap="round" stroke-linejoin="round" d={HEADER_ICON_PATHS.chevronDown[0]} />

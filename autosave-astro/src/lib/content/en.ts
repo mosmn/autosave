@@ -90,6 +90,8 @@ export const enContent = {
     callButton: "Call Now",
     callAriaLabel: "Call Auto Save workshop at +966 53 713 3080",
     menuToggle: "Toggle menu",
+    mainNavLabel: "Main Navigation",
+    mobileNavLabel: "Mobile Navigation",
   },
   footer: {
     description:
@@ -153,6 +155,9 @@ export const enContent = {
       { name: "Contact", href: "/contact" },
       { name: "Blog", href: "/blog" },
     ],
+    infoRegionLabel: "Footer information",
+    legalNavLabel: "Legal links",
+    aiContextNavLabel: "Footer AI context links",
   },
   home: {
     hero: {
@@ -411,6 +416,7 @@ export const enContent = {
     citiesDescription:
       "Our workshop service coverage includes the following areas and expanding.",
     cities: ["Riyadh"],
+    aiContextNavLabel: "Contact page AI context links",
   },
   terms: {
     eyebrow: "Legal",

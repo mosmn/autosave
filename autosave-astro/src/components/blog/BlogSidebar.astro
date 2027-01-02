@@ -70,7 +70,7 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
 <aside class="hidden lg:block space-y-8" data-animate="fade-in-up" data-animate-delay="200">
   {/* CTA */}
   <div class="rounded-xl border border-border bg-card p-6 shadow-sm sticky top-24">
-    <h3 class="text-lg font-semibold mb-2 font-display">{blogContent.needRepairTitle}</h3>
+    <h2 class="text-lg font-semibold mb-2 font-display">{blogContent.needRepairTitle}</h2>
     <p class="text-sm text-muted-foreground mb-4">{blogContent.needRepairText}</p>
     <ActionButton
       variant="gold"
@@ -96,17 +96,17 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
 
   {/* Share */}
   <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
-    <h3 class="flex items-center gap-2 font-semibold">
-      <svg class="h-4 w-4" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" /></svg>
+    <h2 class="flex items-center gap-2 font-semibold">
+      <svg class="h-4 w-4" aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" /></svg>
       {blogContent.shareTitle}
-    </h3>
+    </h2>
     <p class="mt-2 text-sm text-muted-foreground">{blogContent.shareText}</p>
   </div>
 
   {/* Related Posts */}
   {relatedPosts.length > 0 && (
     <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
-      <h3 class="font-semibold">{blogContent.relatedArticles}</h3>
+      <h2 class="font-semibold">{blogContent.relatedArticles}</h2>
       <nav class="mt-4 space-y-4" aria-label={blogContent.relatedArticles}>
         {relatedPosts.map((related) => (
           <a
@@ -139,7 +139,7 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
 
   {/* Quick Links */}
   <nav class="rounded-xl border border-border bg-card p-6 shadow-sm" aria-label={blogContent.quickLinks}>
-    <h3 class="text-sm font-semibold mb-3 font-display">{blogContent.quickLinks}</h3>
+    <h2 class="text-sm font-semibold mb-3 font-display">{blogContent.quickLinks}</h2>
     <ul class="space-y-2">
       {blogContent.quickLinkItems.map((link) => (
         <li>
@@ -147,7 +147,7 @@ const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
             href={getLocalizedPath(link.href, lang)}
             class="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition"
           >
-            <svg class="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+            <svg class="h-3 w-3 rtl:-scale-x-100" aria-hidden="true" focusable="false" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
             {link.name}
           </a>
         </li>

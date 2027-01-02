@@ -27,7 +27,7 @@ const { content } = Astro.props;
         >
           <summary class="cursor-pointer list-none px-6 py-5 text-base font-semibold text-card-foreground flex items-center justify-between hover:bg-secondary/50 rounded-xl transition-colors">
             <span class="font-display">{item.question}</span>
-            <svg class="h-5 w-5 shrink-0 text-muted-foreground transition-all duration-300 group-open:rotate-180 group-open:text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <svg aria-hidden="true" focusable="false" class="h-5 w-5 shrink-0 text-muted-foreground transition-all duration-300 group-open:rotate-180 group-open:text-primary" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
             </svg>
           </summary>

@@ -4,6 +4,7 @@ import { getLocalizedPath } from '../lib/i18n';
 import ComingSoonLink from '../components/ComingSoonLink.astro';
 import ActionButton from '../components/ui/ActionButton.astro';
 import StatusBadge from '../components/ui/StatusBadge.astro';
+import DataTable from '../components/DataTable.astro';
 import HeroConversionBar from '../components/HeroConversionBar.astro';
 import FAQSchema from '../components/FAQSchema.astro';
 import FeeBreakdownTable from '../components/pricing/FeeBreakdownTable.astro';
@@ -95,7 +96,7 @@ const pricingFaqs = [
           <ul class="mt-8 space-y-3">
             {dropOffPlan.features.map((feature) => (
               <li class="flex items-start gap-3">
-                <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                 <span class="text-sm">{feature}</span>
               </li>
             ))}
@@ -135,7 +136,7 @@ const pricingFaqs = [
           <ul class="mt-8 space-y-3">
             {pickupPlan.features.map((feature) => (
               <li class="flex items-start gap-3">
-                <svg class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
                 <span class="text-sm">{feature}</span>
               </li>
             ))}
@@ -177,44 +178,47 @@ const pricingFaqs = [
         <p class="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">تفاصيل عامة عن الخدمات ومدة التنفيذ. يتم تحديد نطاق العمل النهائي بعد الفحص.</p>
       </div>
 
-      <div class="overflow-x-auto max-w-4xl mx-auto" data-animate="fade-in-up">
-        <table class="w-full border-collapse rounded-xl overflow-hidden shadow-sm">
-          <thead>
-            <tr class="bg-foreground text-card">
-              <th class="px-6 py-4 text-start text-sm font-semibold font-display">الخدمة</th>
-              <th class="px-6 py-4 text-start text-sm font-semibold font-display">المدة التقديرية</th>
-              <th class="px-6 py-4 text-start text-sm font-semibold font-display">ملاحظات</th>
-              <th class="px-6 py-4 text-center text-sm font-semibold font-display">التفاصيل</th>
+      <DataTable
+        caption="نظرة عامة على خدمات صيانة المكيف ومدة التنفيذ التقديرية"
+        wrapperClass="max-w-4xl mx-auto rounded-xl"
+        tableClass="w-full border-collapse rounded-xl overflow-hidden shadow-sm"
+        animate="fade-in-up"
+      >
+        <thead>
+          <tr class="bg-foreground text-card">
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">الخدمة</th>
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">المدة التقديرية</th>
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">ملاحظات</th>
+            <th scope="col" class="px-6 py-4 text-center text-sm font-semibold font-display">التفاصيل</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          {services.map((service, i) => (
+            <tr class:list={['transition hover:bg-secondary/60', i % 2 === 0 ? 'bg-card' : 'bg-secondary/20']}>
+              <th scope="row" class="px-6 py-4 text-start font-semibold text-sm">
+                {service.nameAr}
+              </th>
+              <td class="px-6 py-4 text-sm text-muted-foreground">
+                {service.durationMinutes >= 60
+                  ? `${Math.floor(service.durationMinutes / 60)} ساعة${service.durationMinutes % 60 > 0 ? ` و ${service.durationMinutes % 60} دقيقة` : ''}`
+                  : `${service.durationMinutes} دقيقة`}
+              </td>
+              <td class="px-6 py-4">
+                <span class="font-semibold text-primary text-sm">يحدد بعد الفحص</span>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <ComingSoonLink
+                  href={getLocalizedPath(`/services/${service.slug}`, lang)}
+                  lang={lang}
+                  class="text-sm font-medium text-primary hover:underline"
+                >
+                  عرض التفاصيل
+                </ComingSoonLink>
+              </td>
             </tr>
-          </thead>
-          <tbody class="divide-y divide-border">
-            {services.map((service, i) => (
-              <tr class:list={['transition hover:bg-secondary/60', i % 2 === 0 ? 'bg-card' : 'bg-secondary/20']}>
-                <td class="px-6 py-4">
-                  <span class="font-semibold text-sm">{service.nameAr}</span>
-                </td>
-                <td class="px-6 py-4 text-sm text-muted-foreground">
-                  {service.durationMinutes >= 60
-                    ? `${Math.floor(service.durationMinutes / 60)} ساعة${service.durationMinutes % 60 > 0 ? ` و ${service.durationMinutes % 60} دقيقة` : ''}`
-                    : `${service.durationMinutes} دقيقة`}
-                </td>
-                <td class="px-6 py-4">
-                  <span class="font-semibold text-primary text-sm">يحدد بعد الفحص</span>
-                </td>
-                <td class="px-6 py-4 text-center">
-                  <ComingSoonLink
-                    href={getLocalizedPath(`/services/${service.slug}`, lang)}
-                    lang={lang}
-                    class="text-sm font-medium text-primary hover:underline"
-                  >
-                    عرض التفاصيل
-                  </ComingSoonLink>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </DataTable>
     </div>
   </section>
 
@@ -227,40 +231,43 @@ const pricingFaqs = [
         <p class="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">معلومات عامة عن القطع المتاحة ونوعها. يتم تحديد الخيارات المناسبة بعد التشخيص.</p>
       </div>
 
-      <div class="overflow-x-auto max-w-5xl mx-auto" data-animate="fade-in-up">
-        <table class="w-full border-collapse rounded-xl overflow-hidden shadow-sm">
-          <thead>
-            <tr class="bg-foreground text-card">
-              <th class="px-6 py-4 text-start text-sm font-semibold font-display">القطعة</th>
-              <th class="px-6 py-4 text-start text-sm font-semibold font-display">توفر أصلي (OEM)</th>
-              <th class="px-6 py-4 text-start text-sm font-semibold font-display">توفر بديل</th>
-              <th class="px-6 py-4 text-center text-sm font-semibold font-display">التفاصيل</th>
+      <DataTable
+        caption="تفاصيل توفر قطع غيار مكيف السيارة الأصلية والبديلة"
+        wrapperClass="max-w-5xl mx-auto rounded-xl"
+        tableClass="w-full border-collapse rounded-xl overflow-hidden shadow-sm"
+        animate="fade-in-up"
+      >
+        <thead>
+          <tr class="bg-foreground text-card">
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">القطعة</th>
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">توفر أصلي (<span lang="en">OEM</span>)</th>
+            <th scope="col" class="px-6 py-4 text-start text-sm font-semibold font-display">توفر بديل</th>
+            <th scope="col" class="px-6 py-4 text-center text-sm font-semibold font-display">التفاصيل</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border">
+          {acComponents.map((component, i) => (
+            <tr class:list={['transition hover:bg-secondary/60', i % 2 === 0 ? 'bg-card' : 'bg-secondary/20']}>
+              <th scope="row" class="px-6 py-4 text-start font-semibold text-sm">
+                {component.nameAr}
+              </th>
+              <td class="px-6 py-4 text-sm text-muted-foreground">متاح حسب نوع السيارة</td>
+              <td class="px-6 py-4">
+                <span class="font-semibold text-primary text-sm">خيارات متعددة حسب الفحص</span>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <ComingSoonLink
+                  href={getLocalizedPath(`/parts/${component.slug}`, lang)}
+                  lang={lang}
+                  class="text-sm font-medium text-primary hover:underline"
+                >
+                  عرض التفاصيل
+                </ComingSoonLink>
+              </td>
             </tr>
-          </thead>
-          <tbody class="divide-y divide-border">
-            {acComponents.map((component, i) => (
-              <tr class:list={['transition hover:bg-secondary/60', i % 2 === 0 ? 'bg-card' : 'bg-secondary/20']}>
-                <td class="px-6 py-4">
-                  <span class="font-semibold text-sm">{component.nameAr}</span>
-                </td>
-                <td class="px-6 py-4 text-sm text-muted-foreground">متاح حسب نوع السيارة</td>
-                <td class="px-6 py-4">
-                  <span class="font-semibold text-primary text-sm">خيارات متعددة حسب الفحص</span>
-                </td>
-                <td class="px-6 py-4 text-center">
-                  <ComingSoonLink
-                    href={getLocalizedPath(`/parts/${component.slug}`, lang)}
-                    lang={lang}
-                    class="text-sm font-medium text-primary hover:underline"
-                  >
-                    عرض التفاصيل
-                  </ComingSoonLink>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </DataTable>
     </div>
   </section>
 
@@ -275,7 +282,7 @@ const pricingFaqs = [
           <div class="mt-8 grid grid-cols-2 gap-6">
             {pricingData.guarantee.highlights.map((highlight) => (
               <div class="flex items-center gap-3">
-                <svg class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span class="text-sm font-medium">{highlight}</span>
@@ -313,7 +320,7 @@ const pricingFaqs = [
           <details class="group rounded-xl border border-border bg-card p-0 shadow-sm">
             <summary class="flex cursor-pointer items-center justify-between px-6 py-5 font-semibold text-sm font-display list-none [&::-webkit-details-marker]:hidden">
               <span>{faq.question}</span>
-              <svg class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <svg aria-hidden="true" focusable="false" class="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
               </svg>
             </summary>

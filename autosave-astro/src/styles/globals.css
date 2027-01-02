@@ -591,14 +591,13 @@ details[data-mobile-submenu][open] .mobile-submenu-panel-inner {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .installment-slide,
-  .installment-slide.is-active,
-  .installment-slide.is-leaving {
   .mobile-menu-enter,
   .mobile-menu-enter.is-open {
     transition: none;
   }
-  .installment-slide {
+  .installment-slide,
+  .installment-slide.is-active,
+  .installment-slide.is-leaving {
     animation: none;
     transition: none;
     will-change: auto;
