@@ -150,7 +150,7 @@ const isAr = lang === 'ar';
 
       <div class="flex items-center gap-2">
         <span id="price-warranty-badge" class="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 px-3.5 py-1 text-xs font-bold">
-          ضمان 6 أشهر
+          {isAr ? 'ضمان 6 أشهر' : '6 Months Warranty'}
         </span>
       </div>
     </div>
@@ -183,7 +183,7 @@ const isAr = lang === 'ar';
         <div>
           <div class="flex items-center gap-2">
             <span class="inline-flex rounded bg-emerald-600 px-2 py-0.5 text-[11px] font-extrabold text-white uppercase tracking-wider">
-              تمارا و تابي
+              {isAr ? 'تمارا و تابي' : 'Tamara & Tabby'}
             </span>
             <span class="text-xs font-bold text-emerald-900 dark:text-emerald-300">
               {isAr ? 'قسط فاتورة الصيانة على 4 دفعات بدون فوائد' : 'Split your repair into 4 interest-free payments'}
@@ -201,7 +201,7 @@ const isAr = lang === 'ar';
             {isAr ? 'القسط الشهري التقديري' : 'Monthly Payment'}
           </span>
           <span id="price-installment" class="text-lg sm:text-xl font-extrabold text-emerald-600 dark:text-emerald-400 font-display">
-            0 SAR / شهر
+            {isAr ? '0 ريال / شهر' : '0 SAR / mo'}
           </span>
         </div>
       </div>
@@ -232,7 +232,8 @@ const isAr = lang === 'ar';
 <script>
   function initCostCalculator() {
     const root = document.getElementById('repair-cost-widget');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
