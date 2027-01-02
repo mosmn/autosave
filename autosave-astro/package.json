@@ -8,6 +8,7 @@
     "build:dist": "pnpm build && node scripts/prepare-dist-deploy.mjs",
     "deploy:dist": "pnpm build:dist",
     "preview": "astro preview",
+    "test:a11y": "playwright test",
     "astro": "astro"
   },
   "dependencies": {
@@ -19,6 +20,7 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.2.0"
   }
 }

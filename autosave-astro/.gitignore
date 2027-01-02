@@ -5,6 +5,10 @@ backup/noindex-pages/
 # generated types
 .astro/
 
+# playwright
+test-results/
+playwright-report/
+
 # dependencies
 node_modules/
 

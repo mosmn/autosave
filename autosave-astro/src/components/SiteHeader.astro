@@ -113,7 +113,7 @@ const isCurrentRoute = (href: string) => {
   class="sticky top-0 z-50 w-full border-b border-border/80 bg-background/90 backdrop-blur-xl transition-all duration-200"
   data-site-header
 >
-  <div class="container mx-auto flex h-20 items-center justify-between px-4 lg:px-6">
+  <div class="container mx-auto flex h-[var(--site-header-height)] items-center justify-between px-4 lg:px-6">
     {/* Brand Logo */}
     <a
       href={getLocalizedPath('/', lang)}
@@ -514,7 +514,7 @@ const isCurrentRoute = (href: string) => {
   {/* Mobile Navigation Drawer */}
   <div id="mobile-menu" class="mobile-menu-enter lg:hidden">
     <div class="border-t border-border/80 bg-background/98 backdrop-blur-2xl">
-      <nav class="container mx-auto flex max-h-[calc(100dvh-5rem)] flex-col gap-1.5 overflow-y-auto overscroll-y-contain px-4 py-5">
+      <nav class="container mx-auto flex max-h-[calc(100dvh-var(--site-header-height))] flex-col gap-1.5 overflow-y-auto overscroll-y-contain px-4 py-5">
         {/* Services Accordion */}
         <details class="group rounded-xl border border-border/80 bg-secondary/25 p-3" data-mobile-submenu>
           <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between rounded-lg px-1 text-sm font-semibold text-foreground">

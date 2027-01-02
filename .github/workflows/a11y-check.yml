@@ -1,0 +1,46 @@
+name: Accessibility Focus Check
+
+on:
+  pull_request:
+    paths:
+      - 'autosave-astro/**'
+      - '.github/workflows/a11y-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'autosave-astro/**'
+      - '.github/workflows/a11y-check.yml'
+
+jobs:
+  focus-not-obscured:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./autosave-astro
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: autosave-astro/pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium for Playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Build Astro site
+        run: pnpm build
+
+      - name: Run WCAG 2.2 SC 2.4.11 focus-not-obscured check
+        run: pnpm test:a11y
