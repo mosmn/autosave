@@ -1,18 +1,22 @@
 ---
 import PageLayout from '../../layouts/PageLayout.astro';
-import { getContentByLanguage } from '../../lib/content';
 import { getLocalizedPath } from '../../lib/i18n';
 import ComingSoonLink from '../../components/ComingSoonLink.astro';
 import DataTable from '../../components/DataTable.astro';
 import HeroConversionBar from '../../components/HeroConversionBar.astro';
 import FAQSchema from '../../components/FAQSchema.astro';
+import FeeBreakdownTable from '../../components/pricing/FeeBreakdownTable.astro';
+import BnplPaymentBox from '../../components/pricing/BnplPaymentBox.astro';
+import BnplModal from '../../components/pricing/BnplModal.astro';
+import { getPricingData } from '../../data/pricing';
 import { services } from '../../data/services';
 import { components as acComponents } from '../../data/components';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
 import { getTabbyUrl, getTamaraUrl } from '../../lib/payments';
 
 const lang = 'en' as const;
-const content = getContentByLanguage(lang);
+const pricingData = getPricingData(lang);
+const [dropOffPlan, pickupPlan] = pricingData.plans;
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const contactWhatsAppUrl = getGeneralContactWhatsAppUrl(lang);
@@ -26,11 +30,11 @@ const pricingFaqs = [
   },
   {
     question: 'Do your prices include parts and labor?',
-    answer: 'Service fees cover service workflow management and quality assurance. Parts and labor are explained separately after diagnosis.',
+    answer: 'Drop-Off service management is free with warranty, while Pickup & Return logistics fees are quoted on request. Spare parts are billed at supplier cost and repair labor is quoted separately after diagnosis.',
   },
   {
-    question: 'How do you guarantee the best price on spare parts?',
-    answer: 'We compare prices from multiple certified suppliers for the same part and select the best value with guaranteed quality. If you find a lower price, we refund the difference within 48 hours.',
+    question: pricingData.guarantee.faqQuestion,
+    answer: pricingData.guarantee.faqAnswer,
   },
   {
     question: 'Is there a warranty on the repair?',
@@ -38,11 +42,11 @@ const pricingFaqs = [
   },
   {
     question: 'What is the difference between Drop-Off and Pickup service?',
-    answer: 'With Drop-Off service, you drive your car to the workshop. With Pickup & Return service, we collect your car and return it after repair.',
+    answer: 'With Drop-Off service, you drive your car to the workshop and service management is free with warranty. With Pickup & Return service, we collect your car and return it after repair, with logistics fees quoted on request.',
   },
   {
     question: 'Do prices vary by car brand?',
-    answer: 'Yes, spare parts prices vary by car make and model. European and luxury vehicles typically cost more than Japanese and Korean cars. Service fees remain the same for all vehicles.',
+    answer: 'Yes, spare parts prices vary by car make and model. European and luxury vehicles typically cost more than Japanese and Korean cars. Drop-Off service management remains free with warranty.',
   },
 ];
 ---
@@ -85,56 +89,24 @@ const pricingFaqs = [
       <div class="grid gap-8 md:grid-cols-2 max-w-4xl mx-auto">
         {/* Drop-Off Plan */}
         <div class="rounded-2xl border border-border bg-card p-8 shadow-sm card-hover-lift" data-animate="fade-in-up">
-          <h3 class="text-xl font-bold font-display">Drop-Off Service</h3>
-          <p class="mt-2 text-sm text-muted-foreground">Deliver your car to the workshop, and we handle the following maintenance and services.</p>
-          <p class="mt-6 text-sm font-semibold text-primary">The following services are free with warranty for our customers</p>
+          <h3 class="text-xl font-bold font-display">{dropOffPlan.name}</h3>
+          <p class="mt-2 text-sm text-muted-foreground">{dropOffPlan.description}</p>
+          <p class="mt-6 text-sm font-semibold text-primary">{dropOffPlan.feeLabel}</p>
           <ul class="mt-8 space-y-3">
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Search for the best parts at the cheapest price, with a guarantee to return triple the price difference if any.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Quality-checked repair</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Dedicated WhatsApp support</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Service warranty included</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Free part delivery to center</span>
-            </li>
+            {dropOffPlan.features.map((feature) => (
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <span class="text-sm">{feature}</span>
+              </li>
+            ))}
           </ul>
-          <div class="mt-7 rounded-xl border border-primary/25 bg-primary/5 p-4">
-            <h4 class="text-sm font-semibold text-foreground mb-2">No upfront cost—pay in flexible installments</h4>
-            <p class="text-xs text-muted-foreground mb-3 leading-relaxed">Manage your budget: split the full repair and parts cost into interest-free monthly payments. Pay only what you need, when you need it.</p>
-            <p class="text-xs font-medium text-foreground mb-3">Zero-interest partners:</p>
-            <div class="mt-3 flex flex-wrap items-center gap-3">
-              <a
-                href={tabbyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Pay with Tabby"
-                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
-              >
-                <img src="/images/tabby.png" alt="Tabby payment logo" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-              </a>
-              <a
-                href={tamaraUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Pay with Tamara"
-                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
-              >
-                <img src="/images/tammara.png" alt="Tamara payment logo" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-              </a>
-            </div>
-          </div>
+          <BnplPaymentBox
+            lang={lang}
+            heading={dropOffPlan.bnplHeading}
+            description={dropOffPlan.bnplDescription}
+            partnersLabel={dropOffPlan.bnplPartnersLabel}
+            class="mt-7"
+          />
           <div class="mt-8">
             <ComingSoonLink
               href={dropOffBookingUrl}
@@ -143,72 +115,32 @@ const pricingFaqs = [
               rel="noopener noreferrer"
               class="block w-full rounded-lg border-2 border-primary py-3 text-center text-sm font-semibold text-primary transition hover:bg-primary hover:text-white"
             >
-              Book Drop-Off
+              {dropOffPlan.cta}
             </ComingSoonLink>
           </div>
         </div>
 
         {/* Pickup Plan */}
         <div class="relative rounded-2xl border-2 border-primary bg-card p-8 shadow-lg" data-animate="fade-in-up" data-animate-delay="100">
-          <div class="absolute -top-4 start-1/2 -translate-x-1/2 rounded-full gold-gradient px-4 py-1 text-xs font-bold text-white">Most Popular</div>
-          <h3 class="text-xl font-bold font-display">Pickup & Return</h3>
-          <p class="mt-2 text-sm text-muted-foreground">We pick up your car from your door and return it after repair.</p>
-          <p class="mt-6 text-sm font-semibold text-primary">Service fee details are shared on request</p>
+          <div class="absolute -top-4 inset-x-0 mx-auto w-fit rounded-full gold-gradient px-4 py-1 text-xs font-bold text-white">{pricingData.popular}</div>
+          <h3 class="text-xl font-bold font-display">{pickupPlan.name}</h3>
+          <p class="mt-2 text-sm text-muted-foreground">{pickupPlan.description}</p>
+          <p class="mt-6 text-sm font-semibold text-primary">{pickupPlan.feeLabel}</p>
           <ul class="mt-8 space-y-3">
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Door-to-door car pickup</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Search for the best parts at the cheapest price, with a guarantee to return triple the price difference if any.</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Quality-checked repair</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Dedicated WhatsApp support</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Service warranty included</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Free part delivery to center</span>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
-              <span class="text-sm">Car delivered back to you</span>
-            </li>
+            {pickupPlan.features.map((feature) => (
+              <li class="flex items-start gap-3">
+                <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+                <span class="text-sm">{feature}</span>
+              </li>
+            ))}
           </ul>
-          <div class="mt-7 rounded-xl border border-primary/25 bg-primary/5 p-4">
-            <h4 class="text-sm font-semibold text-foreground mb-2">Spread costs over time—zero interest</h4>
-            <p class="text-xs text-muted-foreground mb-3 leading-relaxed">No surprise large bills: divide your total repair and parts investment into comfortable monthly installments at zero percent interest. Approved instantly.</p>
-            <p class="text-xs font-medium text-foreground mb-3">Trusted payment plans:</p>
-            <div class="mt-3 flex flex-wrap items-center gap-3">
-              <a
-                href={tabbyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Pay with Tabby"
-                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
-              >
-                <img src="/images/tabby.png" alt="Tabby payment logo" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-              </a>
-              <a
-                href={tamaraUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Pay with Tamara"
-                class="inline-flex min-h-11 items-center rounded-lg border border-border bg-white px-3 py-2 transition hover:border-primary/50"
-              >
-                <img src="/images/tammara.png" alt="Tamara payment logo" width="108" height="36" loading="lazy" class="h-8 w-auto object-contain" />
-              </a>
-            </div>
-          </div>
+          <BnplPaymentBox
+            lang={lang}
+            heading={pickupPlan.bnplHeading}
+            description={pickupPlan.bnplDescription}
+            partnersLabel={pickupPlan.bnplPartnersLabel}
+            class="mt-7"
+          />
           <div class="mt-8">
             <ComingSoonLink
               href={pickupBookingUrl}
@@ -217,17 +149,20 @@ const pricingFaqs = [
               rel="noopener noreferrer"
               class="block w-full rounded-lg gold-gradient gold-shimmer py-3 text-center text-sm font-semibold text-white shadow-lg shadow-primary/20 transition hover:shadow-xl"
             >
-              Book Pickup
+              {pickupPlan.cta}
             </ComingSoonLink>
           </div>
         </div>
       </div>
-      <p class="mt-8 text-center text-sm text-muted-foreground max-w-2xl mx-auto">* All service details are confirmed after initial inspection for full clarity of work scope.</p>
+      <p class="mt-8 text-center text-sm text-muted-foreground max-w-2xl mx-auto">{pricingData.note}</p>
     </div>
   </section>
 
+  {/* Parts vs Management Fee Breakdown Table */}
+  <FeeBreakdownTable lang={lang} />
+
   {/* Service Details Table */}
-  <section class="py-20 lg:py-28 bg-secondary/40">
+  <section class="py-20 lg:py-28">
     <div class="container mx-auto px-4">
       <div class="text-center mb-14" data-animate="fade-in-up">
         <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">Service Details</span>
@@ -333,60 +268,32 @@ const pricingFaqs = [
     <div class="container mx-auto px-4">
       <div class="grid items-center gap-12 lg:grid-cols-2 max-w-5xl mx-auto">
         <div data-animate="fade-in-up">
-          <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">Price Guarantee</span>
-          <h2 class="mt-4 text-3xl font-bold tracking-tight font-display sm:text-4xl">Best Price Guarantee on Spare Parts</h2>
-          <p class="mt-4 text-muted-foreground leading-relaxed">We search multiple certified suppliers for the same part to find the best price. If you find a lower price for the same part with equal quality, we refund the difference within 48 hours.</p>
+          <span class="eyebrow-decorated text-sm font-semibold uppercase tracking-widest text-accent">{pricingData.guarantee.eyebrow}</span>
+          <h2 class="mt-4 text-3xl font-bold tracking-tight font-display sm:text-4xl">{pricingData.guarantee.title}</h2>
+          <p class="mt-4 text-muted-foreground leading-relaxed">{pricingData.guarantee.summary}</p>
           <div class="mt-8 grid grid-cols-2 gap-6">
-            <div class="flex items-center gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-sm font-medium">Multi-supplier comparison</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-sm font-medium">Certified suppliers only</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-sm font-medium">Difference refund</span>
-            </div>
-            <div class="flex items-center gap-3">
-              <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span class="text-sm font-medium">Full transparency</span>
-            </div>
+            {pricingData.guarantee.highlights.map((highlight) => (
+              <div class="flex items-center gap-3">
+                <svg aria-hidden="true" focusable="false" class="h-5 w-5 text-primary shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-sm font-medium">{highlight}</span>
+              </div>
+            ))}
           </div>
         </div>
         <div class="rounded-2xl border border-border bg-card p-8 shadow-sm" data-animate="fade-in-up" data-animate-delay="100">
-          <h3 class="text-lg font-bold font-display mb-6">How Our Price Guarantee Works</h3>
+          <h3 class="text-lg font-bold font-display mb-6">{pricingData.guarantee.howItWorksTitle}</h3>
           <div class="space-y-6">
-            <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">1</div>
-              <div>
-                <h4 class="font-semibold text-sm">We Search & Compare</h4>
-                <p class="mt-1 text-sm text-muted-foreground">We contact multiple certified suppliers for the same part and compare prices.</p>
+            {pricingData.guarantee.steps.map((step) => (
+              <div class="flex gap-4">
+                <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">{step.step}</div>
+                <div>
+                  <h4 class="font-semibold text-sm">{step.title}</h4>
+                  <p class="mt-1 text-sm text-muted-foreground">{step.description}</p>
+                </div>
               </div>
-            </div>
-            <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">2</div>
-              <div>
-                <h4 class="font-semibold text-sm">We Choose the Best</h4>
-                <p class="mt-1 text-sm text-muted-foreground">We select the best price while ensuring part quality and compatibility with your car.</p>
-              </div>
-            </div>
-            <div class="flex gap-4">
-              <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full gold-gradient text-white text-sm font-bold font-display">3</div>
-              <div>
-                <h4 class="font-semibold text-sm">Price Match Promise</h4>
-                <p class="mt-1 text-sm text-muted-foreground">Found the same part cheaper elsewhere? We refund the difference within 48 hours.</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -441,4 +348,5 @@ const pricingFaqs = [
 
   {/* JSON-LD */}
   <FAQSchema items={pricingFaqs} />
+  <BnplModal lang={lang} />
 </PageLayout>

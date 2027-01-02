@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import PageLayout from '../../layouts/PageLayout.astro';
+import WorkshopLocationCard from '../../components/WorkshopLocationCard.astro';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
 
 const lang = 'en' as const;
@@ -90,6 +91,10 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
             Book Your Consultation
           </a>
         </aside>
+      </div>
+
+      <div class="mt-10" data-animate="fade-in-up">
+        <WorkshopLocationCard lang={lang} />
       </div>
     </div>
   </section>
