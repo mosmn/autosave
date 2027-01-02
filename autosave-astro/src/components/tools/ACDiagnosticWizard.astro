@@ -5,7 +5,10 @@
  */
 import { diagnosticTree } from '../../data/diagnostic-tree';
 import type { Language } from '../../lib/i18n';
-import { WHATSAPP_NUMBER } from '../../lib/whatsapp';
+import {
+  WHATSAPP_NUMBER,
+  getDiagnosticFallbackWhatsAppUrl,
+} from '../../lib/whatsapp';
 import ActionButton from '../ui/ActionButton.astro';
 
 interface Props {
@@ -14,6 +17,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const isAr = lang === 'ar';
+const step1FallbackWaUrl = getDiagnosticFallbackWhatsAppUrl(lang);
 ---
 
 <div
@@ -81,6 +85,29 @@ const isAr = lang === 'ar';
         </button>
       ))}
     </div>
+
+    {/* Quick WhatsApp Fallback Bar (Step 1) */}
+    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
+      <p class="text-xs text-muted-foreground">
+        {isAr
+          ? 'تفضل التحدث مباشرة مع فني تكييف قبل إكمال الأسئلة؟'
+          : 'Prefer direct help from an AC technician before completing the steps?'}
+      </p>
+      <ActionButton
+        variant="whatsapp"
+        size="sm"
+        id="btn-whatsapp-diag-step1"
+        href={step1FallbackWaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gap-1.5 rounded-lg px-3.5 py-2 font-bold shadow-sm whitespace-nowrap"
+      >
+        <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+        </svg>
+        <span>{isAr ? 'تواصل سريع عبر واتساب' : 'Quick WhatsApp Help'}</span>
+      </ActionButton>
+    </div>
   </div>
 
   {/* STEP 2: Sub-Question */}
@@ -105,6 +132,29 @@ const isAr = lang === 'ar';
 
     <div id="diag-options-container" class="grid gap-3 sm:grid-cols-2">
       {/* Populated dynamically */}
+    </div>
+
+    {/* Quick WhatsApp Fallback Bar (Step 2 - pre-filled with selected symptom) */}
+    <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 px-4 py-3">
+      <p class="text-xs text-muted-foreground">
+        {isAr
+          ? 'غير متأكد من الإجابة؟ أرسل هذا العرض مباشرة لفني أوتو سيف عبر واتساب.'
+          : 'Not sure which option fits? Send this symptom directly to an Auto Save technician on WhatsApp.'}
+      </p>
+      <ActionButton
+        variant="whatsapp"
+        size="sm"
+        id="btn-whatsapp-diag-step2"
+        href={step1FallbackWaUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gap-1.5 rounded-lg px-3.5 py-2 font-bold shadow-sm whitespace-nowrap"
+      >
+        <svg class="size-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z" />
+        </svg>
+        <span>{isAr ? 'استشر فني حول هذا العطل' : 'Ask a Technician About This'}</span>
+      </ActionButton>
     </div>
   </div>
 
@@ -193,16 +243,19 @@ const isAr = lang === 'ar';
 </div>
 
 <script>
+  import { getDiagnosticFallbackWhatsAppUrl } from '../../lib/whatsapp';
+
   function initACWizard() {
     const root = document.getElementById('ac-diagnostic-wizard');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
 
-    const lang = root.dataset.lang || 'ar';
+    const lang = root.dataset.lang === 'en' ? 'en' : 'ar';
     const isAr = lang === 'ar';
     const rawTree = root.dataset.tree;
     const whatsapp = root.dataset.whatsapp || '966537133080';
     if (!rawTree) return;
 
+    root.dataset.initialized = 'true';
     const tree = JSON.parse(rawTree);
 
     const step1El = document.getElementById('diag-step-1');
@@ -215,6 +268,7 @@ const isAr = lang === 'ar';
 
     const questionTextEl = document.getElementById('diag-question-text');
     const optionsContainer = document.getElementById('diag-options-container');
+    const step2WaBtn = document.getElementById('btn-whatsapp-diag-step2') as HTMLAnchorElement | null;
 
     const backStep1Btn = document.getElementById('btn-back-step-1');
     const restartBtn = document.getElementById('btn-restart-diag');
@@ -261,6 +315,11 @@ const isAr = lang === 'ar';
             optBtn.onclick = () => renderResult(opt.result);
             optionsContainer.appendChild(optBtn);
           });
+        }
+
+        if (step2WaBtn) {
+          const symptomTitle = isAr ? currentSymptom.titleAr : currentSymptom.titleEn;
+          step2WaBtn.href = getDiagnosticFallbackWhatsAppUrl(lang, symptomTitle);
         }
 
         setStep(2);

@@ -4,6 +4,7 @@ import { getContentByLanguage } from '../../lib/content';
 import ComingSoonLink from '../../components/ComingSoonLink.astro';
 import ActionButton from '../../components/ui/ActionButton.astro';
 import { getDropOffWhatsAppUrl, getGeneralContactWhatsAppUrl, getPickupReturnWhatsAppUrl } from '../../lib/whatsapp';
+import { getTabbyUrl, getTamaraUrl } from '../../lib/payments';
 
 const lang = 'en' as const;
 const content = getContentByLanguage(lang);
@@ -11,6 +12,8 @@ const contact = content.contact;
 const dropOffBookingUrl = getDropOffWhatsAppUrl(lang);
 const pickupBookingUrl = getPickupReturnWhatsAppUrl(lang);
 const generalWhatsappUrl = getGeneralContactWhatsAppUrl(lang);
+const tabbyUrl = getTabbyUrl(lang);
+const tamaraUrl = getTamaraUrl(lang);
 const aiContextLinks = [
   { label: 'Index', href: '/llms.txt' },
   { label: 'EN', href: '/llms-en.txt' },
@@ -54,10 +57,10 @@ const aiContextLinks = [
                 <p class="text-xs text-muted-foreground mb-3 leading-relaxed">Split the repair and parts cost into comfortable monthly payments with zero interest, fast approval, and a clear plan.</p>
                 <p class="text-xs font-medium text-foreground mb-3">Zero-interest partners:</p>
                 <div class="flex flex-wrap items-center gap-2">
-                  <a href="https://tabby.ai/ar-AE" target="_blank" rel="noopener noreferrer" aria-label="Pay with Tabby" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
+                  <a href={tabbyUrl} target="_blank" rel="noopener noreferrer" aria-label="Pay with Tabby" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
                     <img src="/images/tabby.png" alt="Tabby payment logo" width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
                   </a>
-                  <a href="https://tamara.co/ar-sa" target="_blank" rel="noopener noreferrer" aria-label="Pay with Tamara" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
+                  <a href={tamaraUrl} target="_blank" rel="noopener noreferrer" aria-label="Pay with Tamara" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
                     <img src="/images/tammara.png" alt="Tamara payment logo" width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
                   </a>
                 </div>
@@ -90,10 +93,10 @@ const aiContextLinks = [
                 <p class="text-xs text-muted-foreground mb-3 leading-relaxed">Avoid a large one-time bill: divide the total repair and parts investment into easy monthly installments at zero percent interest.</p>
                 <p class="text-xs font-medium text-foreground mb-3">Trusted payment plans:</p>
                 <div class="flex flex-wrap items-center gap-2">
-                  <a href="https://tabby.ai/ar-AE" target="_blank" rel="noopener noreferrer" aria-label="Pay with Tabby" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
+                  <a href={tabbyUrl} target="_blank" rel="noopener noreferrer" aria-label="Pay with Tabby" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
                     <img src="/images/tabby.png" alt="Tabby payment logo" width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
                   </a>
-                  <a href="https://tamara.co/ar-sa" target="_blank" rel="noopener noreferrer" aria-label="Pay with Tamara" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
+                  <a href={tamaraUrl} target="_blank" rel="noopener noreferrer" aria-label="Pay with Tamara" class="inline-flex min-h-10 items-center rounded-lg border border-border bg-white px-2.5 py-1.5 transition hover:border-primary/50">
                     <img src="/images/tammara.png" alt="Tamara payment logo" width="108" height="36" loading="lazy" class="h-6 w-auto object-contain" />
                   </a>
                 </div>

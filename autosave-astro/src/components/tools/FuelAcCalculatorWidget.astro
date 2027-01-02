@@ -5,6 +5,7 @@ import {
   calculateAcFuelCost,
 } from '../../data/fuel-ac-calculator';
 import ActionButton from '../ui/ActionButton.astro';
+import { getFuelCalculatorWhatsAppUrl } from '../../lib/whatsapp';
 
 interface Props {
   lang?: 'ar' | 'en';
@@ -20,9 +21,16 @@ const initialResult = calculateAcFuelCost({
   dailyKm: 50,
   cityPercentage: 60,
 });
+
+const initialWaUrl = getFuelCalculatorWhatsAppUrl(lang, {
+  engineLabel: isAr ? initialResult.engine.nameAr : initialResult.engine.nameEn,
+  fuelLabel: isAr ? initialResult.fuel.nameAr : initialResult.fuel.nameEn,
+  dailyKm: initialResult.dailyKm,
+  monthlyCostSAR: initialResult.acExtraMonthlyCostSAR,
+});
 ---
 
-<div class="w-full max-w-5xl mx-auto" id="fuel-ac-calculator-widget">
+<div class="w-full max-w-5xl mx-auto" id="fuel-ac-calculator-widget" data-lang={lang}>
   {/* Calculator Container Card */}
   <div class="rounded-3xl border border-border/80 bg-card p-6 sm:p-10 shadow-xl">
     {/* Header */}
@@ -220,7 +228,7 @@ const initialResult = calculateAcFuelCost({
             size="sm"
             fullWidth
             id="fuel-wa-btn"
-            href="https://wa.me/966537133080?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D9%87%20%D8%A7%D9%84%D9%84%D9%87%20%D9%88%D8%A8%D8%B1%D9%83%D8%A7%D8%AA%D9%87%D8%8C%20%D8%A3%D8%B4%D8%B9%D8%B1%20%D8%A8%D8%AB%D9%82%D9%84%20%D9%81%D9%8A%20%D8%B9%D8%B2%D9%85%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%88%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%B5%D8%B1%D9%81%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D9%86%D8%B2%D9%8A%D9%86%20%D8%B9%D9%86%D8%AF%20%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D9%83%D9%8A%D9%81%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF%20%D9%81%D8%AD%D8%B5%20%D9%83%D9%81%D8%A7%D8%A1%D8%A9%20%D8%A7%D9%84%D8%AA%D9%83%D9%8A%D9%8A%D9%81%20%D8%A8%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6."
+            href={initialWaUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="rounded-2xl py-3 font-bold text-center"
@@ -254,11 +262,11 @@ const initialResult = calculateAcFuelCost({
           <div class="mt-3 grid grid-cols-2 gap-3 max-w-md text-xs font-semibold">
             <div class="rounded-lg bg-background p-2.5 border border-border text-center">
               <span class="text-muted-foreground block text-[11px]">{isAr ? 'زيادة استهلاك المكيف بالخط:' : 'AC Highway Penalty:'}</span>
-              <span class="text-whatsapp dark:text-emerald-400 font-bold text-sm">+4% إلى +5% فقط</span>
+              <span class="text-whatsapp dark:text-emerald-400 font-bold text-sm">{isAr ? '+4% إلى +5% فقط' : '+4% to +5% only'}</span>
             </div>
             <div class="rounded-lg bg-background p-2.5 border border-border text-center">
               <span class="text-muted-foreground block text-[11px]">{isAr ? 'زيادة فتح النوافذ على 120 كم:' : 'Open Windows Penalty @ 120km:'}</span>
-              <span class="text-rose-700 dark:text-rose-400 font-bold text-sm">+12% إلى +15% (مقاومة هواء)</span>
+              <span class="text-rose-700 dark:text-rose-400 font-bold text-sm">{isAr ? '+12% إلى +15% (مقاومة هواء)' : '+12% to +15% (wind drag)'}</span>
             </div>
           </div>
         </div>
@@ -285,15 +293,15 @@ const initialResult = calculateAcFuelCost({
 </div>
 
 <script>
-  import {
-    SAUDI_FUEL_PRICES,
-    ENGINE_CATEGORIES,
-    calculateAcFuelCost,
-  } from '../../data/fuel-ac-calculator';
+  import { calculateAcFuelCost } from '../../data/fuel-ac-calculator';
+  import { getFuelCalculatorWhatsAppUrl } from '../../lib/whatsapp';
 
   function initFuelCalculator() {
-    const engineRadios = document.querySelectorAll<HTMLInputElement>('input[name="calc-engine"]');
-    const fuelRadios = document.querySelectorAll<HTMLInputElement>('input[name="calc-fuel"]');
+    const widget = document.getElementById('fuel-ac-calculator-widget');
+    if (!widget || widget.dataset.initialized === 'true') return;
+
+    const engineRadios = widget.querySelectorAll<HTMLInputElement>('input[name="calc-engine"]');
+    const fuelRadios = widget.querySelectorAll<HTMLInputElement>('input[name="calc-fuel"]');
     const dailyKmInput = document.getElementById('calc-daily-km') as HTMLInputElement | null;
     const trafficInput = document.getElementById('calc-traffic-ratio') as HTMLInputElement | null;
 
@@ -306,18 +314,23 @@ const initialResult = calculateAcFuelCost({
     const resAnnualCost = document.getElementById('res-annual-cost');
     const resIdleHourly = document.getElementById('res-idle-hourly');
     const resSharePct = document.getElementById('res-share-pct');
+    const fuelWaBtn = document.getElementById('fuel-wa-btn') as HTMLAnchorElement | null;
 
     if (!dailyKmInput || !trafficInput) return;
+
+    widget.dataset.initialized = 'true';
+    const lang = widget.dataset.lang === 'en' ? 'en' : 'ar';
+    const isAr = lang === 'ar';
 
     function recalculate() {
       let engineId: '4cyl' | '6cyl' | '8cyl' = '4cyl';
       engineRadios.forEach((r) => {
-        if (r.checked) engineId = r.value as any;
+        if (r.checked) engineId = r.value as '4cyl' | '6cyl' | '8cyl';
       });
 
       let fuelId: '91' | '95' | 'diesel' = '91';
       fuelRadios.forEach((r) => {
-        if (r.checked) fuelId = r.value as any;
+        if (r.checked) fuelId = r.value as '91' | '95' | 'diesel';
       });
 
       const dailyKm = Number(dailyKmInput?.value || 50);
@@ -340,12 +353,23 @@ const initialResult = calculateAcFuelCost({
       if (resAnnualCost) resAnnualCost.textContent = String(result.acExtraAnnualCostSAR);
       if (resIdleHourly) resIdleHourly.textContent = String(result.idleCostPerHourSAR);
       if (resSharePct) resSharePct.textContent = String(result.acCostSharePercentage);
+
+      if (fuelWaBtn) {
+        fuelWaBtn.href = getFuelCalculatorWhatsAppUrl(lang, {
+          engineLabel: isAr ? result.engine.nameAr : result.engine.nameEn,
+          fuelLabel: isAr ? result.fuel.nameAr : result.fuel.nameEn,
+          dailyKm: result.dailyKm,
+          monthlyCostSAR: result.acExtraMonthlyCostSAR,
+        });
+      }
     }
 
     engineRadios.forEach((r) => r.addEventListener('change', recalculate));
     fuelRadios.forEach((r) => r.addEventListener('change', recalculate));
     dailyKmInput.addEventListener('input', recalculate);
     trafficInput.addEventListener('input', recalculate);
+
+    recalculate();
   }
 
   initFuelCalculator();
