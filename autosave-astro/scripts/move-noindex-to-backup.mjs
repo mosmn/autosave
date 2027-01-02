@@ -171,9 +171,10 @@ export async function runNoindexCleanup(options = {}) {
   const pagesToMove = [];
 
   for (const page of matchedPages) {
-    // Keep /car-ac/* pages live as HTTP 200 with noindex, follow so users never hit 404s
-    // while Google drops them from the index and removes them from sitemaps.
-    if (page.route.startsWith('/car-ac/') || page.route.startsWith('/en/car-ac/')) {
+    // Keep 404.html and /car-ac/* pages live with noindex, follow so 404s return real
+    // HTTP 404 responses and /car-ac/* users never hit 404s while Google drops them
+    // from the index and they are removed from sitemaps.
+    if (page.route === '/404/' || page.route.startsWith('/car-ac/') || page.route.startsWith('/en/car-ac/')) {
       removedRoutes.add(page.route);
       remainingNoindexPaths.push(page.posixRelativePath);
       continue;
@@ -183,13 +184,17 @@ export async function runNoindexCleanup(options = {}) {
   }
 
   if (pagesToMove.length === 0) {
+    if (removedRoutes.size > 0) {
+      await cleanSitemaps(distDir, removedRoutes);
+    }
+
     await writeCleanupStatusReport(reportPath, {
       generatedAt: new Date().toISOString(),
       scannedFiles: htmlFiles.length,
       movedCount: 0,
       remainingNoindexPaths,
     });
-    console.log('[noindex-cleanup] no noindex pages found.');
+    console.log('[noindex-cleanup] no noindex pages moved.');
     return { skipped: false, scannedFiles: htmlFiles.length, moved: [], remainingNoindexPaths };
   }
 
@@ -216,7 +221,9 @@ export async function runNoindexCleanup(options = {}) {
     moved.push(entry);
   }
 
-  await cleanSitemaps(distDir, removedRoutes);
+  if (removedRoutes.size > 0) {
+    await cleanSitemaps(distDir, removedRoutes);
+  }
   await pruneEmptyDirectories(distDir, distDir);
 
   const manifest = {

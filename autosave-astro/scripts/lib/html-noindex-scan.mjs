@@ -19,6 +19,14 @@ export function isRedirectShimPage(html) {
   return /<meta\s+http-equiv\s*=\s*["']refresh["']/i.test(html) && /<title>\s*Redirecting to:/i.test(html);
 }
 
+export function isAllowedNoindexFile(relativePosixPath) {
+  return (
+    relativePosixPath === '404.html' ||
+    relativePosixPath.startsWith('car-ac/') ||
+    relativePosixPath.startsWith('en/car-ac/')
+  );
+}
+
 export async function listHtmlFiles(dir) {
   const entries = await fs.readdir(dir, { withFileTypes: true });
   const files = [];

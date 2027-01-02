@@ -130,7 +130,7 @@ test('hasNoindexMeta and isRedirectShimPage classify redirect shims and normal p
   assert.equal(isRedirectShimPage(indexablePage), false);
 });
 
-test('runNoindexCleanup moves non-redirect noindex pages deterministically, keeps redirect shims and /car-ac/ routes, and writes status report', async () => {
+test('runNoindexCleanup moves non-redirect noindex pages deterministically, keeps redirect shims, 404.html, and /car-ac/ routes, and writes status report', async () => {
   await withTempDir(async (projectRoot) => {
     const distDir = path.join(projectRoot, 'dist');
     const reportPath = path.join(projectRoot, '.astro', 'noindex-cleanup-status.json');
@@ -139,6 +139,11 @@ test('runNoindexCleanup moves non-redirect noindex pages deterministically, keep
       distDir,
       'index.html',
       '<!doctype html><html><head><title>Home</title></head><body>ok</body></html>'
+    );
+    await writeFixture(
+      distDir,
+      '404.html',
+      '<!doctype html><html><head><meta name="robots" content="noindex, follow"></head><body>not found</body></html>'
     );
     await writeFixture(
       distDir,
@@ -171,6 +176,7 @@ test('runNoindexCleanup moves non-redirect noindex pages deterministically, keep
       [
         '<urlset>',
         '<url><loc>https://autosaveks.com/</loc></url>',
+        '<url><loc>https://autosaveks.com/404/</loc></url>',
         '<url><loc>https://autosaveks.com/a-page/</loc></url>',
         '<url><loc>https://autosaveks.com/car-ac/riyadh/</loc></url>',
         '<url><loc>https://autosaveks.com/en/car-ac/jeddah/</loc></url>',
@@ -180,26 +186,29 @@ test('runNoindexCleanup moves non-redirect noindex pages deterministically, keep
 
     const result = await runNoindexCleanup({ projectRoot });
 
-    assert.equal(result.scannedFiles, 6);
+    assert.equal(result.scannedFiles, 7);
     assert.deepEqual(
       result.moved.map((entry) => entry.source),
       ['a-page/index.html', 'z-page/index.html']
     );
     assert.deepEqual(result.remainingNoindexPaths, [
+      '404.html',
       'car-ac/riyadh/index.html',
       'en/car-ac/jeddah/index.html',
     ]);
 
-    // Moved pages are removed from dist, while redirect shim and /car-ac/ pages stay live.
+    // Moved pages are removed from dist, while redirect shim, 404.html, and /car-ac/ pages stay live.
     await assert.rejects(fs.access(path.join(distDir, 'a-page/index.html')));
     await assert.rejects(fs.access(path.join(distDir, 'z-page/index.html')));
+    await fs.access(path.join(distDir, '404.html'));
     await fs.access(path.join(distDir, 'old-url/index.html'));
     await fs.access(path.join(distDir, 'car-ac/riyadh/index.html'));
     await fs.access(path.join(distDir, 'en/car-ac/jeddah/index.html'));
 
-    // Sitemap removes both moved routes and kept /car-ac/ routes.
+    // Sitemap removes moved routes as well as kept 404 and /car-ac/ routes.
     const sitemap = await fs.readFile(path.join(distDir, 'sitemap-0.xml'), 'utf8');
     assert.match(sitemap, /https:\/\/autosaveks\.com\//);
+    assert.doesNotMatch(sitemap, /\/404\//);
     assert.doesNotMatch(sitemap, /a-page/);
     assert.doesNotMatch(sitemap, /car-ac\/riyadh/);
     assert.doesNotMatch(sitemap, /en\/car-ac\/jeddah/);
@@ -213,17 +222,79 @@ test('runNoindexCleanup moves non-redirect noindex pages deterministically, keep
       ['a-page/index.html', 'z-page/index.html']
     );
 
-    // Report records remaining /car-ac/ noindex paths, so deploy validation still fails with exact error.
+    // Report records allowed remaining noindex paths, and deploy validation exempts 404.html and /car-ac/*.
     const report = JSON.parse(await fs.readFile(reportPath, 'utf8'));
     assert.deepEqual(report.remainingNoindexPaths, [
+      '404.html',
       'car-ac/riyadh/index.html',
       'en/car-ac/jeddah/index.html',
     ]);
 
+    const fastValidation = await prepareDistDeploy({ projectRoot, useCleanupReport: true });
+    assert.equal(fastValidation.usedCleanupReport, true);
+    assert.equal(fastValidation.scannedFiles, 0);
+
+    const standaloneValidation = await prepareDistDeploy({ projectRoot, useCleanupReport: false });
+    assert.equal(standaloneValidation.usedCleanupReport, false);
+    assert.equal(standaloneValidation.scannedFiles, 5);
+
+    // Non-allowed remaining noindex paths in a fresh cleanup report still fail validation.
+    await writeFixture(
+      reportPath,
+      '',
+      JSON.stringify({
+        generatedAt: new Date().toISOString(),
+        scannedFiles: 5,
+        movedCount: 0,
+        remainingNoindexPaths: ['404.html', 'car-ac/riyadh/index.html', 'disallowed/index.html'],
+      })
+    );
     await assert.rejects(
       prepareDistDeploy({ projectRoot, useCleanupReport: true }),
-      /deploy-dist contains noindex pages:\n - car-ac\/riyadh\/index\.html\n - en\/car-ac\/jeddah\/index\.html/
+      /deploy-dist contains noindex pages:\n - disallowed\/index\.html/
     );
+  });
+});
+
+test('runNoindexCleanup still cleans sitemaps when only allowed noindex pages remain', async () => {
+  await withTempDir(async (projectRoot) => {
+    const distDir = path.join(projectRoot, 'dist');
+
+    await writeFixture(
+      distDir,
+      'index.html',
+      '<!doctype html><html><head><title>Home</title></head><body>ok</body></html>'
+    );
+    await writeFixture(
+      distDir,
+      '404.html',
+      '<!doctype html><html><head><meta name="robots" content="noindex, follow"></head><body>404</body></html>'
+    );
+    await writeFixture(
+      distDir,
+      'car-ac/riyadh/index.html',
+      '<!doctype html><html><head><meta name="robots" content="noindex, follow"></head><body>car-ac</body></html>'
+    );
+    await writeFixture(
+      distDir,
+      'sitemap-0.xml',
+      [
+        '<urlset>',
+        '<url><loc>https://autosaveks.com/</loc></url>',
+        '<url><loc>https://autosaveks.com/404/</loc></url>',
+        '<url><loc>https://autosaveks.com/car-ac/riyadh/</loc></url>',
+        '</urlset>',
+      ].join('')
+    );
+
+    const result = await runNoindexCleanup({ projectRoot });
+    assert.equal(result.moved.length, 0);
+    assert.deepEqual(result.remainingNoindexPaths, ['404.html', 'car-ac/riyadh/index.html']);
+
+    const sitemap = await fs.readFile(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+    assert.match(sitemap, /https:\/\/autosaveks\.com\//);
+    assert.doesNotMatch(sitemap, /\/404\//);
+    assert.doesNotMatch(sitemap, /car-ac\/riyadh/);
   });
 });
 

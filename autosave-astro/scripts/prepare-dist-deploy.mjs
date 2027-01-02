@@ -5,6 +5,7 @@ import {
   CLEANUP_REPORT_RELATIVE_PATH,
   DEFAULT_SCAN_CONCURRENCY,
   hasNoindexMeta,
+  isAllowedNoindexFile,
   isRedirectShimPage,
   listHtmlFiles,
   mapWithConcurrency,
@@ -78,8 +79,11 @@ export async function validateDeployDirNoNoindex(options = {}) {
     });
 
     if (report) {
-      if (report.remainingNoindexPaths.length > 0) {
-        throw formatViolationError(report.remainingNoindexPaths);
+      const violations = report.remainingNoindexPaths
+        .filter((relativePosixPath) => !isAllowedNoindexFile(relativePosixPath))
+        .sort();
+      if (violations.length > 0) {
+        throw formatViolationError(violations);
       }
       return { usedCleanupReport: true, scannedFiles: 0 };
     }
@@ -89,9 +93,14 @@ export async function validateDeployDirNoNoindex(options = {}) {
   const results = await mapWithConcurrency(
     htmlFiles,
     async (filePath) => {
+      const relativePosixPath = path.relative(deployDir, filePath).split(path.sep).join('/');
+      if (isAllowedNoindexFile(relativePosixPath)) {
+        return null;
+      }
+
       const html = await readHtmlHead(filePath);
       if (hasNoindexMeta(html) && !isRedirectShimPage(html)) {
-        return path.relative(deployDir, filePath).split(path.sep).join('/');
+        return relativePosixPath;
       }
       return null;
     },
