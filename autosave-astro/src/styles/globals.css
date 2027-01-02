@@ -36,6 +36,9 @@
   --hero-bg: #0c1b2e;
   --hero-bg-mid: #1a2d4a;
   --footer-bg: #0c1b2e;
+  --site-header-height: 5.125rem;
+  --scroll-padding-top: calc(var(--site-header-height) + 1rem);
+  --scroll-padding-bottom: 6.5rem;
 }
 
 .dark {
@@ -115,6 +118,10 @@ html[lang='en'] {
 }
 
 @layer base {
+  html {
+    scroll-padding-top: var(--scroll-padding-top);
+    scroll-padding-bottom: calc(var(--scroll-padding-bottom) + env(safe-area-inset-bottom, 0px));
+  }
   * {
     @apply border-border;
   }
