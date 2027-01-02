@@ -10,6 +10,7 @@ import ServiceList from '../components/programmatic/ServiceList.astro';
 import FAQSection from '../components/programmatic/FAQSection.astro';
 import CTAWhatsApp from '../components/programmatic/CTAWhatsApp.astro';
 import RelatedLinks from '../components/programmatic/RelatedLinks.astro';
+import WorkshopLocationCard from '../components/WorkshopLocationCard.astro';
 import type { City } from '../data/cities';
 import { services } from '../data/services';
 import { getLocalizedPath, type Language } from '../lib/i18n';
@@ -173,6 +174,9 @@ const noindexThinCity = shouldNoindexThinContent({
     description={redactMoney(isAr ? city.introAr : city.introEn)}
     lang={lang}
     breadcrumbs={breadcrumbs}
+    whatsappMessage={whatsappMessage}
+    secondaryCtaLabel={isAr ? `تصفح خدمات ${cityName}` : `Explore ${cityName} Services`}
+    secondaryCtaHref="#city-services"
   />
 
   {/* City intro & climate info */}
@@ -212,11 +216,17 @@ const noindexThinCity = shouldNoindexThinContent({
           </div>
         </div>
       </div>
+
+      {city.slug === 'riyadh' && (
+        <div class="mt-10">
+          <WorkshopLocationCard lang={lang} headingLevel="h3" />
+        </div>
+      )}
     </div>
   </section>
 
   {/* Services grid */}
-  <div class="bg-secondary/40">
+  <div id="city-services" class="bg-secondary/40">
     <ServiceList
       lang={lang}
       title={isAr

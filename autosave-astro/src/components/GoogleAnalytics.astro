@@ -1,0 +1,37 @@
+---
+interface Props {
+  measurementId?: string;
+}
+
+const { measurementId = 'G-9467XFRGK1' } = Astro.props;
+---
+
+<script is:inline define:vars={{ measurementId }}>
+  (function () {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag =
+      window.gtag ||
+      function gtag() {
+        window.dataLayer.push(arguments);
+      };
+
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId);
+
+    var loaded = false;
+    function loadGtagScript() {
+      if (loaded) return;
+      loaded = true;
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
+      document.head.appendChild(script);
+    }
+
+    if (document.readyState === 'complete') {
+      loadGtagScript();
+    } else {
+      window.addEventListener('load', loadGtagScript, { once: true });
+    }
+  })();
+</script>
