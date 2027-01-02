@@ -17,34 +17,10 @@ export function shouldNoindexThinContent(input: ThinContentInput): boolean {
   return score < 3;
 }
 
-const MIN_DESCRIPTION_LENGTH = 130;
-const MAX_DESCRIPTION_LENGTH = 160;
+const MAX_DESCRIPTION_LENGTH = 155;
 
 function cleanWhitespace(text: string): string {
   return text.replace(/\s+/g, ' ').trim();
-}
-
-function trimToWordBoundary(text: string, maxLength: number): string {
-  if (text.length <= maxLength) return text;
-
-  const preview = text.slice(0, maxLength + 1);
-  const lastSpace = preview.lastIndexOf(' ');
-
-  if (lastSpace >= Math.floor(maxLength * 0.55)) {
-    return preview.slice(0, lastSpace).trim();
-  }
-
-  return text.slice(0, maxLength).trim();
-}
-
-function stripDanglingConnector(text: string, lang: Language): string {
-  const normalized = text.trim();
-
-  const danglingEn = /\b(and|or|to|for|with|the|a|an|of|in|on|at|from|by|is|are|was|were|be|been|being|that|this|these|those|which|who|when|while|whether)$/i;
-  const danglingAr = /\b(و|أو|في|من|على|إلى|عن|مع|قبل|بعد|حتى|ثم|بين|الذي|التي|هذا|هذه|ذلك)$/;
-
-  const pattern = lang === 'ar' ? danglingAr : danglingEn;
-  return normalized.replace(pattern, '').trim();
 }
 
 function ensureSentenceEnd(text: string): string {
@@ -54,7 +30,7 @@ function ensureSentenceEnd(text: string): string {
   return `${normalized}.`;
 }
 
-function smartTrimMetaDescription(text: string, lang: Language): string {
+function smartTrimMetaDescription(text: string, _lang: Language): string {
   const normalized = cleanWhitespace(text);
   if (!normalized) return normalized;
 
@@ -81,40 +57,12 @@ function smartTrimMetaDescription(text: string, lang: Language): string {
     composed = next;
   }
 
-  if (composed.length >= MIN_DESCRIPTION_LENGTH) {
-    return ensureSentenceEnd(stripDanglingConnector(composed, lang));
+  if (composed) {
+    return ensureSentenceEnd(composed);
   }
 
-  if (composed.length >= 105) {
-    const expanded = trimToWordBoundary(normalized, MAX_DESCRIPTION_LENGTH);
-    return ensureSentenceEnd(stripDanglingConnector(expanded, lang));
-  }
-
-  const trimmed = trimToWordBoundary(normalized, MAX_DESCRIPTION_LENGTH);
-  return ensureSentenceEnd(stripDanglingConnector(trimmed, lang));
-}
-
-function enrichShortMetaDescription(text: string, lang: Language, topic: string): string {
-  let normalized = cleanWhitespace(text);
-  if (!normalized || normalized.length >= MIN_DESCRIPTION_LENGTH) return normalized;
-
-  const additions =
-    lang === 'ar'
-      ? [
-          `يشمل ذلك خطوات فحص واضحة لتحديد سبب العطل بدقة في ${topic}.`,
-          'احجز الموعد الآن عبر واتساب مع شرح التكلفة قبل التنفيذ.',
-        ]
-      : [
-          `Includes a clear root-cause checklist tailored for ${topic}.`,
-          'Book now on WhatsApp for same-day guidance and transparent pricing.',
-        ];
-
-  for (const addition of additions) {
-    if (normalized.length >= MIN_DESCRIPTION_LENGTH) break;
-    normalized = `${normalized} ${addition}`;
-  }
-
-  return normalized;
+  // Never slice mid-clause or leave dangling prepositions.
+  return ensureSentenceEnd(normalized);
 }
 
 function getServiceFamilyKey(slug: string): string {
@@ -169,7 +117,7 @@ const serviceIntentBySlug: Record<string, ServiceIntent> = {
     descriptionAr: (serviceName, durationMinutes) =>
       `خدمة ${serviceName} تفحص دورة التبريد والكهرباء وتدفق الهواء ضمن تقرير واضح. المدة التقريبية ${durationMinutes} دقيقة لاختيار الإصلاح الأدق بأقل تكلفة.`,
     descriptionEn: (serviceName, durationMinutes) =>
-      `${serviceName} checks cooling-cycle pressure, electrical control, and airflow in one diagnosis report. Around ${durationMinutes} minutes to choose the right repair scope.`,
+      `${serviceName} checks AC pressure, electrical control, and vent airflow in one report. Around ${durationMinutes} minutes to confirm the exact repair.`,
   },
   'ac-cleaning': {
     titleSuffixAr: 'تنظيف الدورة وتحسين جودة الهواء',
@@ -177,7 +125,7 @@ const serviceIntentBySlug: Record<string, ServiceIntent> = {
     descriptionAr: (serviceName, durationMinutes) =>
       `خدمة ${serviceName} تستهدف الرواسب والروائح داخل دورة الهواء مع فحص حالة الفلتر. المدة التقريبية ${durationMinutes} دقيقة لتحسين تدفق الهواء داخل المقصورة.`,
     descriptionEn: (serviceName, durationMinutes) =>
-      `${serviceName} targets residue and odor sources inside the airflow path while checking cabin-filter condition. About ${durationMinutes} minutes for cleaner cabin air.`,
+      `${serviceName} targets residue and odor sources inside the airflow path and cabin filter. About ${durationMinutes} minutes for cleaner cabin air.`,
   },
   'compressor-replacement': {
     titleSuffixAr: 'تبديل الكمبروسر وضبط الأداء بعد التركيب',
@@ -185,7 +133,7 @@ const serviceIntentBySlug: Record<string, ServiceIntent> = {
     descriptionAr: (serviceName, durationMinutes) =>
       `خدمة ${serviceName} تشمل فحص الدائرة قبل التركيب واختبار الأداء بعده. المدة التقريبية ${durationMinutes} دقيقة لضمان تشغيل مستقر دون ضغط زائد.`,
     descriptionEn: (serviceName, durationMinutes) =>
-      `${serviceName} includes system checks before installation plus post-install performance validation. Around ${durationMinutes} minutes for stable compressor operation.`,
+      `${serviceName} includes full cycle checks before installation and post-install testing. Around ${durationMinutes} minutes for reliable Riyadh cooling.`,
   },
   'condenser-repair': {
     titleSuffixAr: 'إصلاح المكثف واستعادة كفاءة التبريد',
@@ -193,7 +141,7 @@ const serviceIntentBySlug: Record<string, ServiceIntent> = {
     descriptionAr: (serviceName, durationMinutes) =>
       `خدمة ${serviceName} تعالج ضعف تبديد الحرارة الناتج عن تلف المكثف أو الانسداد. المدة التقريبية ${durationMinutes} دقيقة لاستعادة كفاءة التبريد في الوقوف والقيادة.`,
     descriptionEn: (serviceName, durationMinutes) =>
-      `${serviceName} addresses heat-rejection loss from condenser damage or airflow restriction. About ${durationMinutes} minutes to recover cooling in idle and driving conditions.`,
+      `${serviceName} fixes heat-rejection loss from condenser damage or blockage. About ${durationMinutes} minutes to restore cooling at idle and driving.`,
   },
   'evaporator-replacement': {
     titleSuffixAr: 'تبديل الثلاجة مع معالجة التسريب المتكرر',
@@ -201,7 +149,7 @@ const serviceIntentBySlug: Record<string, ServiceIntent> = {
     descriptionAr: (serviceName, durationMinutes) =>
       `خدمة ${serviceName} تُنفذ عند ثبوت تسريب الثلاجة أو تراجع كفاءتها. المدة التقريبية ${durationMinutes} دقيقة مع اختبار إحكام الدورة بعد التركيب.`,
     descriptionEn: (serviceName, durationMinutes) =>
-      `${serviceName} is applied when evaporator leakage or performance drop is confirmed. Around ${durationMinutes} minutes with post-install sealing and cooling checks.`,
+      `${serviceName} resolves confirmed evaporator leaks or cooling loss. Around ${durationMinutes} minutes with post-install pressure and cooling tests.`,
   },
   'full-ac-overhaul': {
     titleSuffixAr: 'إعادة تأهيل كاملة لدورة التكييف',
@@ -223,7 +171,7 @@ const serviceIntentBySlug: Record<string, ServiceIntent> = {
     titleSuffixAr: 'تبديل السير وضبط الشدّ التشغيلي',
     titleSuffixEn: 'Belt Replacement With Correct Tension Setup',
     descriptionAr: (serviceName, durationMinutes) =>
-      `خدمة ${serviceName} تعالج الصرير وعدم ثبات دوران المجموعة الأمامية. المدة التقريبية ${durationMinutes} دقيقة مع فحص شد السير بعد التشغيل.`,
+      `خدمة ${serviceName} تعالج الصرير وعدم ثبات دوران البكرات الأمامية. المدة التقريبية ${durationMinutes} دقيقة مع فحص شد السير والأداء بعد التشغيل.`,
     descriptionEn: (serviceName, durationMinutes) =>
       `${serviceName} resolves squeal and unstable front-end drive behavior. Around ${durationMinutes} minutes with post-install tension and rotation checks.`,
   },
@@ -291,18 +239,17 @@ export function getServiceSeoByFamily(
 
   const title =
     lang === 'ar'
-      ? `${serviceName} في الرياض | ${intent.titleSuffixAr}`
-      : `${serviceName} in Riyadh | ${intent.titleSuffixEn}`;
+      ? `${serviceName} في الرياض | اوتو سيف`
+      : `${serviceName} in Riyadh | Auto Save`;
 
   const rawDescription =
     lang === 'ar'
       ? intent.descriptionAr(serviceName, durationMinutes)
       : intent.descriptionEn(serviceName, durationMinutes);
-  const enrichedDescription = enrichShortMetaDescription(rawDescription, lang, serviceName);
 
   return {
     title,
-    description: smartTrimMetaDescription(enrichedDescription, lang),
+    description: smartTrimMetaDescription(rawDescription, lang),
     familyKey,
   };
 }
@@ -319,15 +266,15 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'تشخيص مصدر الرائحة من الثلاجة أو الفلتر',
     titleSuffixEn: 'Trace Odor Source in Evaporator or Filter Path',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يبدأ بفحص الثلاجة وفلتر المقصورة وخط التصريف لمنع عودة الرائحة بعد التنظيف أو الاستبدال.`,
+      `تشخيص ${symptomTitle} في الرياض يبدأ بفحص الثلاجة وفلتر المقصورة وخط التصريف لمنع عودة الرائحة الكريهة بعد التنظيف أو الاستبدال.`,
     descriptionEn: (symptomTitle) =>
-      `Diagnosing ${symptomTitle} starts with evaporator, cabin-filter, and drain-path checks to prevent recurring odor after service.`,
+      `Diagnosing ${symptomTitle} starts with evaporator, cabin-filter, and drain-path checks in Riyadh to stop recurring odors after cleaning.`,
   },
   'ac-musty-smell': {
     titleSuffixAr: 'فحص العفن والرطوبة داخل دورة الهواء',
     titleSuffixEn: 'Check Moisture and Mold Inside Airflow Path',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يركز على رطوبة الثلاجة وفلتر المقصورة وحالة التصريف، مع خطوات عملية لتقليل تكرار العفن.`,
+      `تشخيص ${symptomTitle} في الرياض يركز على رطوبة الثلاجة وفلتر المقصورة وخط التصريف، مع خطوات تنظيف عملية لمنع تكرار العفن.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} focuses on evaporator moisture, filter condition, and drain behavior with practical recurrence control steps.`,
   },
@@ -343,7 +290,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'تحليل الطقطقة من الأكتويتر أو الكلتش',
     titleSuffixEn: 'Analyze Clicking From Actuator or Clutch',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يحدد إن كان الصوت من أكتويتر بوابات الهواء أو من كلتش الكمبروسر لتجنب تبديل قطع غير ضرورية.`,
+      `تشخيص ${symptomTitle} في الرياض يحدد إن كان الصوت من أكتويتر بوابات الهواء أو كلتش الكمبروسر لتجنب تبديل قطع غير ضرورية.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} separates blend-door actuator noise from compressor-clutch noise to avoid unnecessary part replacement.`,
   },
@@ -351,7 +298,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'تحديد الاحتكاك الميكانيكي قبل تعطل كامل',
     titleSuffixEn: 'Identify Mechanical Friction Before Full Failure',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يركز على البيرنق، الكلتش، وحركة البكرات لاكتشاف نقطة الاحتكاك قبل توقف النظام بشكل كامل.`,
+      `تشخيص ${symptomTitle} في الرياض يركز على البيرنق والكلتش وحركة البكرات لاكتشاف نقطة الاحتكاك قبل توقف نظام التكييف بالكامل.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} focuses on bearings, clutch hardware, and pulley motion to locate friction before complete AC shutdown.`,
   },
@@ -359,7 +306,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'فحص التسريب والضغط عند سماع الهسهسة',
     titleSuffixEn: 'Check Leak and Pressure When Hissing Appears',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يتتبع علاقة الصوت بضغط الفريون واحتمال التسريب من الصمامات أو الوصلات قبل إعادة التعبئة.`,
+      `تشخيص ${symptomTitle} في الرياض يتتبع علاقة الصوت بضغط الفريون واحتمال التسريب من الصمامات أو الوصلات قبل إعادة التعبئة.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} connects hissing behavior to refrigerant pressure and valve/line leak probability before any recharge.`,
   },
@@ -367,7 +314,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'فحص السير والبكرة والشد التشغيلي',
     titleSuffixEn: 'Inspect Belt, Pulley, and Operating Tension',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يركز على شد السير، البكرات، وحالة الكلتش لتقليل احتمال انقطاع السير أو توقف الكمبروسر.`,
+      `تشخيص ${symptomTitle} في الرياض يركز على شد السير والبكرات وحالة كلتش الكمبروسر لتقليل احتمال انقطاع السير أو توقف التبريد.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} targets belt tension, pulley condition, and clutch behavior to reduce sudden belt or compressor failure risk.`,
   },
@@ -375,7 +322,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'تحديد سبب فقدان البرودة بخطوات مرتبة',
     titleSuffixEn: 'Stepwise Root-Cause Map for Cooling Loss',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يبدأ بقياس الضغط وحرارة الفتحات ثم فحص الكمبروسر والمكثف لتحديد السبب الحقيقي قبل تغيير القطع.`,
+      `تشخيص ${symptomTitle} في الرياض يبدأ بقياس الضغط وحرارة الفتحات ثم فحص الكمبروسر والمكثف لتحديد السبب الحقيقي قبل تغيير القطع.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} starts with pressure and vent-temperature checks, then compressor and condenser validation before parts replacement.`,
   },
@@ -383,9 +330,9 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'تحليل ضعف التبريد تحت الحمل الحراري',
     titleSuffixEn: 'Analyze Weak Cooling Under Thermal Load',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يراجع كفاءة الدورة تحت حرارة الظهيرة مع مقارنة أداء الوقوف والقيادة لتحديد نقطة الضعف بدقة.`,
+      `تشخيص ${symptomTitle} في الرياض يراجع كفاءة الدورة تحت حرارة الظهيرة مع مقارنة أداء الوقوف والقيادة لتحديد نقطة الضعف بدقة.`,
     descriptionEn: (symptomTitle) =>
-      `Diagnosing ${symptomTitle} reviews cooling-cycle efficiency under midday heat and compares idle versus driving behavior.`,
+      `Diagnosing ${symptomTitle} tests AC cycle efficiency under Riyadh midday heat and compares idle versus highway cooling to pinpoint the fault.`,
   },
   'ac-blowing-warm-air': {
     titleSuffixAr: 'فحص فوري لدورة الفريون والكمبروسر',
@@ -399,7 +346,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'تتبع التبريد المتقطع بين الوقوف والقيادة',
     titleSuffixEn: 'Track Intermittent Cooling Between Idle and Driving',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يحدد متى ينخفض الأداء ولماذا، عبر مقارنة الضغط والكفاءة الحرارية في سيناريوهات تشغيل مختلفة.`,
+      `تشخيص ${symptomTitle} في الرياض يحدد متى ينخفض التبريد ولماذا، عبر مقارنة الضغط والكفاءة الحرارية في ظروف تشغيل مختلفة قبل الإصلاح.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} tracks where and when performance drops by comparing pressure and thermal efficiency across operating states.`,
   },
@@ -407,7 +354,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'فحص مسار الهواء من المروحة حتى الفتحات',
     titleSuffixEn: 'Inspect Airflow Path From Blower to Vents',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يراجع الفلتر والمروحة وبوابات التوزيع للوصول إلى سبب ضعف الدفع داخل المقصورة دون تخمين.`,
+      `تشخيص ${symptomTitle} في الرياض يراجع فلتر المقصورة والمروحة وبوابات التوزيع للوصول إلى سبب ضعف دفع الهواء داخل السيارة بدقة.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} checks cabin filter, blower motor, and distribution doors to isolate airflow loss without guesswork.`,
   },
@@ -415,7 +362,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'تشخيص التجمد والضغط غير المتوازن',
     titleSuffixEn: 'Diagnose Freezing and Pressure Imbalance',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يركز على تمدد غير صحيح أو نقص تدفق الهواء الذي يسبب تجمد الخطوط وتراجع التبريد بعد فترة تشغيل قصيرة.`,
+      `تشخيص ${symptomTitle} في الرياض يركز على صمام التمدد ونقص تدفق الهواء المسبب لتجمد الخطوط وتراجع التبريد بعد فترة تشغيل قصيرة.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} focuses on expansion imbalance or airflow restriction that freezes lines and drops cooling output.`,
   },
@@ -423,7 +370,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'فحص تصريف المياه والرطوبة داخل المقصورة',
     titleSuffixEn: 'Check Drain Path and Cabin Moisture Behavior',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يحدد إن كان التسرب مرتبطاً بانسداد التصريف أو تجمد الثلاجة أو عزل ضعيف داخل مجموعة التكييف.`,
+      `تشخيص ${symptomTitle} في الرياض يحدد إن كان التسرب ناتجاً عن انسداد التصريف أو تجمد الثلاجة أو ضعف العزل داخل مجموعة التكييف.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} verifies whether leakage comes from blocked drain flow, evaporator icing, or poor AC housing sealing.`,
   },
@@ -433,13 +380,13 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     descriptionAr: (symptomTitle) =>
       `تشخيص ${symptomTitle} يراجع الفيوز والريليه والإشارات الكهربائية قبل الحكم على الكمبروسر نفسه لتجنب إصلاحات مكلفة غير لازمة.`,
     descriptionEn: (symptomTitle) =>
-      `Diagnosing ${symptomTitle} checks fuse, relay, and control signals before condemning the compressor itself.`,
+      `Diagnosing ${symptomTitle} tests the fuse, relay, pressure sensor, and control signals before replacing the compressor itself in Riyadh.`,
   },
   'ac-fuse-blowing': {
     titleSuffixAr: 'عزل سبب الحمل الكهربائي الزائد',
     titleSuffixEn: 'Isolate Source of Electrical Overload',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يبحث عن قصر كهربائي أو حمل زائد في المروحة أو الكلتش قبل استبدال الفيوز بشكل متكرر.`,
+      `تشخيص ${symptomTitle} في الرياض يبحث عن قصر كهربائي أو حمل زائد في المروحة أو كلتش الكمبروسر قبل استبدال الفيوز بشكل متكرر.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} isolates short-circuit or overload behavior in clutch and fan circuits before repeated fuse replacement.`,
   },
@@ -449,13 +396,13 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     descriptionAr: (symptomTitle) =>
       `تشخيص ${symptomTitle} يجمع الفحص الكهربائي والميكانيكي لتحديد نقطة التوقف بسرعة، سواء كانت في التحكم أو في دورة التبريد نفسها.`,
     descriptionEn: (symptomTitle) =>
-      `Diagnosing ${symptomTitle} combines electrical and mechanical checks to identify the exact failure point quickly.`,
+      `Diagnosing ${symptomTitle} combines electrical and mechanical AC checks in Riyadh to isolate the exact failure point quickly and accurately.`,
   },
   'car-shakes-with-ac': {
     titleSuffixAr: 'تحليل حمل المكيف وتأثيره على المحرك',
     titleSuffixEn: 'Analyze AC Load Effect on Engine Stability',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يربط اهتزاز السيارة بحمل الكمبروسر وضبط الخمول وكفاءة الاحتراق لتحديد السبب بدقة.`,
+      `تشخيص ${symptomTitle} في الرياض يربط اهتزاز السيارة بحمل الكمبروسر وضبط الخمول وكفاءة الاحتراق لتحديد السبب بدقة ووضوح.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} links vehicle vibration to compressor load, idle-control response, and engine balance factors.`,
   },
@@ -463,7 +410,7 @@ const symptomIntentBySlug: Record<string, SymptomIntent> = {
     titleSuffixAr: 'فحص توزيع الهواء بين جانبي المقصورة',
     titleSuffixEn: 'Check Cabin Air Distribution Side-to-Side',
     descriptionAr: (symptomTitle) =>
-      `تشخيص ${symptomTitle} يركز على بوابات الخلط والحساسات لضبط توزيع البرودة بين اليمين واليسار بشكل متوازن.`,
+      `تشخيص ${symptomTitle} في الرياض يركز على بوابات الخلط والحساسات ومستوى الفريون لضبط توزيع البرودة بين جانبي المقصورة بتوازن.`,
     descriptionEn: (symptomTitle) =>
       `Diagnosing ${symptomTitle} focuses on blend-door and sensor behavior to restore balanced cooling across both cabin sides.`,
   },
@@ -554,18 +501,17 @@ export function getSymptomSeoByFamily(
 
   const title =
     lang === 'ar'
-      ? `${symptomTitle} | ${intent.titleSuffixAr}`
-      : `${symptomTitle} | ${intent.titleSuffixEn}`;
+      ? `${symptomTitle} — الأسباب والتشخيص | اوتو سيف`
+      : `${symptomTitle}: Causes & Fix | Auto Save`;
 
   const rawDescription =
     lang === 'ar'
       ? intent.descriptionAr(symptomTitle)
       : intent.descriptionEn(symptomTitle);
-  const enrichedDescription = enrichShortMetaDescription(rawDescription, lang, symptomTitle);
 
   return {
     title,
-    description: smartTrimMetaDescription(enrichedDescription, lang),
+    description: smartTrimMetaDescription(rawDescription, lang),
     familyKey,
   };
 }
