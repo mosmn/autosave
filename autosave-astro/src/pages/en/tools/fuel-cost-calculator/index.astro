@@ -3,14 +3,15 @@ import PageLayout from '../../../../layouts/PageLayout.astro';
 import FuelAcCalculatorWidget from '../../../../components/tools/FuelAcCalculatorWidget.astro';
 import ToolWhatsAppBanner from '../../../../components/tools/ToolWhatsAppBanner.astro';
 import FreonSchema from '../../../../components/tools/FreonSchema.astro';
+import CommercialHubBanner from '../../../../components/CommercialHubBanner.astro';
 import { SAUDI_FUEL_PRICES } from '../../../../data/fuel-ac-calculator';
 
 const lang = 'en' as const;
 const site = Astro.site?.origin ?? 'https://autosaveks.com';
 
-const title = 'Car AC Fuel Consumption & Cost Calculator in Saudi Arabia | Auto Save';
+const title = 'Car AC Fuel Cost Calculator in Saudi Arabia | Auto Save';
 const description =
-  'Calculate how much fuel your car AC uses per month in Saudi Riyals based on official Saudi Aramco petrol prices (91 & 95). Settle the myth: does opening windows on the highway save fuel over AC?';
+  'Calculate monthly car AC fuel cost in Saudi Riyals using official Aramco 91 and 95 petrol prices, and compare highway AC use against open windows.';
 const keywords = [
   'car ac fuel consumption calculator',
   'how much fuel does car ac use',
@@ -181,4 +182,6 @@ const faqs = [
       </div>
     </div>
   </section>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

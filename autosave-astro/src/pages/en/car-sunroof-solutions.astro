@@ -405,7 +405,7 @@ const faqItems = [
 
 const serviceSchema = {
   '@context': 'https://schema.org',
-  '@type': 'AutoRepair',
+  '@type': 'Service',
   name: 'Car sunroof solutions',
   url: `https://autosaveks.com${getLocalizedPath(pagePath, lang)}`,
   description:
@@ -422,11 +422,8 @@ const serviceSchema = {
     '@type': 'City',
     name: 'Riyadh',
   },
-  availableLanguage: ['en', 'ar'],
   provider: {
-    '@type': 'Organization',
-    name: 'AUTO SAVE',
-    url: 'https://autosaveks.com',
+    '@id': 'https://autosaveks.com/#auto-save-riyadh',
   },
 };
 

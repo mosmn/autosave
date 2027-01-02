@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import PageLayout from '../../layouts/PageLayout.astro';
 import ActionButton from '../../components/ui/ActionButton.astro';
+import WorkshopLocationCard from '../../components/WorkshopLocationCard.astro';
+import CommercialHubBanner from '../../components/CommercialHubBanner.astro';
 import { getGeneralContactWhatsAppUrl } from '../../lib/whatsapp';
 
 const lang = 'en' as const;
@@ -21,8 +23,8 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
 ---
 
 <PageLayout
-  title="Auto Save Workshop | Car AC Service"
-  description="Explore the Auto Save workshop with a premium dynamic car showcase that changes every 2 seconds and a complete modern gallery of serviced vehicles."
+  title="Riyadh Car AC Repair Workshop & Gallery | Auto Save"
+  description="Explore the Auto Save workshop in Riyadh with a showcase of serviced vehicles, certified AC diagnostic equipment, and precision repair standards."
   lang={lang}
 >
   <section class="relative overflow-hidden hero-gradient text-[#f0ebe0]">
@@ -92,6 +94,10 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
             Book Your Consultation
           </ActionButton>
         </aside>
+      </div>
+
+      <div class="mt-10" data-animate="fade-in-up">
+        <WorkshopLocationCard lang={lang} />
       </div>
     </div>
   </section>
@@ -167,4 +173,6 @@ const carImages = Array.from({ length: 21 }, (_, index) => {
       }, 10000);
     });
   </script>
+
+  <CommercialHubBanner lang={lang} />
 </PageLayout>

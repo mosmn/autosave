@@ -1,3 +1,7 @@
+import { getPricingData } from '../../data/pricing';
+
+const enPricing = getPricingData('en');
+
 export const enContent = {
   header: {
     nav: [
@@ -7,18 +11,18 @@ export const enContent = {
     ],
     homeLabel: "Home",
     carsMenu: {
-      trigger: "Cars",
-      title: "Car Makes & Models",
+      trigger: "Car Guides",
+      title: "Freon Specs, Pricing & Diagnostics",
       description:
-        "Find refrigerant capacities, common AC issues, and tailored repair solutions for your vehicle make.",
-      categoriesLabel: "Popular Makes",
-      modelsLabel: "Models",
+        "Look up exact refrigerant capacities by vehicle, diagnose cooling faults, or book AC service in Riyadh.",
+      categoriesLabel: "Key Destinations",
+      modelsLabel: "Guides",
       quickLinksLabel: "Helpful Resources",
       blogLinkLabel: "AC Maintenance Blog",
       guidesLinkLabel: "Cooling Troubleshooting",
       reportLinkLabel: "Book Inspection",
       viewBrandLabel: "View all details",
-      viewAllBrandsLabel: "Browse all car makes",
+      viewAllBrandsLabel: "Explore all tools & guides",
       noModelPagesLabel: "Model pages available soon",
     },
     servicesMenu: {
@@ -162,10 +166,10 @@ export const enContent = {
       ],
     },
     trustBadges: [
-      { label: "Best Price Guarantee", description: "We match any lower price" },
-      { label: "workshop", description: "alternative solutions to your issues" },
-      { label: "Fast Turnaround", description: "Same-day service available" },
-      { label: "Genuine Parts", description: "High quality aftermarket" },
+      { label: "Free Inspection", description: "Accurate AC check before repair" },
+      { label: "Certified Warranty", description: "Guaranteed parts and workmanship" },
+      { label: "Tabby & Tamara", description: "4 interest-free monthly payments" },
+      { label: "Old Industrial, Riyadh", description: "Dedicated AC specialist workshop" },
     ],
     benefits: {
       eyebrow: "Why Choose Us",
@@ -180,8 +184,7 @@ export const enContent = {
         },
         {
           title: "Price Match Guarantee",
-          description:
-            "Found a lower price? We'll refund the difference within 48 hours. You'll never overpay again.",
+          description: enPricing.guarantee.shortBenefitDescription,
         },
         {
           title: "Trusted workshop team",
@@ -227,7 +230,7 @@ export const enContent = {
           step: "03",
           title: "Choose Your Service",
           description:
-            "Pick your preferred service option: Drop-Off or Pickup & Return. Service fee details are available on the pricing page (/pricing).",
+            "Pick your preferred service option: Drop-Off or Pickup & Return. Full service fee details are available on our pricing page.",
         },
         {
           step: "04",
@@ -238,49 +241,12 @@ export const enContent = {
       ],
     },
     pricing: {
-      eyebrow: "Pricing",
-      title: "Simple, Transparent Car AC Service Pricing",
-      description:
-        "Choose the service option that works best for you. Both include our best price guarantee on all auto AC spare parts.",
-      popular: "Most Popular",
-      plans: [
-        {
-          name: "Drop-Off Service",
-          price: "On request",
-          currency: "SAR",
-          description:
-            "Drive to the workshop and we handle intake, service workflow, and quality control. Additional service is free of charge.",
-          cta: "Book Drop-Off",
-          features: [
-            "Search for the best parts at the cheapest price, with a guarantee to return triple the price difference if any.",
-            "Price match guarantee",
-            "Quality-checked repair",
-            "Dedicated WhatsApp support",
-            "Service warranty included",
-            "Free part delivery",
-          ],
-        },
-        {
-          name: "Pickup & Return",
-          price: "On request",
-          currency: "SAR",
-          description:
-            "We pick up your car, complete repair at a workshop, and return it to your location. Pricing is shared on request.",
-          cta: "Book Pickup",
-          features: [
-            "Door-to-door car pickup",
-            "Search for the best parts at the cheapest price, with a guarantee to return triple the price difference if any.",
-            "Price match guarantee",
-            "Quality-checked repair",
-            "Dedicated WhatsApp support",
-            "Service warranty included",
-            "Car delivered back to you",
-            "Free part delivery",
-          ],
-        },
-      ],
-      note:
-        "* Service fees cover service workflow management, quality assurance, and price matching. Spare parts and repair labor are billed separately at guaranteed best prices.",
+      eyebrow: enPricing.eyebrow,
+      title: enPricing.title,
+      description: enPricing.description,
+      popular: enPricing.popular,
+      plans: enPricing.plans,
+      note: enPricing.note,
     },
     testimonials: {
       eyebrow: "Testimonials",
@@ -324,8 +290,7 @@ export const enContent = {
       items: [
         {
           question: "How does the car repair price guarantee work?",
-          answer:
-            "We search across our network of trusted suppliers and our workshop team to find the best price for your car AC repair parts. If you find a lower price for the same quality part from a reputable supplier, we'll match it.",
+          answer: enPricing.guarantee.faqAnswer,
         },
         {
           question: "What's included in the drop-off service?",
@@ -421,17 +386,17 @@ export const enContent = {
     bookNow: "Book Now",
     contactInfoTitle: "Contact Information",
     phoneLabel: "Phone",
-    serviceAreaLabel: "Service Area",
-    serviceAreaValue: "Riyadh",
+    serviceAreaLabel: "Workshop Location",
+    serviceAreaValue: "Old Industrial District, Riyadh, Saudi Arabia",
     hoursLabel: "Working Hours",
-    hoursWeek: "Sat - Fri: 8 AM - 8 PM",
-    hoursWeekend: "Emergency support available by WhatsApp",
+    hoursWeek: "Sat - Thu: 8:00 AM - 8:00 PM",
+    hoursWeekend: "Fri: Closed (Emergency support available via WhatsApp)",
     pricingTitle: "Quick Pricing",
     dropOff: "Drop-off at the workshop",
     pickup: "Pickup from your location",
     dropOffStatus: "During booking",
     pickupStatus: "On request",
-    pricingNote: "For current Drop-Off and Pickup & Return service fee details, please visit /pricing. Parts and labor are quoted separately after inspection.",
+    pricingNote: "For current Drop-Off and Pickup & Return service fee details and our full cost breakdown, please visit our pricing page. Parts and labor are quoted separately after inspection.",
     guaranteeTitle: "Our Guarantee",
     guarantees: [
       "Best price guarantee on spare parts",
@@ -470,7 +435,7 @@ export const enContent = {
       {
         title: "3. Pricing and Payment",
         body:
-          "Drop-Off and Pickup & Return service fee details are published on /pricing and may be updated. Parts and labor are quoted after diagnosis and require approval.",
+          "Drop-Off and Pickup & Return service fee details are published on our pricing page and may be updated. Parts and labor are quoted after diagnosis and require approval.",
       },
       {
         title: "4. Service Warranty",

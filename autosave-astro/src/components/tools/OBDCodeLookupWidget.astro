@@ -217,6 +217,9 @@ const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
+              data-wa-location="tool_cta"
+              data-wa-tool="obd_code_lookup"
+              data-obd-category={item.category}
               class="gap-1 px-3 py-2 shadow-sm"
             >
               <svg class="size-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -250,6 +253,9 @@ const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
       href={initialEmptyWaUrl}
       target="_blank"
       rel="noopener noreferrer"
+      data-wa-location="tool_empty_state_cta"
+      data-wa-tool="obd_code_lookup"
+      data-obd-category="unlisted_code"
       class="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-colors"
     >
       {isAr ? 'استفسر من فني أوتو سيف عبر واتساب' : 'Ask an Auto Save Mechanic via WhatsApp'}
@@ -259,11 +265,13 @@ const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
 
 <script>
   import { getObdEmptyStateWhatsAppUrl } from '../../lib/whatsapp';
+  import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
 
   function initOBDLookup() {
     const widget = document.getElementById('obd-lookup-widget');
-    if (!widget || widget.dataset.initialized === 'true') return;
-
+    if (!widget || widget.dataset.obdInitialized === 'true') return;
+    widget.dataset.obdInitialized = 'true';
+    const root = widget;
     const input = document.getElementById('obd-search-input') as HTMLInputElement | null;
     const clearBtn = document.getElementById('obd-search-clear');
     const filterBtns = widget.querySelectorAll<HTMLButtonElement>('.obd-filter-btn');
@@ -279,8 +287,21 @@ const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
     const isArabic = lang === 'ar';
 
     let activeFilter = 'all';
+    let searchTrackTimer: ReturnType<typeof setTimeout> | null = null;
 
-    function filterCards() {
+    root.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const link = target?.closest('a[data-wa-tool="obd_code_lookup"]');
+      if (!link) return;
+      trackToolBookingClick(event, {
+        toolName: 'obd_code_lookup',
+        language: lang,
+        resultCategory: link.getAttribute('data-obd-category') || activeFilter || 'all',
+        ctaLocation: link.getAttribute('data-wa-location') || 'tool_cta',
+      });
+    });
+
+    function filterCards(triggerSource: 'search' | 'filter' | 'clear' = 'search') {
       const rawQuery = input?.value || '';
       const query = rawQuery.trim().toLowerCase();
       let visibleCount = 0;
@@ -339,15 +360,41 @@ const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
           ? `عرض ${visibleCount} رمز عطل مطابقة`
           : `Showing ${visibleCount} matching trouble codes`;
       }
+
+      if (triggerSource === 'filter') {
+        if (searchTrackTimer) {
+          clearTimeout(searchTrackTimer);
+          searchTrackTimer = null;
+        }
+        trackToolResultGenerated({
+          toolName: 'obd_code_lookup',
+          language: lang,
+          resultCategory: visibleCount > 0 ? activeFilter : 'no_match',
+        });
+      } else if (triggerSource === 'search' && query.length >= 2) {
+        if (searchTrackTimer) {
+          clearTimeout(searchTrackTimer);
+        }
+        const category = visibleCount > 0
+          ? (activeFilter === 'all' ? 'search_match' : activeFilter)
+          : 'no_match';
+        searchTrackTimer = setTimeout(() => {
+          trackToolResultGenerated({
+            toolName: 'obd_code_lookup',
+            language: lang,
+            resultCategory: category,
+          });
+        }, 350);
+      }
     }
 
-    input.addEventListener('input', filterCards);
+    input.addEventListener('input', () => filterCards('search'));
 
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {
         input.value = '';
         input.focus();
-        filterCards();
+        filterCards('clear');
       });
     }
 
@@ -362,7 +409,7 @@ const initialEmptyWaUrl = getObdEmptyStateWhatsAppUrl(lang);
         btn.classList.remove('border-border', 'bg-card', 'text-muted-foreground');
 
         activeFilter = btn.dataset.filter || 'all';
-        filterCards();
+        filterCards('filter');
       });
     });
 

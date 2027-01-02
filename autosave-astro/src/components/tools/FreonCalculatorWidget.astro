@@ -247,6 +247,8 @@ const riyadhPresets = [
           href="#"
           target="_blank"
           rel="noopener noreferrer"
+          data-wa-location="tool_cta"
+          data-wa-tool="freon_calculator"
           class="font-bold shadow-sm active:scale-95"
         >
           <svg class="size-4 fill-current" viewBox="0 0 24 24">
@@ -260,11 +262,13 @@ const riyadhPresets = [
 </div>
 
 <script>
+  import { trackToolBookingClick, trackToolResultGenerated } from '../../lib/analytics';
+
   // Client-side interactive logic
   function initFreonCalculator() {
     const root = document.getElementById('freon-calculator-widget');
-    if (!root || root.dataset.initialized === 'true') return;
-    root.dataset.initialized = 'true';
+    if (!root || root.dataset.freonInitialized === 'true') return;
+    root.dataset.freonInitialized = 'true';
 
     const lang = root.dataset.lang || 'ar';
     const isAr = lang === 'ar';
@@ -289,6 +293,20 @@ const riyadhPresets = [
       presetChips.forEach((chip) => {
         const isActive = chip.dataset.presetBrand === brandSlug && chip.dataset.presetModel === modelSlug;
         chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    let lastResultCategory = 'freon_spec';
+
+    const waBookLink = document.getElementById('link-whatsapp-book');
+    if (waBookLink) {
+      waBookLink.addEventListener('click', (event) => {
+        trackToolBookingClick(event, {
+          toolName: 'freon_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+          ctaLocation: 'tool_cta',
+        });
       });
     }
 
@@ -332,7 +350,7 @@ const riyadhPresets = [
       modelSelect.disabled = false;
     }
 
-    function updateYears(brandSlug: string, modelSlug: string) {
+    function updateYears(brandSlug: string, modelSlug: string, isUserTriggered = false) {
       yearSelect.innerHTML = `<option value="">${isAr ? '-- سنة الصنع --' : '-- Year Range --'}</option>`;
       resultsContainer.classList.add('hidden');
 
@@ -358,11 +376,11 @@ const riyadhPresets = [
       // Auto select first generation
       if (found.generations.length > 0) {
         yearSelect.selectedIndex = 1;
-        renderResults(found, found.generations[0]);
+        renderResults(found, found.generations[0], isUserTriggered);
       }
     }
 
-    function renderResults(spec: any, gen: any) {
+    function renderResults(spec: any, gen: any, isUserTriggered = false) {
       const brandName = isAr ? spec.brandNameAr : spec.brandNameEn;
       const modelName = isAr ? spec.modelNameAr : spec.modelNameEn;
 
@@ -440,6 +458,15 @@ const riyadhPresets = [
 
       resultsContainer.classList.remove('hidden');
 
+      lastResultCategory = `${spec.category || 'vehicle'}_${gen.refrigerantType || 'unknown'}`;
+      if (isUserTriggered) {
+        trackToolResultGenerated({
+          toolName: 'freon_calculator',
+          language: lang,
+          resultCategory: lastResultCategory,
+        });
+      }
+
       // Setup Copy specs button
       const copyBtn = document.getElementById('btn-copy-specs');
       const copyText = document.getElementById('btn-copy-text');
@@ -465,7 +492,7 @@ const riyadhPresets = [
     modelSelect.addEventListener('change', (e) => {
       const m = (e.target as HTMLSelectElement).value;
       const b = brandSelect.value;
-      updateYears(b, m);
+      updateYears(b, m, true);
       syncActivePreset(b, m);
     });
 
@@ -475,7 +502,7 @@ const riyadhPresets = [
       const m = modelSelect.value;
       const found = specs.find((s: any) => s.brandSlug === b && s.modelSlug === m);
       if (found && !isNaN(idx) && found.generations[idx]) {
-        renderResults(found, found.generations[idx]);
+        renderResults(found, found.generations[idx], true);
       }
     });
 
@@ -516,7 +543,7 @@ const riyadhPresets = [
       updateModels(initialBrand);
       if (initialModel) {
         modelSelect.value = initialModel;
-        updateYears(initialBrand, initialModel);
+        updateYears(initialBrand, initialModel, false);
         syncActivePreset(initialBrand, initialModel);
       }
     }
